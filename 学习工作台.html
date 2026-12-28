@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习工作台 · 我的课程与试卷</title>
+<style>
+:root{
+  --ink:#1e293b; --muted:#64748b; --line:#e2e8f0; --blue:#2f6fed; --blue-deep:#1f4e8c;
+  --shadow:0 10px 30px rgba(30,60,110,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);
+  font:15px/1.7 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 8% -5%, rgba(47,111,237,.16), transparent 60%),
+    radial-gradient(800px 460px at 96% 4%, rgba(168,85,247,.13), transparent 60%),
+    radial-gradient(700px 420px at 55% 110%, rgba(245,158,11,.10), transparent 60%),
+    linear-gradient(165deg,#eef3fb 0%,#f6f2fb 55%,#f2f7f3 100%);
+  background-attachment:fixed;}
+button{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid rgba(226,232,240,.9)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#1e3a5f,#2f6fed);
+  color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 12px rgba(47,111,237,.35)}
+.brand h1{margin:0;font-size:16.5px;letter-spacing:.3px}
+.brand p{margin:0;font-size:11.5px;color:var(--muted)}
+.spacer{flex:1}
+.search{position:relative}
+.search input{width:230px;padding:8px 12px 8px 34px;border:1px solid var(--line);border-radius:10px;
+  font:inherit;font-size:13.5px;background:rgba(255,255,255,.9);outline:none;transition:.15s}
+.search input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px rgba(147,197,253,.3)}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.45}
+
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 15px;
+  font-size:13.5px;cursor:pointer;transition:.15s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:#93c5fd;background:#f0f7ff;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#1f4e8c,#2f6fed);color:#fff;border-color:transparent;
+  font-weight:600;box-shadow:0 4px 14px rgba(47,111,237,.3)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{color:#b91c1c;background:#fef2f2;border-color:#fecaca}
+.btn.small{padding:5px 11px;font-size:12.5px;border-radius:8px}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 22px 80px}
+
+/* ---------- 横幅 ---------- */
+.hero{position:relative;overflow:hidden;border-radius:22px;color:#fff;padding:30px 32px;
+  background:linear-gradient(120deg,#142f52 0%,#1f4e8c 46%,#2f6fed 100%);
+  box-shadow:0 18px 44px rgba(20,48,79,.35);margin-bottom:24px}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),transparent 65%)}
+.hero::before{content:"";position:absolute;right:120px;bottom:-120px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.12),transparent 65%)}
+.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px;position:relative;z-index:1}
+.hero p{margin:0 0 18px;font-size:13.5px;opacity:.85;position:relative;z-index:1}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.hero .btn.primary{background:#fff;color:#1f4e8c}
+.hero .btn.ghost2{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;
+  padding:8px 15px;font-size:13.5px;cursor:pointer;transition:.15s}
+.hero .btn.ghost2:hover{background:rgba(255,255,255,.24)}
+.stats{display:flex;gap:12px;margin-top:18px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:14px;
+  padding:8px 16px;min-width:96px}
+.stat .n{font-size:22px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .t{font-size:11.5px;opacity:.8}
+
+/* ---------- 课程卡片 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;align-items:start}
+.course{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.course:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(30,60,110,.14)}
+.course-head{display:flex;align-items:center;gap:13px;padding:16px 18px 12px}
+.cemoji{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;flex:none}
+.course-head .info{min-width:0;flex:1}
+.course-head h2{margin:0;font-size:16.5px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course-head .meta{font-size:12px;color:var(--muted)}
+.course-head .btns{display:flex;gap:4px;flex:none}
+.icon-btn{border:none;background:transparent;color:#94a3b8;border-radius:8px;width:29px;height:29px;
+  display:grid;place-items:center;cursor:pointer;font-size:14px;transition:.13s}
+.icon-btn:hover{background:#f1f5f9;color:var(--ink)}
+.icon-btn.danger:hover{background:#fef2f2;color:#dc2626}
+
+.papers{padding:2px 12px 14px;display:flex;flex-direction:column;gap:8px}
+.paper{display:flex;align-items:center;gap:11px;border:1px solid #eef2f7;border-radius:12px;
+  padding:10px 12px;background:#fbfdff;transition:.15s;position:relative}
+.paper:hover{border-color:#bfdbfe;background:#f5f9ff;box-shadow:0 4px 12px rgba(47,111,237,.08)}
+.paper .bar{width:4px;align-self:stretch;border-radius:99px;flex:none}
+.paper .body{flex:1;min-width:0}
+.paper .t{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:7px}
+.paper .d{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paper .go{color:#94a3b8;font-size:13px;padding:2px 4px;flex:none;transition:.15s}
+.paper:hover .go{color:var(--blue);transform:translateX(2px)}
+.paper .x{border:none;background:transparent;color:#cbd5e1;cursor:pointer;border-radius:6px;
+  width:22px;height:22px;font-size:12px;flex:none;opacity:0;transition:.13s}
+.paper:hover .x{opacity:1}
+.paper .x:hover{color:#dc2626;background:#fee2e2}
+.tag{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;flex:none}
+.tag.a{background:#fff3b0;color:#7a5c00;box-shadow:inset 0 0 0 1px #efc94c}
+.tag.b{background:#e0edff;color:#1e40af;box-shadow:inset 0 0 0 1px #93c5fd}
+.progress{height:4px;border-radius:99px;background:#e8eef7;overflow:hidden;margin-top:7px}
+.progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f6fed,#22c55e)}
+.addpaper{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px dashed #d7e2f0;
+  border-radius:12px;padding:9px;color:#7d92ad;font-size:13px;cursor:pointer;background:transparent;transition:.15s}
+.addpaper:hover{border-color:#93c5fd;color:var(--blue);background:#f5f9ff}
+
+.empty{border:1.5px dashed #d7e2f0;border-radius:20px;padding:52px 20px;text-align:center;color:#94a3b8}
+.empty .big{font-size:44px;margin-bottom:8px}
+.empty .btn{margin-top:14px}
+
+.foot{text-align:center;color:#94a3b8;font-size:12.5px;margin-top:34px}
+
+/* ---------- 弹窗 ---------- */
+.overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;
+  background:rgba(15,23,42,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:1;transition:.2s}
+.overlay.hidden{opacity:0;pointer-events:none}
+.modal{width:min(460px,100%);background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 24px 60px rgba(15,23,42,.35);
+  transform:translateY(0);transition:.2s}
+.overlay.hidden .modal{transform:translateY(12px) scale(.98)}
+.modal h3{margin:0 0 14px;font-size:17px;color:var(--blue-deep)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.field input[type=text],.field input[type=url]{width:100%;padding:9px 12px;border:1px solid var(--line);
+  border-radius:10px;font:inherit;font-size:14px;outline:none;transition:.15s}
+.field input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px rgba(147,197,253,.3)}
+.field .row{display:flex;gap:10px}
+.field .row>*{flex:1}
+.field input[type=color]{width:52px;height:38px;padding:2px;border:1px solid var(--line);border-radius:9px;
+  background:#fff;cursor:pointer}
+.hint{font-size:11.5px;color:#94a3b8;margin-top:4px}
+.mfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.mfoot .btn.cancel{background:#f1f5f9;border-color:transparent;color:#475569}
+.mfoot .btn.cancel:hover{background:#e2e8f0}
+
+/* ---------- 提示 ---------- */
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);z-index:200;
+  background:#0f172a;color:#fff;padding:9px 18px;border-radius:999px;font-size:13.5px;opacity:0;
+  pointer-events:none;transition:.25s;box-shadow:0 10px 26px rgba(15,23,42,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:640px){
+  .topbar-in{flex-wrap:wrap}
+  .search{order:3;flex:1 1 100%}
+  .search input{width:100%}
+  .hero{padding:24px 20px}
+  .stats{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo">📚</div>
+    <div class="brand">
+      <h1>学习工作台</h1>
+      <p>我的课程 · 模拟试卷练习</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="text" placeholder="搜索课程或试卷…">
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <h1 id="greet">你好，今天也要加油呀</h1>
+    <p id="heroSub">把每门课的试卷集中在这里，打开即练、进度自动保存。</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="addCourseBtn">＋ 添加课程</button>
+      <button class="btn ghost2" id="tutorialBtn">📖 怎么添加试卷？</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n" id="statCourse">0</div><div class="t">课程</div></div>
+      <div class="stat"><div class="n" id="statPaper">0</div><div class="t">试卷</div></div>
+      <div class="stat"><div class="n" id="statDone">—</div><div class="t">最近练习</div></div>
+    </div>
+  </section>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">数据保存在本机浏览器（localStorage），换浏览器或清缓存会清空 · 试卷 HTML 请与工作台放在同一文件夹</p>
+</div>
+
+<!-- 弹窗 -->
+<div class="overlay hidden" id="overlay">
+  <div class="modal">
+    <h3 id="mTitle">添加课程</h3>
+    <div class="field" id="fName">
+      <label>课程名称</label>
+      <input type="text" id="iName" placeholder="例如：高等数学">
+    </div>
+    <div class="field row" id="fMeta">
+      <div><label>图标（emoji）</label><input type="text" id="iEmoji" value="📘" maxlength="4"></div>
+      <div><label>主题色</label><input type="color" id="iColor" value="#2f6fed"></div>
+    </div>
+    <div class="field" id="fHref" style="display:none">
+      <label>试卷链接（文件名或网址）</label>
+      <input type="text" id="iHref" placeholder="例如：Java语言程序设计_专升本模拟试卷A_在线练习.html">
+      <div class="hint">与工作台放在同一文件夹时，直接填文件名即可；也可以是完整网址（http/https）。</div>
+    </div>
+    <div class="field" id="fDesc" style="display:none">
+      <label>试卷说明（选填）</label>
+      <input type="text" id="iDesc" placeholder="例如：20选择 + 17填空 + 10判断">
+    </div>
+    <div class="mfoot">
+      <button class="btn cancel" id="mCancel">取消</button>
+      <button class="btn primary" id="mOk">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+'use strict';
+var KEY = 'study-workbench-v1';
+
+/* ============ 默认课程 ============ */
+function seed () {
+  return { courses: [
+    {
+      id: 'c-java', name: 'Java语言程序设计', emoji: '☕', color: '#2f6fed',
+      papers: [
+        { id: 'p-java-a', title: '模拟试卷（A卷）', href: 'Java语言程序设计_专升本模拟试卷A_在线练习.html',
+          desc: '单选20 · 填空17 · 判断10 · 程序分析2 · 编程4', storeKey: 'java-exam-2026-v1', tag: 'A' },
+        { id: 'p-java-b', title: '模拟试卷（B卷）', href: 'Java语言程序设计_专升本模拟试卷B_在线练习.html',
+          desc: '单选20 · 填空17 · 判断10 · 程序分析2 · 编程4', storeKey: 'java-exam-b-2026-v1', tag: 'B' }
+      ]
+    }
+  ]};
+}
+
+/* ============ 状态 ============ */
+function load () {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && Array.isArray(o.courses)) return o;
+    }
+  } catch (e) {}
+  return seed();
+}
+var state = load();
+function save () { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+/* ============ 工具 ============ */
+function $(s) { return document.querySelector(s); }
+function esc (s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function uid () { return 'x-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
+function toast (msg) {
+  var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 1800);
+}
+var PALETTE = ['#2f6fed','#7c3aed','#0d9488','#db2777','#ea580c','#65a30d','#0891b2','#4f46e5'];
+
+/* ============ 进度读取 ============ */
+function readProgress () {
+  var out = {};
+  state.courses.forEach(function (c) {
+    (c.papers || []).forEach(function (p) {
+      if (!p.storeKey) return;
+      try {
+        var raw = localStorage.getItem(p.storeKey);
+        if (!raw) return;
+        var o = JSON.parse(raw), ans = o.ans || {}, n = 0;
+        Object.keys(ans).forEach(function (id) { if (/^[cfj]/.test(id)) n++; });
+        out[p.id] = Math.round(n / 47 * 100);
+      } catch (e) {}
+    });
+  });
+  return out;
+}
+
+/* ============ 渲染 ============ */
+function paperCard (c, p, prog) {
+  var tint = c.color + '1c';
+  return '<a class="paper" href="' + esc(p.href) + '" target="_blank" rel="noopener">' +
+    '<span class="bar" style="background:' + esc(c.color) + '"></span>' +
+    '<span class="body">' +
+      '<span class="t">' + esc(p.title) + (p.tag ? '<span class="tag ' + esc(p.tag.toLowerCase()) + '">' + esc(p.tag) + '卷</span>' : '') + '</span>' +
+      (p.desc ? '<span class="d">' + esc(p.desc) + '</span>' : '') +
+      (prog != null ? '<span class="progress"><i style="width:' + prog + '%"></i></span>' : '') +
+    '</span>' +
+    '<span class="go">开始 →</span>' +
+    '<button class="x" data-delpaper="' + p.id + '" data-course="' + c.id + '" title="移除该试卷">✕</button>' +
+  '</a>';
+}
+
+function courseCard (c, prog) {
+  var papers = c.papers || [];
+  return '<div class="course" data-course="' + c.id + '">' +
+    '<div class="course-head">' +
+      '<span class="cemoji" style="background:' + esc(c.color) + '1f;box-shadow:inset 0 0 0 1px ' + esc(c.color) + '40">' + esc(c.emoji || '📘') + '</span>' +
+      '<span class="info"><h2>' + esc(c.name) + '</h2><span class="meta">' + papers.length + ' 份试卷</span></span>' +
+      '<span class="btns">' +
+        '<button class="icon-btn" title="编辑课程" data-editcourse="' + c.id + '">✎</button>' +
+        '<button class="icon-btn danger" title="删除课程" data-delcourse="' + c.id + '">🗑</button>' +
+      '</span>' +
+    '</div>' +
+    '<div class="papers">' +
+      papers.map(function (p) { return paperCard(c, p, prog[p.id]); }).join('') +
+      '<button class="addpaper" data-addpaper="' + c.id + '">＋ 添加试卷</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function render () {
+  var grid = $('#grid');
+  var prog = readProgress();
+  var kw = ($('#q').value || '').trim().toLowerCase();
+  var html = '';
+
+  state.courses.forEach(function (c) {
+    var hit = !kw || (c.name || '').toLowerCase().indexOf(kw) > -1 ||
+      (c.papers || []).some(function (p) { return (p.title || '').toLowerCase().indexOf(kw) > -1; });
+    if (!hit) return;
+    html += courseCard(c, prog);
+  });
+
+  if (!html) {
+    html = '<div class="empty" style="grid-column:1/-1"><div class="big">📭</div>' +
+      '<div>还没有课程或没找到匹配项。</div>' +
+      '<button class="btn primary" data-addfirst="1">＋ 添加第一门课程</button></div>';
+  }
+
+  grid.innerHTML = html;
+
+  var pc = 0; state.courses.forEach(function (c) { pc += (c.papers || []).length; });
+  $('#statCourse').textContent = state.courses.length;
+  $('#statPaper').textContent = pc;
+  var doneKeys = Object.keys(prog);
+  $('#statDone').textContent = doneKeys.length ? doneKeys.length + ' 份' : '—';
+}
+
+/* ============ 弹窗 ============ */
+var mode = null, editCourseId = null;
+
+function openModal (m) {
+  mode = m;
+  $('#overlay').classList.remove('hidden');
+  if (m === 'course') {
+    $('#mTitle').textContent = editCourseId ? '编辑课程' : '添加课程';
+    $('#fName').style.display = ''; $('#fMeta').style.display = '';
+    $('#fHref').style.display = 'none'; $('#fDesc').style.display = 'none';
+    if (editCourseId) {
+      var c = state.courses.find(function (x) { return x.id === editCourseId; });
+      $('#iName').value = c.name; $('#iEmoji').value = c.emoji; $('#iColor').value = c.color;
+    } else {
+      $('#iName').value = ''; $('#iEmoji').value = '📘';
+      $('#iColor').value = PALETTE[state.courses.length % PALETTE.length];
+    }
+  } else if (m === 'paper') {
+    $('#mTitle').textContent = '添加试卷';
+    $('#fName').style.display = ''; $('#fMeta').style.display = 'none';
+    $('#fHref').style.display = ''; $('#fDesc').style.display = '';
+    $('#iName').value = ''; $('#iHref').value = ''; $('#iDesc').value = '';
+  }
+  setTimeout(function () { $('#iName').focus(); }, 60);
+}
+function closeModal () { $('#overlay').classList.add('hidden'); mode = null; editCourseId = null; }
+
+function confirmOk () {
+  var name = $('#iName').value.trim();
+  if (!name) { toast('请填写名称'); return; }
+  if (mode === 'course') {
+    if (editCourseId) {
+      var c = state.courses.find(function (x) { return x.id === editCourseId; });
+      c.name = name; c.emoji = $('#iEmoji').value.trim() || '📘'; c.color = $('#iColor').value;
+      toast('课程已更新');
+    } else {
+      state.courses.push({ id: uid(), name: name,
+        emoji: $('#iEmoji').value.trim() || '📘', color: $('#iColor').value, papers: [] });
+      toast('课程已添加，快来放一份试卷吧');
+    }
+  } else if (mode === 'paper') {
+    var href = $('#iHref').value.trim();
+    if (!href) { toast('请填写试卷链接或文件名'); return; }
+    if (!editCourseId) return;
+    var course = state.courses.find(function (x) { return x.id === editCourseId; });
+    course.papers = course.papers || [];
+    course.papers.push({ id: uid(), title: name, href: href, desc: $('#iDesc').value.trim() });
+    toast('试卷已添加');
+  }
+  save(); render(); closeModal();
+}
+
+/* ============ 事件 ============ */
+$('#addCourseBtn').addEventListener('click', function () { editCourseId = null; openModal('course'); });
+$('#mCancel').addEventListener('click', closeModal);
+$('#mOk').addEventListener('click', confirmOk);
+$('#overlay').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && !$('#overlay').classList.contains('hidden')) closeModal();
+  if (e.key === 'Enter' && !$('#overlay').classList.contains('hidden')) confirmOk();
+});
+
+$('#grid').addEventListener('click', function (e) {
+  var addP = e.target.closest('[data-addpaper]');
+  var delP = e.target.closest('[data-delpaper]');
+  var editC = e.target.closest('[data-editcourse]');
+  var delC = e.target.closest('[data-delcourse]');
+  var addFirst = e.target.closest('[data-addfirst]');
+
+  if (addP) { e.preventDefault(); editCourseId = addP.dataset.addpaper; openModal('paper'); return; }
+  if (editC) { editCourseId = editC.dataset.editcourse; openModal('course'); return; }
+  if (addFirst) { editCourseId = null; openModal('course'); return; }
+
+  if (delP) {
+    e.preventDefault(); e.stopPropagation();
+    var course = state.courses.find(function (x) { return x.id === delP.dataset.course; });
+    var p = (course.papers || []).find(function (x) { return x.id === delP.dataset.delpaper; });
+    if (p && confirm('确定移除试卷「' + p.title + '」吗？')) {
+      course.papers = course.papers.filter(function (x) { return x.id !== p.id; });
+      save(); render(); toast('已移除');
+    }
+    return;
+  }
+  if (delC) {
+    var c2 = state.courses.find(function (x) { return x.id === delC.dataset.delcourse; });
+    if (c2 && confirm('确定删除课程「' + c2.name + '」及其所有试卷吗？')) {
+      state.courses = state.courses.filter(function (x) { return x.id !== c2.id; });
+      save(); render(); toast('课程已删除');
+    }
+  }
+});
+
+$('#q').addEventListener('input', render);
+
+$('#tutorialBtn').addEventListener('click', function () {
+  alert('添加试卷步骤：\n\n1. 把试卷 HTML 文件放到工作台同一个文件夹里（桌面）。\n2. 点课程卡片上的「＋ 添加试卷」。\n3. 试卷链接里填该文件名，例如：\n   高等数学_模拟试卷1.html\n4. 保存后点卡片即可打开练习。\n\n也可以直接填网址（http/https）。');
+});
+
+/* ============ 问候语 ============ */
+(function () {
+  var h = new Date().getHours();
+  var s = h < 6 ? '夜深了，注意休息' : h < 11 ? '早上好' : h < 14 ? '中午好' : h < 18 ? '下午好' : '晚上好';
+  $('#greet').textContent = s + '，今天也要加油呀';
+})();
+
+render();
+})();
+</script>
+</body>
+</html>

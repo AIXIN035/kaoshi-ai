@@ -3,783 +3,454 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Java语言程序设计 · 专升本模拟试卷（在线练习）</title>
+<title>学习工作台 · 我的课程与试卷</title>
 <style>
 :root{
-  --ink:#1e293b; --muted:#64748b; --line:#dbe4ef; --blue:#1f4e8c; --blue2:#2f6fed;
+  --ink:#1e293b; --muted:#64748b; --line:#e2e8f0; --blue:#2f6fed; --blue-deep:#1f4e8c;
+  --shadow:0 10px 30px rgba(30,60,110,.08);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#eef2f8;color:var(--ink);
-  font:15px/1.75 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+body{margin:0;min-height:100vh;color:var(--ink);
+  font:15px/1.7 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 8% -5%, rgba(47,111,237,.16), transparent 60%),
+    radial-gradient(800px 460px at 96% 4%, rgba(168,85,247,.13), transparent 60%),
+    radial-gradient(700px 420px at 55% 110%, rgba(245,158,11,.10), transparent 60%),
+    linear-gradient(165deg,#eef3fb 0%,#f6f2fb 55%,#f2f7f3 100%);
+  background-attachment:fixed;}
 button{font-family:inherit}
+a{color:inherit;text-decoration:none}
 
 /* ---------- 顶栏 ---------- */
-.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
-  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
-  border-bottom:1px solid var(--line);}
-.topbar-in{max-width:1240px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1f3a5f,#2f6fed);
-  color:#fff;display:grid;place-items:center;font:700 19px/1 Consolas,monospace;}
-.brand h1{margin:0;font-size:16px;letter-spacing:.3px}
-.brand p{margin:0;font-size:12px;color:var(--muted)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid rgba(226,232,240,.9)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#1e3a5f,#2f6fed);
+  color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 12px rgba(47,111,237,.35)}
+.brand h1{margin:0;font-size:16.5px;letter-spacing:.3px}
+.brand p{margin:0;font-size:11.5px;color:var(--muted)}
 .spacer{flex:1}
-.hud{display:flex;gap:18px;align-items:center;}
-.hud .k{font-size:11.5px;color:var(--muted);display:block;line-height:1.25}
-.hud .v{font-size:16px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
-.bar{height:5px;width:120px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin-top:4px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f6fed,#22c55e);transition:width .25s}
-.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 14px;
-  font-size:14px;cursor:pointer;transition:.15s;white-space:nowrap}
-.btn:hover{border-color:#93c5fd;background:#f0f7ff}
-.btn.primary{background:linear-gradient(135deg,#24548f,#2f6fed);color:#fff;border-color:transparent;font-weight:600}
-.btn.primary:hover{filter:brightness(1.08)}
-.chk{font-size:13px;color:#334155;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
-.chk input{accent-color:#2f6fed}
+.search{position:relative}
+.search input{width:230px;padding:8px 12px 8px 34px;border:1px solid var(--line);border-radius:10px;
+  font:inherit;font-size:13.5px;background:rgba(255,255,255,.9);outline:none;transition:.15s}
+.search input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px rgba(147,197,253,.3)}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.45}
+
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 15px;
+  font-size:13.5px;cursor:pointer;transition:.15s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:#93c5fd;background:#f0f7ff;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#1f4e8c,#2f6fed);color:#fff;border-color:transparent;
+  font-weight:600;box-shadow:0 4px 14px rgba(47,111,237,.3)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{color:#b91c1c;background:#fef2f2;border-color:#fecaca}
+.btn.small{padding:5px 11px;font-size:12.5px;border-radius:8px}
 
 /* ---------- 布局 ---------- */
-.layout{max-width:1240px;margin:0 auto;padding:16px 22px 70px;display:grid;
-  grid-template-columns:minmax(0,1fr) 252px;gap:22px;align-items:start;}
-@media (max-width:1040px){
-  .layout{grid-template-columns:minmax(0,1fr);}
-  .sheet{position:static !important;order:-1;}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 22px 80px}
+
+/* ---------- 横幅 ---------- */
+.hero{position:relative;overflow:hidden;border-radius:22px;color:#fff;padding:30px 32px;
+  background:linear-gradient(120deg,#142f52 0%,#1f4e8c 46%,#2f6fed 100%);
+  box-shadow:0 18px 44px rgba(20,48,79,.35);margin-bottom:24px}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),transparent 65%)}
+.hero::before{content:"";position:absolute;right:120px;bottom:-120px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.12),transparent 65%)}
+.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px;position:relative;z-index:1}
+.hero p{margin:0 0 18px;font-size:13.5px;opacity:.85;position:relative;z-index:1}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.hero .btn.primary{background:#fff;color:#1f4e8c}
+.hero .btn.ghost2{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;
+  padding:8px 15px;font-size:13.5px;cursor:pointer;transition:.15s}
+.hero .btn.ghost2:hover{background:rgba(255,255,255,.24)}
+.stats{display:flex;gap:12px;margin-top:18px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:14px;
+  padding:8px 16px;min-width:96px}
+.stat .n{font-size:22px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .t{font-size:11.5px;opacity:.8}
+
+/* ---------- 课程卡片 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;align-items:start}
+.course{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.course:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(30,60,110,.14)}
+.course-head{display:flex;align-items:center;gap:13px;padding:16px 18px 12px}
+.cemoji{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;flex:none}
+.course-head .info{min-width:0;flex:1}
+.course-head h2{margin:0;font-size:16.5px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course-head .meta{font-size:12px;color:var(--muted)}
+.course-head .btns{display:flex;gap:4px;flex:none}
+.icon-btn{border:none;background:transparent;color:#94a3b8;border-radius:8px;width:29px;height:29px;
+  display:grid;place-items:center;cursor:pointer;font-size:14px;transition:.13s}
+.icon-btn:hover{background:#f1f5f9;color:var(--ink)}
+.icon-btn.danger:hover{background:#fef2f2;color:#dc2626}
+
+.papers{padding:2px 12px 14px;display:flex;flex-direction:column;gap:8px}
+.paper{display:flex;align-items:center;gap:11px;border:1px solid #eef2f7;border-radius:12px;
+  padding:10px 12px;background:#fbfdff;transition:.15s;position:relative}
+.paper:hover{border-color:#bfdbfe;background:#f5f9ff;box-shadow:0 4px 12px rgba(47,111,237,.08)}
+.paper .bar{width:4px;align-self:stretch;border-radius:99px;flex:none}
+.paper .body{flex:1;min-width:0}
+.paper .t{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:7px}
+.paper .d{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paper .go{color:#94a3b8;font-size:13px;padding:2px 4px;flex:none;transition:.15s}
+.paper:hover .go{color:var(--blue);transform:translateX(2px)}
+.paper .x{border:none;background:transparent;color:#cbd5e1;cursor:pointer;border-radius:6px;
+  width:22px;height:22px;font-size:12px;flex:none;opacity:0;transition:.13s}
+.paper:hover .x{opacity:1}
+.paper .x:hover{color:#dc2626;background:#fee2e2}
+.tag{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;flex:none}
+.tag.a{background:#fff3b0;color:#7a5c00;box-shadow:inset 0 0 0 1px #efc94c}
+.tag.b{background:#e0edff;color:#1e40af;box-shadow:inset 0 0 0 1px #93c5fd}
+.progress{height:4px;border-radius:99px;background:#e8eef7;overflow:hidden;margin-top:7px}
+.progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f6fed,#22c55e)}
+.addpaper{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px dashed #d7e2f0;
+  border-radius:12px;padding:9px;color:#7d92ad;font-size:13px;cursor:pointer;background:transparent;transition:.15s}
+.addpaper:hover{border-color:#93c5fd;color:var(--blue);background:#f5f9ff}
+
+.empty{border:1.5px dashed #d7e2f0;border-radius:20px;padding:52px 20px;text-align:center;color:#94a3b8}
+.empty .big{font-size:44px;margin-bottom:8px}
+.empty .btn{margin-top:14px}
+
+.foot{text-align:center;color:#94a3b8;font-size:12.5px;margin-top:34px}
+
+/* ---------- 弹窗 ---------- */
+.overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;
+  background:rgba(15,23,42,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:1;transition:.2s}
+.overlay.hidden{opacity:0;pointer-events:none}
+.modal{width:min(460px,100%);background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 24px 60px rgba(15,23,42,.35);
+  transform:translateY(0);transition:.2s}
+.overlay.hidden .modal{transform:translateY(12px) scale(.98)}
+.modal h3{margin:0 0 14px;font-size:17px;color:var(--blue-deep)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.field input[type=text],.field input[type=url]{width:100%;padding:9px 12px;border:1px solid var(--line);
+  border-radius:10px;font:inherit;font-size:14px;outline:none;transition:.15s}
+.field input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px rgba(147,197,253,.3)}
+.field .row{display:flex;gap:10px}
+.field .row>*{flex:1}
+.field input[type=color]{width:52px;height:38px;padding:2px;border:1px solid var(--line);border-radius:9px;
+  background:#fff;cursor:pointer}
+.hint{font-size:11.5px;color:#94a3b8;margin-top:4px}
+.mfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.mfoot .btn.cancel{background:#f1f5f9;border-color:transparent;color:#475569}
+.mfoot .btn.cancel:hover{background:#e2e8f0}
+
+/* ---------- 提示 ---------- */
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);z-index:200;
+  background:#0f172a;color:#fff;padding:9px 18px;border-radius:999px;font-size:13.5px;opacity:0;
+  pointer-events:none;transition:.25s;box-shadow:0 10px 26px rgba(15,23,42,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:640px){
+  .topbar-in{flex-wrap:wrap}
+  .search{order:3;flex:1 1 100%}
+  .search input{width:100%}
+  .hero{padding:24px 20px}
+  .stats{flex-wrap:wrap}
 }
-
-/* ---------- 答题卡 ---------- */
-.sheet{position:sticky;top:78px;background:#fff;border:1px solid var(--line);border-radius:14px;
-  padding:14px;box-shadow:0 6px 18px rgba(30,60,110,.06);}
-.sheet h3{margin:0 0 4px;font-size:14px;color:var(--blue);letter-spacing:.5px}
-.sheet .sub{font-size:11.5px;color:var(--muted);margin:0 0 8px}
-.sg{margin-top:8px}
-.sg-t{font-size:11.5px;color:var(--muted);margin-bottom:3px}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{width:27px;height:27px;border-radius:7px;border:1px solid var(--line);background:#f8fafc;
-  font-size:12px;display:grid;place-items:center;cursor:pointer;color:#475569;transition:.12s;user-select:none}
-.chip:hover{border-color:#93c5fd;background:#eff6ff}
-.chip.done{background:#dbeafe;border-color:#93c5fd;color:#1e40af;font-weight:600}
-.chip.right{background:#dcfce7;border-color:#4ade80;color:#166534;font-weight:600}
-.chip.wrong{background:#fee2e2;border-color:#f87171;color:#991b1b;font-weight:600}
-.sheet .note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
-
-/* ---------- 分数条 ---------- */
-.result{background:linear-gradient(135deg,#14304f,#24548f);color:#fff;border-radius:16px;
-  padding:18px 22px;margin:6px 0 4px;display:flex;gap:26px;align-items:center;flex-wrap:wrap;
-  box-shadow:0 10px 24px rgba(20,48,79,.25)}
-.result .big{font-size:44px;font-weight:800;line-height:1;letter-spacing:-1px}
-.result .big small{font-size:16px;font-weight:500;opacity:.75;margin-left:3px}
-.result .meta{font-size:13.5px;line-height:1.9}
-.result .meta b{font-size:16px}
-
-/* ---------- 章节 ---------- */
-.sec{display:flex;align-items:baseline;gap:12px;margin:26px 2px 8px;padding-bottom:6px;
-  border-bottom:2px solid var(--blue);}
-.sec h2{margin:0;font-size:18px;color:var(--blue);letter-spacing:.5px}
-.sec .pts{font-size:13px;color:var(--muted)}
-.tip{font-size:13px;color:var(--muted);margin:0 2px 10px}
-
-/* ---------- 题目 ---------- */
-.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;
-  scroll-margin-top:92px;box-shadow:0 2px 6px rgba(30,60,110,.04);transition:box-shadow .2s}
-.q.marked{border-left:4px solid #f0b429;padding-left:13px;background:linear-gradient(90deg,#fffdf4 0,#fff 90px)}
-.q.hidden{display:none}
-.q.flash{box-shadow:0 0 0 3px #93c5fd}
-.qhead{display:flex;align-items:center;gap:8px;margin-bottom:3px}
-.qno{min-width:24px;height:24px;padding:0 7px;border-radius:7px;background:#eaf1fb;color:#1f4e8c;
-  font-weight:700;font-size:13px;display:inline-grid;place-items:center}
-.stem{margin:2px 0 4px}
-.badge{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
-.badge.y{background:#fff3b0;color:#7a5c00;box-shadow:inset 0 0 0 1px #efc94c}
-.badge.r{background:#ffe3df;color:#b3261e;box-shadow:inset 0 0 0 1px #f3a9a0}
-
-pre.code{background:#0f172a;color:#dbe4f0;border-radius:10px;padding:12px 14px;margin:8px 0;
-  font-family:"Cascadia Code",Consolas,"Courier New",monospace;font-size:13px;line-height:1.55;
-  overflow-x:auto;white-space:pre;tab-size:4}
-pre.code.light{background:#f8fafc;color:#0f172a;border:1px solid var(--line);font-size:12.8px}
-
-/* ---------- 选项 ---------- */
-.opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.opt{display:flex;gap:8px;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;
-  padding:7px 11px;font-size:14.5px;color:inherit;cursor:pointer;transition:.15s;line-height:1.6}
-.opt:hover{background:#eff6ff;border-color:#93c5fd}
-.opt .k{font-weight:700;color:#1e40af;min-width:16px}
-.opt.sel{background:#e0edff;border-color:#3b82f6;box-shadow:inset 0 0 0 1px #3b82f6}
-.opt.correct{background:#dcfce7;border-color:#22c55e}
-.opt.correct .k{color:#15803d}
-.opt.wrong{background:#fee2e2;border-color:#ef4444}
-.opt.wrong .k{color:#b91c1c}
-.opt:disabled{cursor:default}
-.btn.mini{padding:3px 12px;font-size:13px}
-.retry{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:8px;
-  font-size:12.5px;padding:2px 12px;cursor:pointer}
-.retry:hover{background:#dbeafe}
-.tfrow{display:flex;gap:10px;margin-top:6px}
-.tfopt{display:inline-flex;align-items:center;justify-content:center;min-width:96px;padding:5px 18px}
-
-/* ---------- 填空 ---------- */
-.blank{display:inline-block;width:118px;border:none;border-bottom:2px solid #94a3b8;background:transparent;
-  font:inherit;font-size:14.5px;text-align:center;color:#1d4ed8;font-weight:600;outline:none;
-  padding:0 4px;margin:0 4px;line-height:1.5}
-.blank:focus{border-color:#2563eb;background:#eff6ff;border-radius:4px 4px 0 0}
-.blank.ok{border-color:#16a34a;color:#15803d}
-.blank.no{border-color:#dc2626;color:#b91c1c}
-.blank:disabled{opacity:1}
-
-/* ---------- 反馈 ---------- */
-.fb{margin-top:10px;border-radius:9px;padding:8px 12px;font-size:13.8px;line-height:1.65}
-.fb.ok{background:#f0fdf4;border:1px solid #a7f3d0;color:#14532d}
-.fb.no{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
-.fb .why{margin-top:3px;color:#334155;font-size:13.4px}
-
-/* ---------- 主观题 ---------- */
-textarea.ans{width:100%;min-height:84px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;
-  font:inherit;font-size:14px;resize:vertical;background:#fbfdff;color:#0f172a;outline:none;display:block}
-textarea.ans:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.18)}
-.row{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
-.ref{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
-.reft{font-size:13px;font-weight:700;color:var(--blue);margin:0 0 4px}
-.selfscore{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
-.scorebtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 12px;font-size:13px;cursor:pointer}
-.scorebtn:hover{border-color:#93c5fd}
-.scorebtn.on{background:#dcfce7;border-color:#4ade80;color:#166534;font-weight:600}
-
-/* ---------- 说明面板 ---------- */
-details.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 16px;margin:16px 0 0;font-size:13.5px}
-details.panel summary{cursor:pointer;font-weight:700;color:var(--blue);outline:none}
-details.panel ul{margin:8px 0 0;padding-left:1.2em;columns:2;column-gap:32px}
-details.panel li{break-inside:avoid;margin-bottom:3px}
-details.panel h4{margin:12px 0 2px;font-size:13px;color:#334155}
-@media (max-width:820px){details.panel ul{columns:1}}
-
-.foot{text-align:center;color:#94a3b8;font-size:12.5px;margin-top:30px}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="logo">J</div>
+    <div class="logo">📚</div>
     <div class="brand">
-      <h1>Java语言程序设计 · 专升本模拟试卷</h1>
-      <p>2026 · 满分 100 分 · 在线练习</p>
+      <h1>学习工作台</h1>
+      <p>我的课程 · 模拟试卷练习</p>
     </div>
     <div class="spacer"></div>
-    <div class="hud">
-      <div><span class="k">已答（客观题）</span><span class="v" id="hudDone">0 / 47</span>
-        <div class="bar"><i id="hudBar"></i></div></div>
-      <div><span class="k">客观题得分</span><span class="v" id="hudScore">—</span></div>
-      <div><span class="k">用时</span><span class="v" id="hudTime">00:00</span></div>
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="text" placeholder="搜索课程或试卷…">
     </div>
-    <label class="chk"><input type="checkbox" id="fMark"> 只看标记题</label>
-    <label class="chk"><input type="checkbox" id="fWrong"> 只看错题</label>
-    <button class="btn primary" id="btnSubmit">交卷</button>
-    <button class="btn" id="btnReset">重做</button>
   </div>
 </header>
 
-<div class="layout">
-  <main id="app"></main>
+<div class="wrap">
 
-  <aside class="sheet">
-    <h3>答题卡</h3>
-    <p class="sub">点击题号可跳转</p>
-    <div id="sheetBody"></div>
-    <div class="note">
-      <span class="dot" style="background:#f6c344"></span>题目左侧金色竖线 = 复习大纲中<b>黄色底纹</b>或<b>红色字体</b>标出的考点<br>
-      <span class="dot" style="background:#fff3b0;box-shadow:inset 0 0 0 1px #efc94c"></span>大纲黄底
-      <span class="dot" style="background:#ffe3df;box-shadow:inset 0 0 0 1px #f3a9a0"></span>大纲红字
+  <section class="hero">
+    <h1 id="greet">你好，今天也要加油呀</h1>
+    <p id="heroSub">把每门课的试卷集中在这里，打开即练、进度自动保存。</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="addCourseBtn">＋ 添加课程</button>
+      <button class="btn ghost2" id="tutorialBtn">📖 怎么添加试卷？</button>
     </div>
-  </aside>
+    <div class="stats">
+      <div class="stat"><div class="n" id="statCourse">0</div><div class="t">课程</div></div>
+      <div class="stat"><div class="n" id="statPaper">0</div><div class="t">试卷</div></div>
+      <div class="stat"><div class="n" id="statDone">—</div><div class="t">最近练习</div></div>
+    </div>
+  </section>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">数据保存在本机浏览器（localStorage），换浏览器或清缓存会清空 · 试卷 HTML 请与工作台放在同一文件夹</p>
 </div>
+
+<!-- 弹窗 -->
+<div class="overlay hidden" id="overlay">
+  <div class="modal">
+    <h3 id="mTitle">添加课程</h3>
+    <div class="field" id="fName">
+      <label>课程名称</label>
+      <input type="text" id="iName" placeholder="例如：高等数学">
+    </div>
+    <div class="field row" id="fMeta">
+      <div><label>图标（emoji）</label><input type="text" id="iEmoji" value="📘" maxlength="4"></div>
+      <div><label>主题色</label><input type="color" id="iColor" value="#2f6fed"></div>
+    </div>
+    <div class="field" id="fHref" style="display:none">
+      <label>试卷链接（文件名或网址）</label>
+      <input type="text" id="iHref" placeholder="例如：Java语言程序设计_专升本模拟试卷A_在线练习.html">
+      <div class="hint">与工作台放在同一文件夹时，直接填文件名即可；也可以是完整网址（http/https）。</div>
+    </div>
+    <div class="field" id="fDesc" style="display:none">
+      <label>试卷说明（选填）</label>
+      <input type="text" id="iDesc" placeholder="例如：20选择 + 17填空 + 10判断">
+    </div>
+    <div class="mfoot">
+      <button class="btn cancel" id="mCancel">取消</button>
+      <button class="btn primary" id="mOk">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 (function () {
 'use strict';
+var KEY = 'study-workbench-v1';
 
-var KEY = 'java-exam-2026-v1';
-var LETTERS = 'ABCD';
-
-/* ============ 题库（与《Java语言程序设计_专升本模拟试卷.docx》一致） ============ */
-var CHOICE = [
- {stem:'下列标识符中，合法的是（　　）。', opts:['1abc','class','_sum$','my-name'], ans:2,
-  why:'标识符不能以数字开头（A 错），不能是关键字（B 错），不能含连字符（D 错）；_sum$ 合法。', mark:'both'},
- {stem:'若一个 Java 源文件中有一个名为 Hello 的 public 类，则该源文件的文件名应为（　　）。', opts:['hello.java','Hello.java','Hello.class','Hello.txt'], ans:1,
-  why:'源文件名必须与 public 类名完全相同（区分大小写），扩展名为 .java。', mark:'yellow'},
- {stem:'下列数据类型中，属于引用数据类型的是（　　）。', opts:['int','boolean','String','char'], ans:2,
-  why:'String 是引用数据类型；int、boolean、char 是基本数据类型。', mark:'red'},
- {stem:'表达式 10/3 和 10%3 的值分别是（　　）。', opts:['3 和 1','3.33 和 1','3 和 0','1 和 3'], ans:0,
-  why:'两个整数相除结果取整：10/3 = 3；% 为取余：10%3 = 1。', mark:'red'},
- {stem:'下列表达式中，结果为 true 的是（　　）。', opts:['1 > 3 && 5 > 1','6 < 9 || 9 < 0','!(9 > 7)','9 == 9 && 8 < 1'], ans:1,
-  why:'6 < 9 为 true，|| 短路，整个表达式为 true；其余均为 false。', mark:'both'},
- {stem:'关于逻辑运算符 && 和 &，下列说法正确的是（　　）。', opts:['两者都具有短路特性','&& 具有短路特性，& 不具有短路特性','& 具有短路特性，&& 不具有短路特性','两者都不具有短路特性'], ans:1,
-  why:'&& 左边为 false 时右边不执行（有短路特性）；& 两边都执行，无短路特性。', mark:'both'},
- {stem:'Java 的 4 种整数类型中，占用内存容量最小的是（　　）。', opts:['byte','short','int','long'], ans:0,
-  why:'byte 占 1 字节，short 占 2 字节，int 占 4 字节，long 占 8 字节。', mark:'both'},
- {stem:'下列代码中，循环体执行的次数是（　　）。', code:'for (int i = 1; i < 6; i++) {\n    int sum = i + 1;\n}', opts:['4','5','6','7'], ans:1,
-  why:'i 依次取 1、2、3、4、5 时满足 i < 6，共执行 5 次；i = 6 时不满足。', mark:'red'},
- {stem:'关于数组，下列说法错误的是（　　）。', opts:['数组的长度不可变','数组元素的下标从 0 开始','数组长度可以通过 length() 方法获取','数组创建后，其元素具有默认值'], ans:2,
-  why:'数组长度是属性 length（如 a.length），不是方法，不加括号。', mark:'yellow'},
- {stem:'Java 中，int 类型数组元素的默认值是（　　）。', opts:['null','0','false','1'], ans:1,
-  why:'int 数组元素的默认值为 0；引用类型为 null，boolean 为 false。', mark:'yellow'},
- {stem:'下列访问控制符中，访问权限最小的是（　　）。', opts:['private','default','protected','public'], ans:0,
-  why:'访问权限从小到大：private < default < protected < public。', mark:'yellow'},
- {stem:'下列选项中，不属于面向对象三大特征的是（　　）。', opts:['封装','继承','多态','重载'], ans:3,
-  why:'面向对象三大特征为封装、继承、多态；重载是方法的一种机制，不是特征。', mark:null},
- {stem:'关于方法重载，下列说法正确的是（　　）。', opts:['方法名相同、参数列表不同即可构成重载','只有返回值类型不同也可以构成重载','方法重载发生在父类和子类之间','重载方法的访问权限必须相同'], ans:0,
-  why:'重载要求方法名相同且参数列表不同（类型、个数、顺序）；与返回值、访问权限无关；发生在同一个类中。', mark:'both'},
- {stem:'关于构造方法，下列说法错误的是（　　）。', opts:['构造方法名必须与类名相同','构造方法没有返回值类型','构造方法可以重载','若类中没有定义构造方法，系统不会提供任何构造方法'], ans:3,
-  why:'类中没有定义构造方法时，系统会提供默认无参构造方法；构造方法名与类名相同、无返回值类型、可重载。', mark:'both'},
- {stem:'已知 Animal 为父类、Cat 为子类，Cat 重写了 shout() 方法并定义了 move() 方法。执行下列代码，输出结果是（　　）。',
-  code:'Animal an = new Cat();\nan.shout();\nCat cat1 = (Cat) an;\ncat1.move();',
-  opts:['Animal / Move（分两行输出）','Cat / Move（分两行输出）','Animal / Animal（分两行输出）','Cat / Cat（分两行输出）'], ans:1,
-  why:'Animal an = new Cat() 是父类引用指向子类对象，an.shout() 调用子类重写的方法输出 Cat；向下转型后 cat1.move() 输出 Move。', mark:'red'},
- {stem:'关于 final 关键字，下列说法错误的是（　　）。', opts:['final 修饰的类不能被继承','final 修饰的方法不能被子类重写','final 修饰的变量只能被赋值一次','final 修饰的变量必须先声明后赋值，不能在声明时直接初始化'], ans:3,
-  why:'final 修饰的变量可以在声明时直接初始化，也可以先声明后赋值，只能被赋值一次；D 说法错误。', mark:'both'},
- {stem:'定义接口使用的关键字是（　　）。', opts:['class','interface','extends','implements'], ans:1,
-  why:'interface 用于定义接口；implements 用于实现接口；extends 用于继承。', mark:'yellow'},
- {stem:'在异常处理中，无论是否发生异常都会执行的代码块是（　　）。', opts:['try','catch','finally','throw'], ans:2,
-  why:'finally 代码块无论是否发生异常都会执行。', mark:'red'},
- {stem:'下列代码的输出结果是（　　）。',
-  code:'String s1 = "123";\nString s2 = "123";\nString s3 = new String("123");\nSystem.out.println(s1 == s2);\nSystem.out.println(s1 == s3);\nSystem.out.println(s1.equals(s3));',
-  opts:['true / false / true','true / true / true','false / false / true','true / false / false'], ans:0,
-  why:'s1、s2 指向常量池中同一个 "123" 对象，s1 == s2 为 true；s3 通过 new 在堆中创建新对象，s1 == s3 为 false；equals() 比较内容，为 true。', mark:'red'},
- {stem:'Map 集合中，通过键获取值的方法是（　　）。', opts:['get()','put()','add()','remove()'], ans:0,
-  why:'Map 通过 get(key) 按键取值；put(key, value) 用于添加/修改，remove 用于删除。', mark:'red'}
-];
-
-var FILL = [
- {pre:'Java 源程序的扩展名是', post:'。', accept:['.java','java'], pts:1,
-  why:'扩展名为 .java；编译后生成 .class 字节码文件。', mark:'yellow'},
- {pre:'一个 Java 源文件中可以有多个类，但只允许有', post:'个 public 类。', accept:['1','一'], pts:1,
-  why:'只允许有一个 public 类，且源文件名必须与该 public 类名相同。', mark:'yellow'},
- {pre:'Java 中的字符类型采用', post:'编码。', accept:['unicode'], pts:2,
-  why:'char 采用 Unicode 编码，占 2 字节。', mark:null},
- {pre:'表达式 10 % 3 的值是', post:'。', accept:['1'], pts:1,
-  why:'% 是取余运算，10 ÷ 3 商 3 余 1。', mark:'red'},
- {pre:'Java 中 boolean 类型变量（成员变量）的默认值是', post:'。', accept:['false'], pts:1,
-  why:'boolean 默认值为 false；int 为 0，引用类型为 null。', mark:null},
- {pre:'面向对象的三大特征是封装、继承和', post:'。', accept:['多态'], pts:1,
-  why:'封装、继承、多态。', mark:null},
- {pre:'类的属性使用', post:'关键字私有化后，可禁止外部直接访问。', accept:['private'], pts:1,
-  why:'private 访问权限最小，只能被本类成员访问。', mark:'yellow'},
- {pre:'方法重载要求方法名相同，但参数的个数或', post:'不同。', accept:['类型','数据类型'], pts:1,
-  why:'重载看参数的类型、个数、顺序，与返回值、访问权限无关。', mark:'red'},
- {pre:'static 修饰的成员变量称为静态变量，也称为', post:'，可以通过类名访问。', accept:['类属性'], pts:2,
-  why:'静态变量又称类属性，属于类，可用类名直接访问。', mark:'red'},
- {pre:'Java 中的类只支持', post:'继承，一个类只能有一个直接父类。', accept:['单'], pts:1,
-  why:'类只支持单继承；接口可以多实现。', mark:null},
- {pre:'', post:'是所有类的直接或间接父类，即 Java 中所有类的根类。', accept:['object'], pts:1,
-  why:'Object 是所有类的根父类。', mark:'red'},
- {pre:'子类构造方法中可以使用', post:'() 显式调用父类的构造方法，该语句必须放在构造方法的第一行。', accept:['super'], pts:1,
-  why:'super() 必须位于子类构造方法第一行。', mark:'yellow'},
- {pre:'被 final 修饰的类不能被', post:'。', accept:['继承'], pts:1,
-  why:'final 类不能被继承，final 方法不能被重写，final 变量只能赋值一次。', mark:'red'},
- {pre:'定义抽象方法需要使用', post:'关键字修饰，且抽象方法没有方法体。', accept:['abstract'], pts:1,
-  why:'abstract 修饰方法，抽象方法没有方法体，所在类必须是抽象类。', mark:'red'},
- {pre:'无论是否发生异常，finally 代码块都', post:'执行。', accept:['会','一定','都会'], pts:1,
-  why:'finally 一定会执行，即使 try/catch 中有 return。', mark:'red'},
- {pre:'String 类的', post:'() 方法可以求出字符串长度。', accept:['length'], pts:1,
-  why:'length() 返回字符串长度，注意带括号。', mark:'red'},
- {pre:'Map 集合中，通过键获取值的方法是', post:'()。', accept:['get'], pts:1,
-  why:'get(key) 按键取值，put 用于添加/修改。', mark:'red'}
-];
-
-var JUDGE = [
- {text:'Java 语言严格区分字母的大小写，Sum 和 sum 是两个不同的标识符。', ans:true, why:'Java 区分大小写。', mark:null},
- {text:'boolean 属于 Java 的基本数据类型。', ans:true, why:'boolean 是 8 种基本数据类型之一。', mark:'yellow'},
- {text:'逻辑运算符 && 和 & 都具有短路特性。', ans:false, why:'&& 和 || 有短路特性；& 和 | 没有，两边都会执行。', mark:'both'},
- {text:'switch 语句中的 case 标签必须是常量表达式，不能是变量。', ans:true, why:'case 后必须是常量或 final 常量。', mark:'red'},
- {text:'方法重载的判定依据包括方法的返回值类型。', ans:false, why:'重载只看方法名和参数列表，与返回值类型无关。', mark:'both'},
- {text:'子类重写父类方法时，访问权限不能比父类更严格。', ans:true, why:'重写时访问权限只能相同或更宽。', mark:'both'},
- {text:'抽象类可以直接通过 new 关键字创建对象。', ans:false, why:'抽象类不能实例化，必须由子类继承并重写全部抽象方法后才能实例化。', mark:'red'},
- {text:'一个类只能继承一个类，但可以实现多个接口。', ans:true, why:'类单继承，接口多实现。', mark:null},
- {text:'父类引用指向子类对象时，调用重写的方法执行的是父类中的方法。', ans:false, why:'多态：父类引用指向子类对象，调用的是子类重写后的方法。', mark:'red'},
- {text:'判断两个 String 对象的内容是否相同，应使用 equals() 方法而不是 == 运算符。', ans:true, why:'equals() 比较内容，== 比较对象地址。', mark:'red'}
-];
-
-var ANALYSIS = [
- {stem:'阅读下列程序，写出程序运行后的输出结果。',
-  code:'class Animal {\n    void shout() { System.out.println("Animal"); }\n}\nclass Cat extends Animal {\n    void shout() { System.out.println("Cat"); }\n    void move() { System.out.println("Move"); }\n}\npublic class T6 {\n    public static void main(String[] args) {\n        Animal an = new Cat();\n        an.shout();\n        Cat cat1 = (Cat) an;\n        cat1.move();\n    }\n}',
-  answer:'Cat\nMove',
-  why:'Animal an = new Cat(); 是父类引用指向子类对象（多态）。an.shout() 实际调用 Cat 重写后的 shout()，输出 Cat。Cat cat1 = (Cat) an; 是向下转型，转型后可调用 Cat 特有的 move()，输出 Move。（每行 2 分，说明 1 分）',
-  mark:'red'},
- {stem:'阅读下列程序，写出程序运行后的输出结果，并简要说明原因。',
-  code:'public class Demo {\n    public static void main(String[] args) {\n        String s1 = "123";\n        String s2 = "123";\n        String s3 = new String("123");\n        System.out.println(s1 == s2);\n        System.out.println(s1 == s3);\n        System.out.println(s1.equals(s3));\n    }\n}',
-  answer:'true\nfalse\ntrue',
-  why:'s1、s2 都指向字符串常量池中同一个 "123" 对象，地址相同，所以 s1 == s2 输出 true；s3 通过 new String("123") 在堆中新建对象，与 s1 地址不同，所以 s1 == s3 输出 false；equals() 比较内容，两者都是 "123"，所以 s1.equals(s3) 输出 true。（每行 1 分，原因 2 分）',
-  mark:'red'}
-];
-
-var PROGRAM = [
- {stem:'编程实现：从键盘输入一个三位整数，使用 / 和 % 拆出每个数字（百位、十位、个位），并计算各位数字之和。',
-  answer:'import java.util.Scanner;\n\npublic class DigitSum {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print("请输入一个三位整数：");\n        int n = sc.nextInt();\n        int bai = n / 100;          // 百位\n        int shi = n / 10 % 10;      // 十位\n        int ge = n % 10;            // 个位\n        int sum = bai + shi + ge;\n        System.out.println("百位：" + bai + "，十位：" + shi + "，个位：" + ge);\n        System.out.println("各位数字之和：" + sum);\n    }\n}',
-  why:'得分要点：Scanner 读取整数（1分）；/ 与 % 正确拆出百、十、个位（2分）；求和并输出（2分）。',
-  mark:'red'},
- {stem:'编程实现：定义一个存储 20 个整数的数组，从键盘输入数组元素，输出最大值和最小值。',
-  answer:'import java.util.Scanner;\n\npublic class ArrayMaxMin {\n    public static void main(String[] args) {\n        int[] a = new int[20];\n        Scanner sc = new Scanner(System.in);\n        System.out.println("请输入20个整数：");\n        for (int i = 0; i < a.length; i++) {\n            a[i] = sc.nextInt();\n        }\n        int max = a[0];\n        int min = a[0];\n        for (int i = 1; i < a.length; i++) {\n            if (a[i] > max) {\n                max = a[i];\n            }\n            if (a[i] < min) {\n                min = a[i];\n            }\n        }\n        System.out.println("最大值：" + max);\n        System.out.println("最小值：" + min);\n    }\n}',
-  why:'得分要点：正确定义长度为 20 的数组并循环输入（2分）；设初值 max = min = a[0] 并遍历比较（2分）；输出结果（1分）。',
-  mark:'red'},
- {stem:'编程实现：定义 Person 类，包含私有属性 name 和 age，为属性 name（和 age）提供 getter/setter 方法；创建对象并输出 name 信息。',
-  answer:'class Person {\n    private String name;\n    private int age;\n\n    public String getName() {\n        return name;\n    }\n    public void setName(String name) {\n        this.name = name;\n    }\n    public int getAge() {\n        return age;\n    }\n    public void setAge(int age) {\n        this.age = age;\n    }\n}\n\npublic class PersonTest {\n    public static void main(String[] args) {\n        Person p = new Person();\n        p.setName("张三");\n        p.setAge(20);\n        System.out.println("姓名：" + p.getName() + "，年龄：" + p.getAge());\n    }\n}',
-  why:'得分要点：private 私有属性（1分）；getter/setter 写法正确（2分）；创建对象、设置并输出 name（2分）。',
-  mark:'yellow'},
- {stem:'编程实现：（1）定义接口 RealizeValue，含抽象方法 void createValue()；（2）两个实现类：Student 类重写 createValue() 输出“学生通过学习获得知识和本领”，Teacher 类重写 createValue() 输出“教师通过教书育人为社会主义事业培养建设者和接班人”；（3）编写测试类，分别创建 Student 和 Teacher 对象并调用 createValue() 方法。',
-  answer:'interface RealizeValue {\n    void createValue();\n}\n\nclass Student implements RealizeValue {\n    public void createValue() {\n        System.out.println("学生通过学习获得知识和本领");\n    }\n}\n\nclass Teacher implements RealizeValue {\n    public void createValue() {\n        System.out.println("教师通过教书育人为社会主义事业培养建设者和接班人");\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        RealizeValue s = new Student();\n        RealizeValue t = new Teacher();\n        s.createValue();\n        t.createValue();\n    }\n}',
-  why:'得分要点：interface 正确定义抽象方法（1分）；两个实现类用 implements 并正确重写 createValue()，且访问权限为 public（每个 1.5 分，共 3 分）；测试类创建对象并调用（1分）。注意：实现接口的方法必须声明为 public。',
-  mark:'red'}
-];
+/* ============ 默认课程 ============ */
+function seed () {
+  return { courses: [
+    {
+      id: 'c-java', name: 'Java语言程序设计', emoji: '☕', color: '#2f6fed',
+      papers: [
+        { id: 'p-java-a', title: '模拟试卷（A卷）', href: 'Java语言程序设计_专升本模拟试卷A_在线练习.html',
+          desc: '单选20 · 填空17 · 判断10 · 程序分析2 · 编程4', storeKey: 'java-exam-2026-v1', tag: 'A' },
+        { id: 'p-java-b', title: '模拟试卷（B卷）', href: 'Java语言程序设计_专升本模拟试卷B_在线练习.html',
+          desc: '单选20 · 填空17 · 判断10 · 程序分析2 · 编程4', storeKey: 'java-exam-b-2026-v1', tag: 'B' }
+      ]
+    }
+  ]};
+}
 
 /* ============ 状态 ============ */
-function loadState () {
+function load () {
   try {
     var raw = localStorage.getItem(KEY);
     if (raw) {
       var o = JSON.parse(raw);
-      return {
-        ans: o.ans || {}, revealed: o.revealed || {}, self: o.self || {},
-        submitted: !!o.submitted, start: o.start || Date.now(), elapsed: o.elapsed || 0
-      };
+      if (o && Array.isArray(o.courses)) return o;
     }
   } catch (e) {}
-  return { ans: {}, revealed: {}, self: {}, submitted: false, start: Date.now(), elapsed: 0 };
+  return seed();
 }
-var S = loadState();
-function save () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+var state = load();
+function save () { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
 /* ============ 工具 ============ */
 function $(s) { return document.querySelector(s); }
-var app = $('#app');
-
-function esc (s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function esc (s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function uid () { return 'x-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
+function toast (msg) {
+  var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 1800);
 }
-function escAttr (s) { return esc(s).replace(/"/g, '&quot;'); }
+var PALETTE = ['#2f6fed','#7c3aed','#0d9488','#db2777','#ea580c','#65a30d','#0891b2','#4f46e5'];
 
-function norm (s) {
-  return String(s == null ? '' : s).toLowerCase()
-    .replace(/\s+/g, '').replace(/[()（）]/g, '')
-    .replace(/[。.,，；;！!?？]/g, '');
-}
-
-function badges (m) {
-  if (!m) return '';
-  var y = '<span class="badge y" title="复习大纲中以黄色底纹标出的知识点">大纲黄底</span>';
-  var r = '<span class="badge r" title="复习大纲中以红色字体标出的知识点">大纲红字</span>';
-  if (m === 'both') return y + r;
-  return m === 'yellow' ? y : r;
-}
-
-/* 计分 */
-function choiceScore () {
-  var s = 0;
-  CHOICE.forEach(function (q, i) { if (S.ans['c' + (i + 1)] === q.ans) s += 2; });
-  return s;
-}
-function fillScore () {
-  var s = 0;
-  FILL.forEach(function (q, i) {
-    if (q.accept.indexOf(norm(S.ans['f' + (i + 1)] || '')) > -1) s += q.pts;
+/* ============ 进度读取 ============ */
+function readProgress () {
+  var out = {};
+  state.courses.forEach(function (c) {
+    (c.papers || []).forEach(function (p) {
+      if (!p.storeKey) return;
+      try {
+        var raw = localStorage.getItem(p.storeKey);
+        if (!raw) return;
+        var o = JSON.parse(raw), ans = o.ans || {}, n = 0;
+        Object.keys(ans).forEach(function (id) { if (/^[cfj]/.test(id)) n++; });
+        out[p.id] = Math.round(n / 47 * 100);
+      } catch (e) {}
+    });
   });
-  return s;
+  return out;
 }
-function judgeScore () {
-  var s = 0;
-  JUDGE.forEach(function (q, i) { if (S.ans['j' + (i + 1)] === q.ans) s += 1; });
-  return s;
-}
-function objScore () { return choiceScore() + fillScore() + judgeScore(); }
-function selfScore () {
-  var s = 0;
-  Object.keys(S.self).forEach(function (k) { s += Number(S.self[k]) || 0; });
-  return s;
-}
-function isAnswered (kind, i) {
-  var id = kind + (i + 1);
-  if (kind === 'f') return norm(S.ans[id] || '') !== '';
-  return S.ans[id] !== undefined;
-}
-function isGraded (kind, i) {
-  var id = kind + (i + 1);
-  if (kind === 'f') return !!S.revealed[id];
-  return S.ans[id] !== undefined;
-}
-function isRight (kind, i) {
-  var id = kind + (i + 1);
-  if (kind === 'c') return S.ans[id] === CHOICE[i].ans;
-  if (kind === 'f') return FILL[i].accept.indexOf(norm(S.ans[id] || '')) > -1;
-  if (kind === 'j') return S.ans[id] === JUDGE[i].ans;
-  return false;
-}
-function answeredCount () {
-  var n = 0;
-  for (var i = 0; i < CHOICE.length; i++) if (isAnswered('c', i)) n++;
-  for (var j = 0; j < FILL.length; j++) if (isAnswered('f', j)) n++;
-  for (var k = 0; k < JUDGE.length; k++) if (isAnswered('j', k)) n++;
-  return n;
-}
-
-/* ============ 各类题目 HTML ============ */
-function choiceHTML (q, i) {
-  var id = 'c' + (i + 1);
-  var picked = S.ans[id];
-  var shown = S.submitted || S.revealed[id] || picked !== undefined;
-  var ok = shown && picked === q.ans;
-
-  var opts = q.opts.map(function (t, k) {
-    var cls = 'opt';
-    if (picked === k) cls += ' sel';
-    if (shown) {
-      if (k === q.ans) cls += ' correct';
-      if (picked === k && k !== q.ans) cls += ' wrong';
-    }
-    return '<button class="' + cls + '"' + (shown ? ' disabled' : '') + ' data-act="pick" data-id="' + id + '" data-i="' + k + '">' +
-           '<span class="k">' + LETTERS[k] + '</span><span>' + esc(t) + '</span></button>';
-  }).join('');
-
-  var fb = '';
-  if (shown) {
-    var head;
-    if (picked === undefined) head = '<b>未作答</b> · 正确答案：<b>' + LETTERS[q.ans] + '</b>　（0 分）';
-    else if (ok) head = '<b>✔ 回答正确</b> · 正确答案：<b>' + LETTERS[q.ans] + '</b>　（+2 分）';
-    else head = '<b>✘ 回答错误</b> · 你的答案：<b>' + LETTERS[picked] + '</b>，正确答案：<b>' + LETTERS[q.ans] + '</b>　（0 分）';
-    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head + '<div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
-  }
-  if (shown && picked !== undefined && !ok && !S.submitted)
-    fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
-
-  return '<div class="q' + (q.mark ? ' marked' : '') + '" id="q-' + id + '" data-id="' + id + '">' +
-    '<div class="qhead"><span class="qno">' + (i + 1) + '</span>' + badges(q.mark) + '</div>' +
-    '<div class="stem">' + esc(q.stem) + '</div>' +
-    (q.code ? '<pre class="code">' + esc(q.code) + '</pre>' : '') +
-    '<div class="opts">' + opts + '</div>' + fb + '</div>';
-}
-
-function fillHTML (q, i) {
-  var id = 'f' + (i + 1);
-  var v = S.ans[id] == null ? '' : S.ans[id];
-  var shown = S.submitted || S.revealed[id];
-  var ok = shown && q.accept.indexOf(norm(v)) > -1;
-  var cls = 'blank' + (shown ? (ok ? ' ok' : ' no') : '');
-  var input = '<input class="' + cls + '" type="text" data-act="fill" data-id="' + id + '" value="' +
-              escAttr(v) + '" autocomplete="off" spellcheck="false" placeholder="答案"' +
-              (shown ? ' disabled' : '') + '>';
-
-  var fb = '';
-  if (shown) {
-    var head = ok ? '<b>✔ 回答正确</b>　（+' + q.pts + ' 分）'
-                  : '<b>✘ 回答错误</b>　（0 分）';
-    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head +
-         ' · 参考答案：<b>' + esc(q.accept[0]) + '</b><div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
-    if (!ok && !S.submitted)
-      fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
-  } else {
-    fb = '<div class="row"><button class="btn mini" data-act="check" data-id="' + id + '">确认（或按回车）</button></div>';
-  }
-
-  return '<div class="q' + (q.mark ? ' marked' : '') + '" id="q-' + id + '" data-id="' + id + '">' +
-    '<div class="qhead"><span class="qno">' + (i + 1) + '</span>' + badges(q.mark) + '</div>' +
-    '<div class="stem">' + esc(q.pre) + ' ' + input + ' ' + esc(q.post) + '</div>' + fb + '</div>';
-}
-
-function judgeHTML (q, i) {
-  var id = 'j' + (i + 1);
-  var picked = S.ans[id];                         // true / false / undefined
-  var shown = S.submitted || S.revealed[id] || picked !== undefined;
-  var ok = shown && picked === q.ans;
-
-  var btns = [['true', '√ 正确'], ['false', '× 错误']].map(function (pair) {
-    var bv = pair[0] === 'true';
-    var cls = 'opt tfopt';
-    if (picked === bv) cls += ' sel';
-    if (shown) {
-      if (bv === q.ans) cls += ' correct';
-      if (picked === bv && bv !== q.ans) cls += ' wrong';
-    }
-    return '<button class="' + cls + '"' + (shown ? ' disabled' : '') + ' data-act="tf" data-id="' + id + '" data-v="' + pair[0] + '">' + pair[1] + '</button>';
-  }).join('');
-
-  var fb = '';
-  if (shown) {
-    var head;
-    if (picked === undefined) head = '<b>未作答</b> · 正确答案：<b>' + (q.ans ? '√' : '×') + '</b>　（0 分）';
-    else if (ok) head = '<b>✔ 回答正确</b> · 正确答案：<b>' + (q.ans ? '√' : '×') + '</b>　（+1 分）';
-    else head = '<b>✘ 回答错误</b> · 你的答案：<b>' + (picked ? '√' : '×') + '</b>，正确答案：<b>' + (q.ans ? '√' : '×') + '</b>　（0 分）';
-    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head + '<div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
-  }
-  if (shown && picked !== undefined && !ok && !S.submitted)
-    fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
-
-  return '<div class="q' + (q.mark ? ' marked' : '') + '" id="q-' + id + '" data-id="' + id + '">' +
-    '<div class="qhead"><span class="qno">' + (i + 1) + '</span>' + badges(q.mark) + '</div>' +
-    '<div class="stem">' + esc(q.text) + '</div>' +
-    '<div class="tfrow">' + btns + '</div>' + fb + '</div>';
-}
-
-function subjHTML (q, id, num, isCode) {
-  var v = S.ans[id] == null ? '' : S.ans[id];
-  var shown = !!S.revealed[id];
-  var self = S.self[id];
-  var placeholder = isCode ? '在此写出你的 Java 代码……' : '在此写出输出结果（可附简要说明）……';
-
-  var ref = '';
-  if (shown) {
-    var selfBtns = [5, 3, 0].map(function (v2) {
-      var label = v2 === 5 ? '5 分 · 全对' : (v2 === 3 ? '3 分 · 部分' : '0 分');
-      return '<button class="scorebtn' + (self === v2 ? ' on' : '') + '" data-act="self" data-id="' + id + '" data-v="' + v2 + '">' + label + '</button>';
-    }).join('');
-    ref = '<div class="ref">' +
-      '<div class="reft">' + (isCode ? '参考代码' : '参考答案') + '</div>' +
-      '<pre class="code">' + esc(q.answer) + '</pre>' +
-      '<div class="why" style="font-size:13.4px;color:#334155">' + esc(q.why) + '</div>' +
-      '<div class="selfscore">自评得分：' + selfBtns + '</div></div>';
-  }
-
-  return '<div class="q' + (q.mark ? ' marked' : '') + '" id="q-' + id + '" data-id="' + id + '">' +
-    '<div class="qhead"><span class="qno">' + num + '</span>' + badges(q.mark) + '</div>' +
-    '<div class="stem">' + esc(q.stem) + '</div>' +
-    (q.code ? '<pre class="code">' + esc(q.code) + '</pre>' : '') +
-    '<textarea class="ans" data-act="text" data-id="' + id + '" placeholder="' + placeholder + '">' + esc(v) + '</textarea>' +
-    '<div class="row"><button class="btn" data-act="reveal" data-id="' + id + '">' + (shown ? '收起参考答案' : '查看参考答案') + '</button></div>' +
-    ref + '</div>';
-}
-
-/* ============ 顶部结果条 ============ */
-function resultBanner () {
-  var o = objScore(), ss = selfScore(), total = o + ss;
-  return '<div class="result">' +
-    '<div class="big">' + total + '<small>/ 100</small></div>' +
-    '<div class="meta">' +
-      '<div><b>客观题 ' + o + ' / 70</b>　·　<b>主观题自评 ' + ss + ' / 30</b></div>' +
-      '<div>选择题 ' + choiceScore() + ' / 40　｜　填空题 ' + fillScore() + ' / 20　｜　判断题 ' + judgeScore() + ' / 10</div>' +
-      '<div style="opacity:.85">主观题请点每题下方“查看参考答案”对照，再点 5 / 3 / 0 分自评。</div>' +
-    '</div></div>';
-}
-
-/* ============ 大纲标记说明 ============ */
-var LEGEND = '<details class="panel"><summary>📌 本卷“大纲标记题”说明（点击展开）</summary>' +
- '<p class="tip" style="margin:8px 0 0">复习大纲中用 <span class="badge y">黄底</span> / <span class="badge r">红字</span> 标出的都是老师强调的考点。' +
- '本卷凡涉及这些知识点的题目都打了同样的徽标，并在题目左侧加了一条金色竖线，可用顶部“只看标记题”筛选。</p>' +
- '<h4>第一部分 · 基础知识</h4><ul>' +
- '<li>一个 Java 源程序扩展名为 .java；只允许有一个 public 类；源文件需编译后才能运行</li>' +
- '<li>标识符不能以数字开头，不能是 Java 中的关键字</li>' +
- '<li>String、Integer、Array 是引用数据类型；boolean 属于基本数据类型</li>' +
- '<li>byte 在 4 种整数类型中占内存最小（1 字节）</li>' +
- '<li>10/3 和 10%3 的结果；&& 有短路特性而 & 没有；关系运算符；结果为 true 的表达式</li>' +
- '<li>switch 的 case 标签必须是常量表达式，不能是变量；while / do...while / for；continue</li>' +
- '<li>for(int i=1;i&lt;6;i++) 循环体执行 5 次；三位整数用 / 和 % 拆位求和</li>' +
- '<li>int 数组默认值 0；a.length 是属性不是方法；20 个整数数组求最大最小值</li>' +
- '</ul>' +
- '<h4>第二部分 · 面向对象</h4><ul>' +
- '<li>类的属性用 private 关键字私有化，禁止外部直接访问</li>' +
- '<li>Person 类：私有属性 name、age，提供 getter/setter，创建对象并输出 name</li>' +
- '<li>方法重载不以方法的返回值、访问控制权限为判定依据</li>' +
- '<li>没有定义任何构造方法时，系统提供默认无参构造</li>' +
- '<li>局部变量与成员变量同名时优先级更高、使用前必须显式初始化；局部变量没有默认初始化值；代码块中的变量不能块外访问</li>' +
- '<li>extends 声明继承；Object 是所有类的默认父类</li>' +
- '<li>重写：访问权限不能比父类更严格；重写发生在父类和子类之间</li>' +
- '<li>super 访问父类的成员变量、成员方法和构造方法；super() 必须放在第一行</li>' +
- '<li>抽象类可包含成员变量、非抽象方法、构造方法；final 类不能继承、方法不能重写、变量可修饰引用数据类型</li>' +
- '<li>定义接口使用 interface；接口 RealizeValue 及 Student / Teacher 实现类</li>' +
- '<li>父类引用指向子类对象时，调用的是子类重写后的方法</li>' +
- '</ul>' +
- '<h4>第三部分 · 提升部分</h4><ul>' +
- '<li>异常分为 Error 和 Exception；自定义异常类可继承 Exception 或其子类</li>' +
- '<li>无论是否发生异常，finally 代码块都会执行</li>' +
- '<li>String 的 length()；equals() 比较内容，== 比较地址</li>' +
- '<li>String s = "abcde" 的 length()；Demo 程序的输出</li>' +
- '<li>Map 通过 get() 按键取值；Set 集合元素不能重复</li>' +
- '</ul></details>';
 
 /* ============ 渲染 ============ */
-function secHead (title, pts) {
-  return '<div class="sec"><h2>' + title + '</h2><span class="pts">' + pts + '</span></div>';
+function paperCard (c, p, prog) {
+  var tint = c.color + '1c';
+  return '<a class="paper" href="' + esc(p.href) + '" target="_blank" rel="noopener">' +
+    '<span class="bar" style="background:' + esc(c.color) + '"></span>' +
+    '<span class="body">' +
+      '<span class="t">' + esc(p.title) + (p.tag ? '<span class="tag ' + esc(p.tag.toLowerCase()) + '">' + esc(p.tag) + '卷</span>' : '') + '</span>' +
+      (p.desc ? '<span class="d">' + esc(p.desc) + '</span>' : '') +
+      (prog != null ? '<span class="progress"><i style="width:' + prog + '%"></i></span>' : '') +
+    '</span>' +
+    '<span class="go">开始 →</span>' +
+    '<button class="x" data-delpaper="' + p.id + '" data-course="' + c.id + '" title="移除该试卷">✕</button>' +
+  '</a>';
+}
+
+function courseCard (c, prog) {
+  var papers = c.papers || [];
+  return '<div class="course" data-course="' + c.id + '">' +
+    '<div class="course-head">' +
+      '<span class="cemoji" style="background:' + esc(c.color) + '1f;box-shadow:inset 0 0 0 1px ' + esc(c.color) + '40">' + esc(c.emoji || '📘') + '</span>' +
+      '<span class="info"><h2>' + esc(c.name) + '</h2><span class="meta">' + papers.length + ' 份试卷</span></span>' +
+      '<span class="btns">' +
+        '<button class="icon-btn" title="编辑课程" data-editcourse="' + c.id + '">✎</button>' +
+        '<button class="icon-btn danger" title="删除课程" data-delcourse="' + c.id + '">🗑</button>' +
+      '</span>' +
+    '</div>' +
+    '<div class="papers">' +
+      papers.map(function (p) { return paperCard(c, p, prog[p.id]); }).join('') +
+      '<button class="addpaper" data-addpaper="' + c.id + '">＋ 添加试卷</button>' +
+    '</div>' +
+  '</div>';
 }
 
 function render () {
+  var grid = $('#grid');
+  var prog = readProgress();
+  var kw = ($('#q').value || '').trim().toLowerCase();
   var html = '';
-  if (S.submitted) html += resultBanner();
-  html += LEGEND;
 
-  html += secHead('一、选择题', '每小题 2 分 · 20 题 · 共 40 分');
-  html += '<p class="tip">四个选项中只有一个正确。点选项<b>立即判分</b>：正确显示 ✔，错误显示 ✘ 并给出解析。</p>';
-  html += CHOICE.map(choiceHTML).join('');
-
-  html += secHead('二、填空题', '17 空 · 共 20 分（第 3、9、11 空各 2 分）');
-  html += '<p class="tip">在横线上输入答案，按 <b>回车</b> 或点“确认”立即判分并显示解析。</p>';
-  html += FILL.map(fillHTML).join('');
-
-  html += secHead('三、判断题', '每小题 1 分 · 10 题 · 共 10 分');
-  html += '<p class="tip">点击 √ 或 × 立即判分；答错会显示 ✘ 和解析。</p>';
-  html += JUDGE.map(judgeHTML).join('');
-
-  html += secHead('四、程序分析题', '每小题 5 分 · 2 题 · 共 10 分');
-  html += ANALYSIS.map(function (q, i) { return subjHTML(q, 'a' + (i + 1), i + 1, false); }).join('');
-
-  html += secHead('五、编程题', '每小题 5 分 · 4 题 · 共 20 分');
-  html += PROGRAM.map(function (q, i) { return subjHTML(q, 'p' + (i + 1), i + 1, true); }).join('');
-
-  html += '<p class="foot">—— 试卷结束 · 加油 ——</p>';
-
-  app.innerHTML = html;
-  updateLight();
-  applyFilters();
-}
-
-/* ============ 答题卡 / 顶栏 ============ */
-function buildSheet () {
-  var box = $('#sheetBody');
-  if (!box) return;
-  var groups = [['选择题', CHOICE, 'c'], ['填空题', FILL, 'f'], ['判断题', JUDGE, 'j']];
-  var html = '';
-  groups.forEach(function (g) {
-    html += '<div class="sg"><div class="sg-t">' + g[0] + '</div><div class="chips">';
-    g[1].forEach(function (q, i) {
-      var id = g[2] + (i + 1);
-      var cls = 'chip';
-      var gr = isGraded(g[2], i) || S.submitted;
-      if (gr) cls += isRight(g[2], i) ? ' right' : ' wrong';
-      else if (isAnswered(g[2], i)) cls += ' done';
-      html += '<span class="' + cls + '" data-jump="' + id + '">' + (i + 1) + '</span>';
-    });
-    html += '</div></div>';
+  state.courses.forEach(function (c) {
+    var hit = !kw || (c.name || '').toLowerCase().indexOf(kw) > -1 ||
+      (c.papers || []).some(function (p) { return (p.title || '').toLowerCase().indexOf(kw) > -1; });
+    if (!hit) return;
+    html += courseCard(c, prog);
   });
-  box.innerHTML = html;
+
+  if (!html) {
+    html = '<div class="empty" style="grid-column:1/-1"><div class="big">📭</div>' +
+      '<div>还没有课程或没找到匹配项。</div>' +
+      '<button class="btn primary" data-addfirst="1">＋ 添加第一门课程</button></div>';
+  }
+
+  grid.innerHTML = html;
+
+  var pc = 0; state.courses.forEach(function (c) { pc += (c.papers || []).length; });
+  $('#statCourse').textContent = state.courses.length;
+  $('#statPaper').textContent = pc;
+  var doneKeys = Object.keys(prog);
+  $('#statDone').textContent = doneKeys.length ? doneKeys.length + ' 份' : '—';
 }
 
-function updateLight () {
-  var done = answeredCount();
-  var d = $('#hudDone'); if (d) d.textContent = done + ' / 47';
-  var bar = $('#hudBar'); if (bar) bar.style.width = Math.round(done / 47 * 100) + '%';
-  var sc = $('#hudScore'); if (sc) sc.textContent = objScore() + ' / 70';
-  buildSheet();
-}
+/* ============ 弹窗 ============ */
+var mode = null, editCourseId = null;
 
-/* ============ 筛选 ============ */
-var onlyMark = false, onlyWrong = false;
-
-function findQ (id) {
-  var i = Number(id.slice(1)) - 1, k = id[0];
-  if (k === 'c') return CHOICE[i];
-  if (k === 'f') return FILL[i];
-  if (k === 'j') return JUDGE[i];
-  if (k === 'a') return ANALYSIS[i];
-  if (k === 'p') return PROGRAM[i];
-  return null;
-}
-
-function applyFilters () {
-  var qs = document.querySelectorAll('#app .q');
-  for (var i = 0; i < qs.length; i++) {
-    var el = qs[i], id = el.dataset.id, show = true;
-    if (onlyMark) { var q = findQ(id); if (!q || !q.mark) show = false; }
-    if (onlyWrong) {
-      if (id[0] === 'a' || id[0] === 'p') show = false;
-      else if (show) show = isGraded(id[0], Number(id.slice(1)) - 1) && !isRight(id[0], Number(id.slice(1)) - 1);
+function openModal (m) {
+  mode = m;
+  $('#overlay').classList.remove('hidden');
+  if (m === 'course') {
+    $('#mTitle').textContent = editCourseId ? '编辑课程' : '添加课程';
+    $('#fName').style.display = ''; $('#fMeta').style.display = '';
+    $('#fHref').style.display = 'none'; $('#fDesc').style.display = 'none';
+    if (editCourseId) {
+      var c = state.courses.find(function (x) { return x.id === editCourseId; });
+      $('#iName').value = c.name; $('#iEmoji').value = c.emoji; $('#iColor').value = c.color;
+    } else {
+      $('#iName').value = ''; $('#iEmoji').value = '📘';
+      $('#iColor').value = PALETTE[state.courses.length % PALETTE.length];
     }
-    el.classList.toggle('hidden', !show);
+  } else if (m === 'paper') {
+    $('#mTitle').textContent = '添加试卷';
+    $('#fName').style.display = ''; $('#fMeta').style.display = 'none';
+    $('#fHref').style.display = ''; $('#fDesc').style.display = '';
+    $('#iName').value = ''; $('#iHref').value = ''; $('#iDesc').value = '';
   }
+  setTimeout(function () { $('#iName').focus(); }, 60);
+}
+function closeModal () { $('#overlay').classList.add('hidden'); mode = null; editCourseId = null; }
+
+function confirmOk () {
+  var name = $('#iName').value.trim();
+  if (!name) { toast('请填写名称'); return; }
+  if (mode === 'course') {
+    if (editCourseId) {
+      var c = state.courses.find(function (x) { return x.id === editCourseId; });
+      c.name = name; c.emoji = $('#iEmoji').value.trim() || '📘'; c.color = $('#iColor').value;
+      toast('课程已更新');
+    } else {
+      state.courses.push({ id: uid(), name: name,
+        emoji: $('#iEmoji').value.trim() || '📘', color: $('#iColor').value, papers: [] });
+      toast('课程已添加，快来放一份试卷吧');
+    }
+  } else if (mode === 'paper') {
+    var href = $('#iHref').value.trim();
+    if (!href) { toast('请填写试卷链接或文件名'); return; }
+    if (!editCourseId) return;
+    var course = state.courses.find(function (x) { return x.id === editCourseId; });
+    course.papers = course.papers || [];
+    course.papers.push({ id: uid(), title: name, href: href, desc: $('#iDesc').value.trim() });
+    toast('试卷已添加');
+  }
+  save(); render(); closeModal();
 }
 
-/* ============ 交互 ============ */
-app.addEventListener('click', function (e) {
-  var t = e.target.closest ? e.target.closest('[data-act]') : null;
-  if (!t) return;
-  var act = t.dataset.act, id = t.dataset.id;
+/* ============ 事件 ============ */
+$('#addCourseBtn').addEventListener('click', function () { editCourseId = null; openModal('course'); });
+$('#mCancel').addEventListener('click', closeModal);
+$('#mOk').addEventListener('click', confirmOk);
+$('#overlay').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && !$('#overlay').classList.contains('hidden')) closeModal();
+  if (e.key === 'Enter' && !$('#overlay').classList.contains('hidden')) confirmOk();
+});
 
-  if (act === 'pick') {
-    if (S.submitted || S.ans[id] !== undefined) return;
-    S.ans[id] = Number(t.dataset.i);
-    save(); render();
-  } else if (act === 'tf') {
-    if (S.submitted || S.ans[id] !== undefined) return;
-    S.ans[id] = (t.dataset.v === 'true');
-    save(); render();
-  } else if (act === 'check') {
-    if (S.revealed[id]) return;
-    if (norm(S.ans[id] || '') === '') { alert('请先填写答案'); return; }
-    S.revealed[id] = true;
-    save(); render();
-  } else if (act === 'retry') {
-    delete S.ans[id];
-    delete S.revealed[id];
-    save(); render();
-  } else if (act === 'reveal') {
-    if (S.revealed[id]) delete S.revealed[id]; else S.revealed[id] = true;
-    save(); render();
-  } else if (act === 'self') {
-    S.self[id] = Number(t.dataset.v);
-    save(); render();
+$('#grid').addEventListener('click', function (e) {
+  var addP = e.target.closest('[data-addpaper]');
+  var delP = e.target.closest('[data-delpaper]');
+  var editC = e.target.closest('[data-editcourse]');
+  var delC = e.target.closest('[data-delcourse]');
+  var addFirst = e.target.closest('[data-addfirst]');
+
+  if (addP) { e.preventDefault(); editCourseId = addP.dataset.addpaper; openModal('paper'); return; }
+  if (editC) { editCourseId = editC.dataset.editcourse; openModal('course'); return; }
+  if (addFirst) { editCourseId = null; openModal('course'); return; }
+
+  if (delP) {
+    e.preventDefault(); e.stopPropagation();
+    var course = state.courses.find(function (x) { return x.id === delP.dataset.course; });
+    var p = (course.papers || []).find(function (x) { return x.id === delP.dataset.delpaper; });
+    if (p && confirm('确定移除试卷「' + p.title + '」吗？')) {
+      course.papers = course.papers.filter(function (x) { return x.id !== p.id; });
+      save(); render(); toast('已移除');
+    }
+    return;
+  }
+  if (delC) {
+    var c2 = state.courses.find(function (x) { return x.id === delC.dataset.delcourse; });
+    if (c2 && confirm('确定删除课程「' + c2.name + '」及其所有试卷吗？')) {
+      state.courses = state.courses.filter(function (x) { return x.id !== c2.id; });
+      save(); render(); toast('课程已删除');
+    }
   }
 });
 
-app.addEventListener('keydown', function (e) {
-  var t = e.target;
-  if (e.key === 'Enter' && t.dataset && t.dataset.act === 'fill') {
-    e.preventDefault();
-    var id = t.dataset.id;
-    if (S.revealed[id]) return;
-    if (norm(S.ans[id] || '') === '') return;
-    S.revealed[id] = true;
-    save(); render();
-  }
+$('#q').addEventListener('input', render);
+
+$('#tutorialBtn').addEventListener('click', function () {
+  alert('添加试卷步骤：\n\n1. 把试卷 HTML 文件放到工作台同一个文件夹里（桌面）。\n2. 点课程卡片上的「＋ 添加试卷」。\n3. 试卷链接里填该文件名，例如：\n   高等数学_模拟试卷1.html\n4. 保存后点卡片即可打开练习。\n\n也可以直接填网址（http/https）。');
 });
 
-app.addEventListener('input', function (e) {
-  var t = e.target;
-  if (!t.dataset) return;
-  if (t.dataset.act === 'fill') { S.ans[t.dataset.id] = t.value; save(); updateLight(); }
-  if (t.dataset.act === 'text') { S.ans[t.dataset.id] = t.value; save(); }
-});
+/* ============ 问候语 ============ */
+(function () {
+  var h = new Date().getHours();
+  var s = h < 6 ? '夜深了，注意休息' : h < 11 ? '早上好' : h < 14 ? '中午好' : h < 18 ? '下午好' : '晚上好';
+  $('#greet').textContent = s + '，今天也要加油呀';
+})();
 
-$('#sheetBody').addEventListener('click', function (e) {
-  var c = e.target.closest('.chip');
-  if (!c) return;
-  var el = document.getElementById('q-' + c.dataset.jump);
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    el.classList.add('flash');
-    setTimeout(function () { el.classList.remove('flash'); }, 900);
-  }
-});
-
-function submit () {
-  if (S.submitted) return;
-  var un = 47 - answeredCount();
-  if (un > 0 && !confirm('还有 ' + un + ' 道客观题未作答，确定交卷吗？')) return;
-  S.submitted = true;
-  S.elapsed = Date.now() - S.start;
-  save();
-  render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function reset () {
-  if (!confirm('确定重新开始一套新卷吗？当前作答记录会被清空。')) return;
-  localStorage.removeItem(KEY);
-  location.reload();
-}
-
-$('#btnSubmit').addEventListener('click', submit);
-$('#btnReset').addEventListener('click', reset);
-$('#fMark').addEventListener('change', function (e) { onlyMark = e.target.checked; applyFilters(); });
-$('#fWrong').addEventListener('change', function (e) { onlyWrong = e.target.checked; applyFilters(); });
-
-/* ============ 计时 ============ */
-function fmt (ms) {
-  var s = Math.floor(ms / 1000);
-  var m = Math.floor(s / 60);
-  return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-}
-function tickTimer () {
-  var el = $('#hudTime');
-  if (!el) return;
-  el.textContent = fmt(S.submitted ? S.elapsed : Date.now() - S.start);
-}
-setInterval(tickTimer, 1000);
-
-/* ============ 启动 ============ */
 render();
-tickTimer();
 })();
 </script>
 </body>

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java语言程序设计 · 专升本模拟试卷（B卷 · 在线练习）</title>
+<style>
+:root{
+  --ink:#1e293b; --muted:#64748b; --line:#dbe4ef; --blue:#1f4e8c; --blue2:#2f6fed;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eef2f8;color:var(--ink);
+  font:15px/1.75 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+button{font-family:inherit}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);}
+.topbar-in{max-width:1240px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1f3a5f,#2f6fed);
+  color:#fff;display:grid;place-items:center;font:700 19px/1 Consolas,monospace;}
+.brand h1{margin:0;font-size:16px;letter-spacing:.3px}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+.spacer{flex:1}
+.hud{display:flex;gap:18px;align-items:center;}
+.hud .k{font-size:11.5px;color:var(--muted);display:block;line-height:1.25}
+.hud .v{font-size:16px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.bar{height:5px;width:120px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f6fed,#22c55e);transition:width .25s}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 14px;
+  font-size:14px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#93c5fd;background:#f0f7ff}
+.btn.primary{background:linear-gradient(135deg,#24548f,#2f6fed);color:#fff;border-color:transparent;font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.chk{font-size:13px;color:#334155;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chk input{accent-color:#2f6fed}
+
+/* ---------- 布局 ---------- */
+.layout{max-width:1240px;margin:0 auto;padding:16px 22px 70px;display:grid;
+  grid-template-columns:minmax(0,1fr) 252px;gap:22px;align-items:start;}
+@media (max-width:1040px){
+  .layout{grid-template-columns:minmax(0,1fr);}
+  .sheet{position:static !important;order:-1;}
+}
+
+/* ---------- 答题卡 ---------- */
+.sheet{position:sticky;top:78px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px;box-shadow:0 6px 18px rgba(30,60,110,.06);}
+.sheet h3{margin:0 0 4px;font-size:14px;color:var(--blue);letter-spacing:.5px}
+.sheet .sub{font-size:11.5px;color:var(--muted);margin:0 0 8px}
+.sg{margin-top:8px}
+.sg-t{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{width:27px;height:27px;border-radius:7px;border:1px solid var(--line);background:#f8fafc;
+  font-size:12px;display:grid;place-items:center;cursor:pointer;color:#475569;transition:.12s;user-select:none}
+.chip:hover{border-color:#93c5fd;background:#eff6ff}
+.chip.done{background:#dbeafe;border-color:#93c5fd;color:#1e40af;font-weight:600}
+.chip.right{background:#dcfce7;border-color:#4ade80;color:#166534;font-weight:600}
+.chip.wrong{background:#fee2e2;border-color:#f87171;color:#991b1b;font-weight:600}
+.sheet .note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+
+/* ---------- 分数条 ---------- */
+.result{background:linear-gradient(135deg,#14304f,#24548f);color:#fff;border-radius:16px;
+  padding:18px 22px;margin:6px 0 4px;display:flex;gap:26px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 24px rgba(20,48,79,.25)}
+.result .big{font-size:44px;font-weight:800;line-height:1;letter-spacing:-1px}
+.result .big small{font-size:16px;font-weight:500;opacity:.75;margin-left:3px}
+.result .meta{font-size:13.5px;line-height:1.9}
+.result .meta b{font-size:16px}
+
+/* ---------- 章节 ---------- */
+.sec{display:flex;align-items:baseline;gap:12px;margin:26px 2px 8px;padding-bottom:6px;
+  border-bottom:2px solid var(--blue);}
+.sec h2{margin:0;font-size:18px;color:var(--blue);letter-spacing:.5px}
+.sec .pts{font-size:13px;color:var(--muted)}
+.tip{font-size:13px;color:var(--muted);margin:0 2px 10px}
+
+/* ---------- 题目 ---------- */
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;
+  scroll-margin-top:92px;box-shadow:0 2px 6px rgba(30,60,110,.04);transition:box-shadow .2s}
+.q.marked{border-left:4px solid #f0b429;padding-left:13px;background:linear-gradient(90deg,#fffdf4 0,#fff 90px)}
+.q.hidden{display:none}
+.q.flash{box-shadow:0 0 0 3px #93c5fd}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.qno{min-width:24px;height:24px;padding:0 7px;border-radius:7px;background:#eaf1fb;color:#1f4e8c;
+  font-weight:700;font-size:13px;display:inline-grid;place-items:center}
+.stem{margin:2px 0 4px}
+.badge{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.badge.y{background:#fff3b0;color:#7a5c00;box-shadow:inset 0 0 0 1px #efc94c}
+.badge.r{background:#ffe3df;color:#b3261e;box-shadow:inset 0 0 0 1px #f3a9a0}
+
+pre.code{background:#0f172a;color:#dbe4f0;border-radius:10px;padding:12px 14px;margin:8px 0;
+  font-family:"Cascadia Code",Consolas,"Courier New",monospace;font-size:13px;line-height:1.55;
+  overflow-x:auto;white-space:pre;tab-size:4}
+pre.code.light{background:#f8fafc;color:#0f172a;border:1px solid var(--line);font-size:12.8px}
+
+/* ---------- 选项 ---------- */
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.opt{display:flex;gap:8px;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;
+  padding:7px 11px;font-size:14.5px;color:inherit;cursor:pointer;transition:.15s;line-height:1.6}
+.opt:hover{background:#eff6ff;border-color:#93c5fd}
+.opt .k{font-weight:700;color:#1e40af;min-width:16px}
+.opt.sel{background:#e0edff;border-color:#3b82f6;box-shadow:inset 0 0 0 1px #3b82f6}
+.opt.correct{background:#dcfce7;border-color:#22c55e}
+.opt.correct .k{color:#15803d}
+.opt.wrong{background:#fee2e2;border-color:#ef4444}
+.opt.wrong .k{color:#b91c1c}
+.opt:disabled{cursor:default}
+.btn.mini{padding:3px 12px;font-size:13px}
+.retry{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:8px;
+  font-size:12.5px;padding:2px 12px;cursor:pointer}
+.retry:hover{background:#dbeafe}
+.tfrow{display:flex;gap:10px;margin-top:6px}
+.tfopt{display:inline-flex;align-items:center;justify-content:center;min-width:96px;padding:5px 18px}
+
+/* ---------- 填空 ---------- */
+.blank{display:inline-block;width:118px;border:none;border-bottom:2px solid #94a3b8;background:transparent;
+  font:inherit;font-size:14.5px;text-align:center;color:#1d4ed8;font-weight:600;outline:none;
+  padding:0 4px;margin:0 4px;line-height:1.5}
+.blank:focus{border-color:#2563eb;background:#eff6ff;border-radius:4px 4px 0 0}
+.blank.ok{border-color:#16a34a;color:#15803d}
+.blank.no{border-color:#dc2626;color:#b91c1c}
+.blank:disabled{opacity:1}
+
+/* ---------- 反馈 ---------- */
+.fb{margin-top:10px;border-radius:9px;padding:8px 12px;font-size:13.8px;line-height:1.65}
+.fb.ok{background:#f0fdf4;border:1px solid #a7f3d0;color:#14532d}
+.fb.no{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+.fb .why{margin-top:3px;color:#334155;font-size:13.4px}
+
+/* ---------- 主观题 ---------- */
+textarea.ans{width:100%;min-height:84px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+  font:inherit;font-size:14px;resize:vertical;background:#fbfdff;color:#0f172a;outline:none;display:block}
+textarea.ans:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.18)}
+.row{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.ref{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.reft{font-size:13px;font-weight:700;color:var(--blue);margin:0 0 4px}
+.selfscore{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.scorebtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 12px;font-size:13px;cursor:pointer}
+.scorebtn:hover{border-color:#93c5fd}
+.scorebtn.on{background:#dcfce7;border-color:#4ade80;color:#166534;font-weight:600}
+
+/* ---------- 说明面板 ---------- */
+details.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 16px;margin:16px 0 0;font-size:13.5px}
+details.panel summary{cursor:pointer;font-weight:700;color:var(--blue);outline:none}
+details.panel ul{margin:8px 0 0;padding-left:1.2em;columns:2;column-gap:32px}
+details.panel li{break-inside:avoid;margin-bottom:3px}
+details.panel h4{margin:12px 0 2px;font-size:13px;color:#334155}
+@media (max-width:820px){details.panel ul{columns:1}}
+
+.foot{text-align:center;color:#94a3b8;font-size:12.5px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo">J</div>
+    <div class="brand">
+      <h1>Java语言程序设计 · 专升本模拟试卷（B卷）</h1>
+      <p>2026 · B卷 · 满分 100 分 · 在线练习</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="hud">
+      <div><span class="k">已答（客观题）</span><span class="v" id="hudDone">0 / 47</span>
+        <div class="bar"><i id="hudBar"></i></div></div>
+      <div><span class="k">客观题得分</span><span class="v" id="hudScore">—</span></div>
+      <div><span class="k">用时</span><span class="v" id="hudTime">00:00</span></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="fMark"> 只看标记题</label>
+    <label class="chk"><input type="checkbox" id="fWrong"> 只看错题</label>
+    <button class="btn primary" id="btnSubmit">交卷</button>
+    <button class="btn" id="btnReset">重做</button>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="app"></main>
+
+  <aside class="sheet">
+    <h3>答题卡</h3>
+    <p class="sub">点击题号可跳转</p>
+    <div id="sheetBody"></div>
+    <div class="note">
+      <span class="dot" style="background:#f6c344"></span>题目左侧金色竖线 = 复习大纲中<b>黄色底纹</b>或<b>红色字体</b>标出的考点<br>
+      <span class="dot" style="background:#fff3b0;box-shadow:inset 0 0 0 1px #efc94c"></span>大纲黄底
+      <span class="dot" style="background:#ffe3df;box-shadow:inset 0 0 0 1px #f3a9a0"></span>大纲红字
+    </div>
+  </aside>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+var KEY = 'java-exam-b-2026-v1';
+var LETTERS = 'ABCD';
+
+/* ============ 题库（B卷：与 A 卷不重复，考点来自大纲黄底/红字标记） ============ */
+var CHOICE = [
+ {stem:'在 Java 中，使用哪个关键字来定义一个类？', opts:['class','new','public','void'], ans:0,
+  why:'使用 class 定义类；new 用于创建对象，public 是访问控制符，void 表示无返回值。', mark:'red'},
+ {stem:'关于 Java 源文件，下列说法正确的是（　　）。', opts:['一个源文件中只能有一个类','一个源文件可以包含多个类，但只允许有一个 public 类','源文件的扩展名可以任意','每个源文件中必须定义多个 public 类'], ans:1,
+  why:'源文件扩展名为 .java；一个源文件可包含多个类，但只允许有一个 public 类，且文件名必须与该 public 类名相同。', mark:'both'},
+ {stem:'下列标识符中，不合法的是（　　）。', opts:['_sum','$money','2nd','name'], ans:2,
+  why:'标识符不能以数字开头，所以 2nd 不合法；下划线、美元符号、字母均可作为开头。', mark:'both'},
+ {stem:'下列选项中，不属于引用数据类型的是（　　）。', opts:['String','Integer','数组','int'], ans:3,
+  why:'String、Integer、数组都是引用数据类型；int 是基本数据类型。', mark:'red'},
+ {stem:'下列选项中，属于 Java 基本数据类型的是（　　）。', opts:['String','boolean','Integer','数组'], ans:1,
+  why:'boolean 是 Java 的 8 种基本数据类型之一；String、Integer、数组是引用类型。', mark:'both'},
+ {stem:'Java 中，byte 类型在内存中占用的字节数是（　　）。', opts:['1','2','4','8'], ans:0,
+  why:'byte 占 1 字节，是 4 种整数类型中占用内存最小的；short 占 2、int 占 4、long 占 8 字节。', mark:'both'},
+ {stem:'表达式 7 % 3 的值是（　　）。', opts:['1','2','2.33','0'], ans:0,
+  why:'% 是取余运算：7 ÷ 3 商 2 余 1。', mark:'red'},
+ {stem:'执行语句 if (false && (i++ > 0)) ; 后，变量 i 的值会（　　）。', opts:['增加 1','保持不变','编译报错','运行时异常'], ans:1,
+  why:'&& 具有短路特性：左边为 false 时右边不执行，所以 i++ 不会执行，i 保持不变。', mark:'both'},
+ {stem:'下列运算符中，属于关系运算符的是（　　）。', opts:['&&','==','+','='], ans:1,
+  why:'== 是关系运算符；&& 是逻辑运算符，+ 是算术运算符，= 是赋值运算符。', mark:'both'},
+ {stem:'下列表达式中，结果为 true 的是（　　）。', opts:['3 > 5 || 2 > 1','1 > 3 && 5 > 1','!(2 > 1)','4 == 5'], ans:0,
+  why:'2 > 1 为 true，|| 短路，整个表达式为 true；其余各项均为 false。', mark:'both'},
+ {stem:'switch 语句中，case 标签后可以跟的是（　　）。', opts:['变量','常量表达式','方法调用的结果','任意表达式'], ans:1,
+  why:'case 标签必须是常量表达式，不能是变量；case 后跟变量会编译报错。', mark:'red'},
+ {stem:'下列循环语句中，循环体至少执行一次的是（　　）。', opts:['while 循环','for 循环','do...while 循环','以上都不一定'], ans:2,
+  why:'do...while 先执行循环体再判断条件，所以至少执行一次；while 和 for 可能一次都不执行。', mark:'red'},
+ {stem:'continue 语句的作用是（　　）。', opts:['终止整个循环','结束本次循环，进入下一次循环','跳出 switch 语句','退出方法'], ans:1,
+  why:'continue 结束本次循环并进入下一次循环；break 才是终止循环 / 跳出 switch。', mark:'red'},
+ {stem:'上述代码中，循环体执行的次数是（　　）。',
+  code:'for (int i = 0; i < 5; i++) {\n    System.out.print(i + " ");\n}',
+  opts:['4','5','6','0'], ans:1,
+  why:'i 依次取 0、1、2、3、4 共 5 次；i = 5 时不满足 i < 5。', mark:'red'},
+ {stem:'关于数组元素的默认值，下列说法错误的是（　　）。', opts:['int 数组元素默认值为 0','double 数组元素默认值为 0.0','boolean 数组元素默认值为 false','String 数组元素默认值为 ""（空串）'], ans:3,
+  why:'引用类型（如 String）数组元素的默认值为 null，不是空串。', mark:'yellow'},
+ {stem:'获取数组 a 中元素的个数，正确的是（　　）。', opts:['a.length','a.length()','a.size()','a.getSize()'], ans:0,
+  why:'length 是数组的长度属性（如 a.length），不是方法，不能加括号。', mark:'both'},
+ {stem:'下列访问控制符中，可见范围最大的是（　　）。', opts:['private','default','protected','public'], ans:3,
+  why:'public 成员能被所有类访问，可见范围最大；private 权限最小。', mark:'red'},
+ {stem:'判断两个方法是否构成重载时，不需要考虑的是（　　）。', opts:['方法名是否相同','参数的个数','参数的类型','返回值类型'], ans:3,
+  why:'重载要求方法名相同、参数列表（个数、类型、顺序）不同；与返回值类型和访问权限无关。', mark:'both'},
+ {stem:'下列关于构造方法的说法，错误的是（　　）。', opts:['构造方法名必须与类名相同','构造方法没有返回值类型','构造方法可以重载','构造方法必须写明返回值类型'], ans:3,
+  why:'构造方法名与类名相同、没有返回值类型（也不能写 void）、可以重载；D 说法错误。', mark:'red'},
+ {stem:'子类构造方法中使用 super() 显式调用父类构造方法时，super() 必须放在（　　）。', opts:['构造方法的第一行','构造方法的最后一行','构造方法中的任意位置','类定义之外'], ans:0,
+  why:'super() 调用父类构造方法时，必须放在子类构造方法的第一行。', mark:'red'}
+];
+
+var FILL = [
+ {pre:'Java 源程序编译后生成字节码文件，其扩展名是', post:'。', accept:['.class','class'], pts:1,
+  why:'源程序为 .java，编译后生成 .class 字节码文件。', mark:'both'},
+ {pre:'使用', post:'关键字来定义一个类。', accept:['class'], pts:1,
+  why:'class 用于定义类；new 用于创建对象。', mark:'red'},
+ {pre:'标识符可以由字母、数字、下划线和美元符号组成，但不能以', post:'开头。', accept:['数字'], pts:2,
+  why:'标识符不能以数字开头，也不能是 Java 中的关键字。', mark:'both'},
+ {pre:'boolean 属于 Java 的', post:'数据类型。', accept:['基本'], pts:1,
+  why:'boolean 是基本数据类型；String、Integer、数组是引用数据类型。', mark:'both'},
+ {pre:'byte 类型在内存中占', post:'个字节。', accept:['1','一'], pts:1,
+  why:'byte 占 1 字节，是 4 种整数类型中占用内存最小的。', mark:'both'},
+ {pre:'逻辑运算符', post:'具有短路特性，而 & 不具有短路特性。', accept:['&&'], pts:1,
+  why:'&& 和 || 有短路特性；& 和 | 没有，两边都会执行。', mark:'both'},
+ {pre:'continue 语句的作用是结束', post:'次循环，进入下一次循环。', accept:['本','本次','当前'], pts:1,
+  why:'continue 结束本次循环进入下一次循环；break 终止循环。', mark:'red'},
+ {pre:'数组的长度可以通过', post:'属性获取（注意不是方法）。', accept:['length'], pts:1,
+  why:'length 是数组的长度属性，如 a.length，不能加括号。', mark:'both'},
+ {pre:'int 类型数组元素的默认值是', post:'。', accept:['0'], pts:2,
+  why:'int 数组元素默认值为 0；引用类型为 null，boolean 为 false。', mark:'both'},
+ {pre:'访问控制符中可见范围最大的是', post:'。', accept:['public'], pts:1,
+  why:'public 成员能被所有类访问，可见范围最大。', mark:'red'},
+ {pre:'方法重载与方法的', post:'类型无关。', accept:['返回','返回值'], pts:2,
+  why:'重载只看方法名和参数列表（个数、类型、顺序），与返回值、访问权限无关。', mark:'both'},
+ {pre:'如果一个类没有定义任何构造方法，系统会为它提供默认的', post:'构造方法。', accept:['无参','无参数'], pts:1,
+  why:'没有定义构造方法时，系统提供默认无参构造。', mark:'both'},
+ {pre:'局部变量在使用前必须', post:'初始化，否则编译会报错。', accept:['显式','先','手动'], pts:1,
+  why:'局部变量没有默认初始化值，使用前必须显式初始化。', mark:'red'},
+ {pre:'成员变量的作用域是整个', post:'。', accept:['类'], pts:1,
+  why:'成员变量的作用域是整个类；局部变量只在定义它的代码块内有效。', mark:'red'},
+ {pre:'被 final 修饰的方法不能被', post:'。', accept:['重写','覆盖','override'], pts:1,
+  why:'final 方法不能被子类重写（覆盖）。', mark:'red'},
+ {pre:'定义接口使用的关键字是', post:'。', accept:['interface'], pts:1,
+  why:'interface 定义接口；implements 实现接口。', mark:'both'},
+ {pre:'自定义异常类可以继承', post:'或者其子类。', accept:['exception'], pts:1,
+  why:'自定义异常类一般继承 Exception 或其子类。', mark:'yellow'}
+];
+
+var JUDGE = [
+ {text:'Java 标识符可以以数字开头。', ans:false, why:'标识符不能以数字开头。', mark:'both'},
+ {text:'一个 Java 源文件中最多只能有一个类。', ans:false, why:'源文件可包含多个类，但只能有一个 public 类。', mark:'both'},
+ {text:'String 属于 Java 的基本数据类型。', ans:false, why:'String 是引用数据类型；boolean 才是基本数据类型。', mark:'red'},
+ {text:'表达式 10/3 的结果是 3.33。', ans:false, why:'两个整数相除结果取整，10/3 的结果是 3。', mark:'red'},
+ {text:'逻辑运算符 & 具有短路特性。', ans:false, why:'&& 有短路特性，& 没有，两边都会执行。', mark:'both'},
+ {text:'switch 语句中的 case 标签可以是变量。', ans:false, why:'case 标签必须是常量表达式，不能是变量。', mark:'red'},
+ {text:'父类引用指向子类对象时，调用重写的方法执行的是子类中的方法。', ans:true, why:'多态：父类引用指向子类对象，调用的是子类重写后的方法。', mark:'red'},
+ {text:'数组的长度可以通过 length() 方法获取。', ans:false, why:'length 是数组的长度属性（a.length），不是方法，不能加括号。', mark:'both'},
+ {text:'局部变量具有默认初始化值。', ans:false, why:'局部变量没有默认初始化值，使用前必须显式初始化。', mark:'both'},
+ {text:'public 修饰的成员能被所有的类访问。', ans:true, why:'public 可见范围最大，成员能被所有类访问。', mark:'red'}
+];
+
+var ANALYSIS = [
+ {stem:'阅读下列程序，写出程序运行后的输出结果，并说明 super.show() 的作用。',
+  code:'class Fu {\n    void show() { System.out.println("Fu"); }\n}\nclass Zi extends Fu {\n    void show() { System.out.println("Zi"); }\n    void print() { super.show(); }\n}\npublic class T {\n    public static void main(String[] args) {\n        Fu f = new Zi();\n        f.show();\n        Zi z = new Zi();\n        z.print();\n    }\n}',
+  answer:'Zi\nFu',
+  why:'Fu f = new Zi(); 是父类引用指向子类对象（多态），f.show() 实际调用 Zi 类重写后的 show()，输出 Zi；z.print() 中 super.show() 通过 super 关键字调用父类 Fu 的 show()，输出 Fu。（每行 2 分，super 作用说明 1 分）',
+  mark:'red'},
+ {stem:'阅读下列程序，写出程序运行后的输出结果。',
+  code:'public class Demo {\n    public static void main(String[] args) {\n        int[] a = {1, 2, 3};\n        int sum = 0;\n        for (int i = 0; i < a.length; i++) {\n            sum += a[i];\n            if (i == 1) continue;\n            System.out.print(a[i] + " ");\n        }\n        System.out.println();\n        System.out.println("sum=" + sum);\n    }\n}',
+  answer:'1 3 \nsum=6',
+  why:'i = 1 时执行 continue，跳过本次循环的输出，所以 a[1]（即 2）不输出，第一行输出 1 3；sum 在 continue 之前已经累加，sum = 1 + 2 + 3 = 6。（每行 2 分，说明 1 分）',
+  mark:'red'}
+];
+
+var PROGRAM = [
+ {stem:'编程实现：定义 Animal 类，含 shout() 方法；定义 Cat 类和 Dog 类继承 Animal，分别重写 shout() 输出“喵喵”和“汪汪”；编写测试类，用父类引用指向子类对象并调用 shout()（体现多态）。',
+  answer:'class Animal {\n    void shout() { System.out.println("动物叫"); }\n}\nclass Cat extends Animal {\n    void shout() { System.out.println("喵喵"); }\n}\nclass Dog extends Animal {\n    void shout() { System.out.println("汪汪"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal a1 = new Cat();\n        Animal a2 = new Dog();\n        a1.shout();\n        a2.shout();\n    }\n}',
+  why:'得分要点：Animal 父类定义（1分）；Cat、Dog 用 extends 继承并正确重写 shout()（2分）；测试类用父类引用指向子类对象并调用重写方法（2分）。',
+  mark:'red'},
+ {stem:'编程实现：定义抽象类 Shape，含抽象方法 double area()；定义 Circle 类继承 Shape，包含私有属性 r，提供构造方法和 getter/setter，重写 area() 返回 3.14 * r * r；编写测试类创建对象并输出面积。',
+  answer:'abstract class Shape {\n    abstract double area();\n}\nclass Circle extends Shape {\n    private double r;\n    Circle(double r) { this.r = r; }\n    public double getR() { return r; }\n    public void setR(double r) { this.r = r; }\n    double area() { return 3.14 * r * r; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Shape s = new Circle(2);\n        System.out.println("面积：" + s.area());\n    }\n}',
+  why:'得分要点：abstract class 与抽象方法定义（1分）；Circle 继承 Shape 并重写 area()（2分）；private 属性 r、构造方法与测试类输出（2分）。',
+  mark:'red'},
+ {stem:'编程实现：使用 for 循环计算 1 + 2 + … + n 的和，n 由键盘输入，输出求和结果。',
+  answer:'import java.util.Scanner;\n\npublic class Sum {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print("请输入 n：");\n        int n = sc.nextInt();\n        int sum = 0;\n        for (int i = 1; i <= n; i++) {\n            sum += i;\n        }\n        System.out.println("1 到 " + n + " 的和：" + sum);\n    }\n}',
+  why:'得分要点：Scanner 读取 n（1分）；for 循环正确（2分）；累加并输出结果（2分）。',
+  mark:'red'},
+ {stem:'编程实现：（1）定义接口 Flyable，含抽象方法 void fly()；（2）定义两个实现类 Bird 和 Airplane，Bird 的 fly() 输出“小鸟扇动翅膀飞”，Airplane 的 fly() 输出“飞机依靠发动机飞”；（3）编写测试类，分别创建两个对象并调用 fly()。',
+  answer:'interface Flyable {\n    void fly();\n}\nclass Bird implements Flyable {\n    public void fly() {\n        System.out.println("小鸟扇动翅膀飞");\n    }\n}\nclass Airplane implements Flyable {\n    public void fly() {\n        System.out.println("飞机依靠发动机飞");\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Flyable b = new Bird();\n        Flyable p = new Airplane();\n        b.fly();\n        p.fly();\n    }\n}',
+  why:'得分要点：interface 正确定义抽象方法（1分）；两个实现类用 implements 并正确重写 fly()，方法必须 public（每个 1.5 分，共 3 分）；测试类创建对象并调用（1分）。',
+  mark:'both'}
+];
+
+/* ============ 状态 ============ */
+function loadState () {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      return {
+        ans: o.ans || {}, revealed: o.revealed || {}, self: o.self || {},
+        submitted: !!o.submitted, start: o.start || Date.now(), elapsed: o.elapsed || 0
+      };
+    }
+  } catch (e) {}
+  return { ans: {}, revealed: {}, self: {}, submitted: false, start: Date.now(), elapsed: 0 };
+}
+var S = loadState();
+function save () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ============ 工具 ============ */
+function $(s) { return document.querySelector(s); }
+var app = $('#app');
+
+function esc (s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function escAttr (s) { return esc(s).replace(/"/g, '&quot;'); }
+
+function norm (s) {
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/\s+/g, '').replace(/[()（）]/g, '')
+    .replace(/[。.,，；;！!?？]/g, '');
+}
+
+function badges (m) {
+  if (!m) return '';
+  var y = '<span class="badge y" title="复习大纲中以黄色底纹标出的知识点">大纲黄底</span>';
+  var r = '<span class="badge r" title="复习大纲中以红色字体标出的知识点">大纲红字</span>';
+  if (m === 'both') return y + r;
+  return m === 'yellow' ? y : r;
+}
+
+/* 计分 */
+function choiceScore () {
+  var s = 0;
+  CHOICE.forEach(function (q, i) { if (S.ans['c' + (i + 1)] === q.ans) s += 2; });
+  return s;
+}
+function fillScore () {
+  var s = 0;
+  FILL.forEach(function (q, i) {
+    if (q.accept.indexOf(norm(S.ans['f' + (i + 1)] || '')) > -1) s += q.pts;
+  });
+  return s;
+}
+function judgeScore () {
+  var s = 0;
+  JUDGE.forEach(function (q, i) { if (S.ans['j' + (i + 1)] === q.ans) s += 1; });
+  return s;
+}
+function objScore () { return choiceScore() + fillScore() + judgeScore(); }
+function selfScore () {
+  var s = 0;
+  Object.keys(S.self).forEach(function (k) { s += Number(S.self[k]) || 0; });
+  return s;
+}
+function isAnswered (kind, i) {
+  var id = kind + (i + 1);
+  if (kind === 'f') return norm(S.ans[id] || '') !== '';
+  return S.ans[id] !== undefined;
+}
+function isGraded (kind, i) {
+  var id = kind + (i + 1);
+  if (kind === 'f') return !!S.revealed[id];
+  return S.ans[id] !== undefined;
+}
+function isRight (kind, i) {
+  var id = kind + (i + 1);
+  if (kind === 'c') return S.ans[id] === CHOICE[i].ans;
+  if (kind === 'f') return FILL[i].accept.indexOf(norm(S.ans[id] || '')) > -1;
+  if (kind === 'j') return S.ans[id] === JUDGE[i].ans;
+  return false;
+}
+function answeredCount () {
+  var n = 0;
+  for (var i = 0; i < CHOICE.length; i++) if (isAnswered('c', i)) n++;
+  for (var j = 0; j < FILL.length; j++) if (isAnswered('f', j)) n++;
+  for (var k = 0; k < JUDGE.length; k++) if (isAnswered('j', k)) n++;
+  return n;
+}
+
+/* ============ 各类题目 HTML ============ */
+function choiceHTML (q, i) {
+  var id = 'c' + (i + 1);
+  var picked = S.ans[id];
+  var shown = S.submitted || S.revealed[id] || picked !== undefined;
+  var ok = shown && picked === q.ans;
+
+  var opts = q.opts.map(function (t, k) {
+    var cls = 'opt';
+    if (picked === k) cls += ' sel';
+    if (shown) {
+      if (k === q.ans) cls += ' correct';
+      if (picked === k && k !== q.ans) cls += ' wrong';
+    }
+    return '<button class="' + cls + '"' + (shown ? ' disabled' : '') + ' data-act="pick" data-id="' + id + '" data-i="' + k + '">' +
+           '<span class="k">' + LETTERS[k] + '</span><span>' + esc(t) + '</span></button>';
+  }).join('');
+
+  var fb = '';
+  if (shown) {
+    var head;
+    if (picked === undefined) head = '<b>未作答</b> · 正确答案：<b>' + LETTERS[q.ans] + '</b>　（0 分）';
+    else if (ok) head = '<b>✔ 回答正确</b> · 正确答案：<b>' + LETTERS[q.ans] + '</b>　（+2 分）';
+    else head = '<b>✘ 回答错误</b> · 你的答案：<b>' + LETTERS[picked] + '</b>，正确答案：<b>' + LETTERS[q.ans] + '</b>　（0 分）';
+    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head + '<div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
+  }
+  if (shown && picked !== undefined && !ok && !S.submitted)
+    fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
+
+  return '<div class="q' + (q.mark ? ' marked' : '') + '" id="q-' + id + '" data-id="' + id + '">' +
+    '<div class="qhead"><span class="qno">' + (i + 1) + '</span>' + badges(q.mark) + '</div>' +
+    '<div class="stem">' + esc(q.stem) + '</div>' +
+    (q.code ? '<pre class="code">' + esc(q.code) + '</pre>' : '') +
+    '<div class="opts">' + opts + '</div>' + fb + '</div>';
+}
+
+function fillHTML (q, i) {
+  var id = 'f' + (i + 1);
+  var v = S.ans[id] == null ? '' : S.ans[id];
+  var shown = S.submitted || S.revealed[id];
+  var ok = shown && q.accept.indexOf(norm(v)) > -1;
+  var cls = 'blank' + (shown ? (ok ? ' ok' : ' no') : '');
+  var input = '<input class="' + cls + '" type="text" data-act="fill" data-id="' + id + '" value="' +
+              escAttr(v) + '" autocomplete="off" spellcheck="false" placeholder="答案"' +
+              (shown ? ' disabled' : '') + '>';
+
+  var fb = '';
+  if (shown) {
+    var head = ok ? '<b>✔ 回答正确</b>　（+' + q.pts + ' 分）'
+                  : '<b>✘ 回答错误</b>　（0 分）';
+    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head +
+         ' · 参考答案：<b>' + esc(q.accept[0]) + '</b><div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
+    if (!ok && !S.submitted)
+      fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
+  } else {
+    fb = '<div class="row"><button class="btn mini" data-act="check" data-id="' + id + '">确认（或按回车）</button></div>';
+  }
+
+  return '<div class="q' + (q.mark ? ' marked' : '') + '" id="q-' + id + '" data-id="' + id + '">' +
+    '<div class="qhead"><span class="qno">' + (i + 1) + '</span>' + badges(q.mark) + '</div>' +
+    '<div class="stem">' + esc(q.pre) + ' ' + input + ' ' + esc(q.post) + '</div>' + fb + '</div>';
+}
+
+function judgeHTML (q, i) {
+  var id = 'j' + (i + 1);
+  var picked = S.ans[id];                         // true / false / undefined
+  var shown = S.submitted || S.revealed[id] || picked !== undefined;
+  var ok = shown && picked === q.ans;
+
+  var btns = [['true', '√ 正确'], ['false', '× 错误']].map(function (pair) {
+    var bv = pair[0] === 'true';
+    var cls = 'opt tfopt';
+    if (picked === bv) cls += ' sel';
+    if (shown) {
+      if (bv === q.ans) cls += ' correct';
+      if (picked === bv && bv !== q.ans) cls += ' wrong';
+    }
+    return '<button class="' + cls + '"' + (shown ? ' disabled' : '') + ' data-act="tf" data-id="' + id + '" data-v="' + pair[0] + '">' + pair[1] + '</button>';
+  }).join('');
+
+  var fb = '';
+  if (shown) {
+    var head;
+    if (picked === undefined) head = '<b>未作答</b> · 正确答案：<b>' + (q.ans ? '√' : '×') + '</b>　（0 分）';
+    else if (ok) head = '<b>✔ 回答正确</b> · 正确答案：<b>' + (q.ans ? '√' : '×') + '</b>　（+1 分）';
+    else head = '<b>✘ 回答错误</b> · 你的答案：<b>' + (picked ? '√' : '×') + '</b>，正确答案：<b>' + (q.ans ? '√' : '×') + '</b>　（0 分）';
+    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head + '<div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
+  }
+  if (shown && picked !== undefined && !ok && !S.submitted)
+    fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
+
+  return '<div class="q' + (q.mark ? ' marked' : '') + '" id="q-' + id + '" data-id="' + id + '">' +
+    '<div class="qhead"><span class="qno">' + (i + 1) + '</span>' + badges(q.mark) + '</div>' +
+    '<div class="stem">' + esc(q.text) + '</div>' +
+    '<div class="tfrow">' + btns + '</div>' + fb + '</div>';
+}
+
+function subjHTML (q, id, num, isCode) {
+  var v = S.ans[id] == null ? '' : S.ans[id];
+  var shown = !!S.revealed[id];
+  var self = S.self[id];
+  var placeholder = isCode ? '在此写出你的 Java 代码……' : '在此写出输出结果（可附简要说明）……';
+
+  var ref = '';
+  if (shown) {
+    var selfBtns = [5, 3, 0].map(function (v2) {
+      var label = v2 === 5 ? '5 分 · 全对' : (v2 === 3 ? '3 分 · 部分' : '0 分');
+      return '<button class="scorebtn' + (self === v2 ? ' on' : '') + '" data-act="self" data-id="' + id + '" data-v="' + v2 + '">' + label + '</button>';
+    }).join('');
+    ref = '<div class="ref">' +
+      '<div class="reft">' + (isCode ? '参考代码' : '参考答案') + '</div>' +
+      '<pre class="code">' + esc(q.answer) + '</pre>' +
+      '<div class="why" style="font-size:13.4px;color:#334155">' + esc(q.why) + '</div>' +
+      '<div class="selfscore">自评得分：' + selfBtns + '</div></div>';
+  }
+
+  return '<div class="q' + (q.mark ? ' marked' : '') + '" id="q-' + id + '" data-id="' + id + '">' +
+    '<div class="qhead"><span class="qno">' + num + '</span>' + badges(q.mark) + '</div>' +
+    '<div class="stem">' + esc(q.stem) + '</div>' +
+    (q.code ? '<pre class="code">' + esc(q.code) + '</pre>' : '') +
+    '<textarea class="ans" data-act="text" data-id="' + id + '" placeholder="' + placeholder + '">' + esc(v) + '</textarea>' +
+    '<div class="row"><button class="btn" data-act="reveal" data-id="' + id + '">' + (shown ? '收起参考答案' : '查看参考答案') + '</button></div>' +
+    ref + '</div>';
+}
+
+/* ============ 顶部结果条 ============ */
+function resultBanner () {
+  var o = objScore(), ss = selfScore(), total = o + ss;
+  return '<div class="result">' +
+    '<div class="big">' + total + '<small>/ 100</small></div>' +
+    '<div class="meta">' +
+      '<div><b>客观题 ' + o + ' / 70</b>　·　<b>主观题自评 ' + ss + ' / 30</b></div>' +
+      '<div>选择题 ' + choiceScore() + ' / 40　｜　填空题 ' + fillScore() + ' / 20　｜　判断题 ' + judgeScore() + ' / 10</div>' +
+      '<div style="opacity:.85">主观题请点每题下方“查看参考答案”对照，再点 5 / 3 / 0 分自评。</div>' +
+    '</div></div>';
+}
+
+/* ============ 大纲标记说明 ============ */
+var LEGEND = '<details class="panel"><summary>📌 本卷“大纲标记题”说明（点击展开）</summary>' +
+ '<p class="tip" style="margin:8px 0 0">复习大纲中用 <span class="badge y">黄底</span> / <span class="badge r">红字</span> 标出的都是老师强调的考点。' +
+ '本卷凡涉及这些知识点的题目都打了同样的徽标，并在题目左侧加了一条金色竖线，可用顶部“只看标记题”筛选。</p>' +
+ '<h4>第一部分 · 基础知识</h4><ul>' +
+ '<li>使用 class 定义类</li>' +
+ '<li>源文件扩展名 .java；可含多个类但只有一个 public 类</li>' +
+ '<li>标识符不能以数字开头，不能是关键字</li>' +
+ '<li>String、Integer、数组是引用数据类型；boolean 是基本数据类型</li>' +
+ '<li>byte 占 1 字节（4 种整数类型中最小）</li>' +
+ '<li>7 % 3 的结果；&& 有短路特性而 & 没有；关系运算符 ==；结果为 true 的表达式</li>' +
+ '<li>switch 的 case 标签必须是常量表达式；do...while 至少执行一次；continue</li>' +
+ '<li>for(int i=0;i&lt;5;i++) 执行 5 次；int 数组默认值 0；a.length 是属性不是方法</li>' +
+ '</ul>' +
+ '<h4>第二部分 · 面向对象</h4><ul>' +
+ '<li>public 可见范围最大；private 权限最小</li>' +
+ '<li>方法重载与返回值类型、访问权限无关</li>' +
+ '<li>构造方法名与类名相同、无返回值；无构造方法时系统提供默认无参构造</li>' +
+ '<li>局部变量使用前必须显式初始化；成员变量作用域是整个类</li>' +
+ '<li>final 方法不能被重写</li>' +
+ '<li>定义接口使用 interface；类通过 implements 实现接口</li>' +
+ '<li>super() 必须放在子类构造方法第一行；父类引用指向子类对象时调用子类重写的方法</li>' +
+ '<li>抽象类 Shape 与抽象方法；Animal/Cat/Dog 继承与多态；Flyable 接口实现</li>' +
+ '</ul>' +
+ '<h4>第三部分 · 提升部分</h4><ul>' +
+ '<li>自定义异常类可继承 Exception 或其子类</li>' +
+ '</ul></details>';
+
+/* ============ 渲染 ============ */
+function secHead (title, pts) {
+  return '<div class="sec"><h2>' + title + '</h2><span class="pts">' + pts + '</span></div>';
+}
+
+function render () {
+  var html = '';
+  if (S.submitted) html += resultBanner();
+  html += LEGEND;
+
+  html += secHead('一、选择题', '每小题 2 分 · 20 题 · 共 40 分');
+  html += '<p class="tip">四个选项中只有一个正确。点选项<b>立即判分</b>：正确显示 ✔，错误显示 ✘ 并给出解析。</p>';
+  html += CHOICE.map(choiceHTML).join('');
+
+  html += secHead('二、填空题', '17 空 · 共 20 分（第 3、9、11 空各 2 分）');
+  html += '<p class="tip">在横线上输入答案，按 <b>回车</b> 或点“确认”立即判分并显示解析。</p>';
+  html += FILL.map(fillHTML).join('');
+
+  html += secHead('三、判断题', '每小题 1 分 · 10 题 · 共 10 分');
+  html += '<p class="tip">点击 √ 或 × 立即判分；答错会显示 ✘ 和解析。</p>';
+  html += JUDGE.map(judgeHTML).join('');
+
+  html += secHead('四、程序分析题', '每小题 5 分 · 2 题 · 共 10 分');
+  html += ANALYSIS.map(function (q, i) { return subjHTML(q, 'a' + (i + 1), i + 1, false); }).join('');
+
+  html += secHead('五、编程题', '每小题 5 分 · 4 题 · 共 20 分');
+  html += PROGRAM.map(function (q, i) { return subjHTML(q, 'p' + (i + 1), i + 1, true); }).join('');
+
+  html += '<p class="foot">—— 试卷结束 · 加油 ——</p>';
+
+  app.innerHTML = html;
+  updateLight();
+  applyFilters();
+}
+
+/* ============ 答题卡 / 顶栏 ============ */
+function buildSheet () {
+  var box = $('#sheetBody');
+  if (!box) return;
+  var groups = [['选择题', CHOICE, 'c'], ['填空题', FILL, 'f'], ['判断题', JUDGE, 'j']];
+  var html = '';
+  groups.forEach(function (g) {
+    html += '<div class="sg"><div class="sg-t">' + g[0] + '</div><div class="chips">';
+    g[1].forEach(function (q, i) {
+      var id = g[2] + (i + 1);
+      var cls = 'chip';
+      var gr = isGraded(g[2], i) || S.submitted;
+      if (gr) cls += isRight(g[2], i) ? ' right' : ' wrong';
+      else if (isAnswered(g[2], i)) cls += ' done';
+      html += '<span class="' + cls + '" data-jump="' + id + '">' + (i + 1) + '</span>';
+    });
+    html += '</div></div>';
+  });
+  box.innerHTML = html;
+}
+
+function updateLight () {
+  var done = answeredCount();
+  var d = $('#hudDone'); if (d) d.textContent = done + ' / 47';
+  var bar = $('#hudBar'); if (bar) bar.style.width = Math.round(done / 47 * 100) + '%';
+  var sc = $('#hudScore'); if (sc) sc.textContent = objScore() + ' / 70';
+  buildSheet();
+}
+
+/* ============ 筛选 ============ */
+var onlyMark = false, onlyWrong = false;
+
+function findQ (id) {
+  var i = Number(id.slice(1)) - 1, k = id[0];
+  if (k === 'c') return CHOICE[i];
+  if (k === 'f') return FILL[i];
+  if (k === 'j') return JUDGE[i];
+  if (k === 'a') return ANALYSIS[i];
+  if (k === 'p') return PROGRAM[i];
+  return null;
+}
+
+function applyFilters () {
+  var qs = document.querySelectorAll('#app .q');
+  for (var i = 0; i < qs.length; i++) {
+    var el = qs[i], id = el.dataset.id, show = true;
+    if (onlyMark) { var q = findQ(id); if (!q || !q.mark) show = false; }
+    if (onlyWrong) {
+      if (id[0] === 'a' || id[0] === 'p') show = false;
+      else if (show) show = isGraded(id[0], Number(id.slice(1)) - 1) && !isRight(id[0], Number(id.slice(1)) - 1);
+    }
+    el.classList.toggle('hidden', !show);
+  }
+}
+
+/* ============ 交互 ============ */
+app.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!t) return;
+  var act = t.dataset.act, id = t.dataset.id;
+
+  if (act === 'pick') {
+    if (S.submitted || S.ans[id] !== undefined) return;
+    S.ans[id] = Number(t.dataset.i);
+    save(); render();
+  } else if (act === 'tf') {
+    if (S.submitted || S.ans[id] !== undefined) return;
+    S.ans[id] = (t.dataset.v === 'true');
+    save(); render();
+  } else if (act === 'check') {
+    if (S.revealed[id]) return;
+    if (norm(S.ans[id] || '') === '') { alert('请先填写答案'); return; }
+    S.revealed[id] = true;
+    save(); render();
+  } else if (act === 'retry') {
+    delete S.ans[id];
+    delete S.revealed[id];
+    save(); render();
+  } else if (act === 'reveal') {
+    if (S.revealed[id]) delete S.revealed[id]; else S.revealed[id] = true;
+    save(); render();
+  } else if (act === 'self') {
+    S.self[id] = Number(t.dataset.v);
+    save(); render();
+  }
+});
+
+app.addEventListener('keydown', function (e) {
+  var t = e.target;
+  if (e.key === 'Enter' && t.dataset && t.dataset.act === 'fill') {
+    e.preventDefault();
+    var id = t.dataset.id;
+    if (S.revealed[id]) return;
+    if (norm(S.ans[id] || '') === '') return;
+    S.revealed[id] = true;
+    save(); render();
+  }
+});
+
+app.addEventListener('input', function (e) {
+  var t = e.target;
+  if (!t.dataset) return;
+  if (t.dataset.act === 'fill') { S.ans[t.dataset.id] = t.value; save(); updateLight(); }
+  if (t.dataset.act === 'text') { S.ans[t.dataset.id] = t.value; save(); }
+});
+
+$('#sheetBody').addEventListener('click', function (e) {
+  var c = e.target.closest('.chip');
+  if (!c) return;
+  var el = document.getElementById('q-' + c.dataset.jump);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 900);
+  }
+});
+
+function submit () {
+  if (S.submitted) return;
+  var un = 47 - answeredCount();
+  if (un > 0 && !confirm('还有 ' + un + ' 道客观题未作答，确定交卷吗？')) return;
+  S.submitted = true;
+  S.elapsed = Date.now() - S.start;
+  save();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function reset () {
+  if (!confirm('确定重新开始一套新卷吗？当前作答记录会被清空。')) return;
+  localStorage.removeItem(KEY);
+  location.reload();
+}
+
+$('#btnSubmit').addEventListener('click', submit);
+$('#btnReset').addEventListener('click', reset);
+$('#fMark').addEventListener('change', function (e) { onlyMark = e.target.checked; applyFilters(); });
+$('#fWrong').addEventListener('change', function (e) { onlyWrong = e.target.checked; applyFilters(); });
+
+/* ============ 计时 ============ */
+function fmt (ms) {
+  var s = Math.floor(ms / 1000);
+  var m = Math.floor(s / 60);
+  return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+function tickTimer () {
+  var el = $('#hudTime');
+  if (!el) return;
+  el.textContent = fmt(S.submitted ? S.elapsed : Date.now() - S.start);
+}
+setInterval(tickTimer, 1000);
+
+/* ============ 启动 ============ */
+render();
+tickTimer();
+})();
+</script>
+</body>
+</html>
