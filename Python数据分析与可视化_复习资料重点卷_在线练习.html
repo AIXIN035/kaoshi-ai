@@ -33,6 +33,7 @@ button{font-family:inherit}
 .btn:hover{border-color:#93c5fd;background:#f0f7ff}
 .btn.primary{background:linear-gradient(135deg,#24548f,#2f6fed);color:#fff;border-color:transparent;font-weight:600}
 .btn.primary:hover{filter:brightness(1.08)}
+.btn.on{background:#fff7d6;border-color:#fcd34d;color:#78350f;font-weight:600}
 .chk{font-size:13px;color:#334155;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
 .chk input{accent-color:#306998}
 
@@ -130,6 +131,7 @@ textarea.ans:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.18
 .fb.ok{background:#f0fdf4;border:1px solid #a7f3d0;color:#14532d}
 .fb.no{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
 .fb .why{margin-top:3px;color:#334155;font-size:13.4px}
+.fb.info{background:#f0f9ff;border:1px solid #bae6fd;color:#075985}
 
 .ref{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
 .reft{font-size:13px;font-weight:700;color:var(--blue);margin:0 0 4px}
@@ -164,6 +166,7 @@ details.panel li{break-inside:avoid;margin-bottom:3px}
       <div><span class="k">用时</span><span class="v" id="hudTime">00:00</span></div>
     </div>
     <label class="chk"><input type="checkbox" id="fWrong"> 只看错题</label>
+    <button class="btn" id="btnPeek" title="一键显示所有题目的答案与解析（只看答案，不判分）">显示全部答案</button>
     <button class="btn primary" id="btnSubmit">交卷</button>
     <button class="btn" id="btnReset">重做</button>
 <a class="btn" href="index.html" style="text-decoration:none" title="返回学习工作台">← 工作台</a>
@@ -296,6 +299,7 @@ function choiceHTML (q, i) {
   var picked = S.ans[id];
   var shown = S.submitted || picked !== undefined;
   var ok = shown && picked === q.ans;
+  var peek = PEEK && !shown;
 
   var opts = q.opts.map(function (t, k) {
     var cls = 'opt';
@@ -303,7 +307,7 @@ function choiceHTML (q, i) {
     if (shown) {
       if (k === q.ans) cls += ' correct';
       if (picked === k && k !== q.ans) cls += ' wrong';
-    }
+    } else if (peek && k === q.ans) cls += ' correct';
     return '<button class="' + cls + '"' + (shown ? ' disabled' : '') + ' data-act="pick" data-id="' + id + '" data-i="' + k + '">' +
            '<span class="k">' + LETTERS[k] + '</span><span>' + esc(t) + '</span></button>';
   }).join('');
@@ -315,6 +319,8 @@ function choiceHTML (q, i) {
     else if (ok) head = '<b>✔ 回答正确</b> · 正确答案：<b>' + LETTERS[q.ans] + '</b>　（+' + q.pts + ' 分）';
     else head = '<b>✘ 回答错误</b> · 你的答案：<b>' + LETTERS[picked] + '</b>，正确答案：<b>' + LETTERS[q.ans] + '</b>　（0 分）';
     fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head + '<div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
+  } else if (peek) {
+    fb = '<div class="fb info"><b>正确答案：' + LETTERS[q.ans] + '</b><div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
   }
   if (shown && picked !== undefined && !ok && !S.submitted)
     fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
@@ -330,6 +336,7 @@ function judgeHTML (q, i) {
   var picked = S.ans[id];
   var shown = S.submitted || picked !== undefined;
   var ok = shown && picked === q.ans;
+  var peek = PEEK && !shown;
 
   var btns = [true, false].map(function (bv) {
     var cls = 'opt tfopt';
@@ -337,7 +344,7 @@ function judgeHTML (q, i) {
     if (shown) {
       if (bv === q.ans) cls += ' correct';
       if (picked === bv && bv !== q.ans) cls += ' wrong';
-    }
+    } else if (peek && bv === q.ans) cls += ' correct';
     return '<button class="' + cls + '"' + (shown ? ' disabled' : '') + ' data-act="tf" data-id="' + id + '" data-v="' + (bv ? 'true' : 'false') + '">' +
            (bv ? '\u221a \u6b63\u786e' : '\u00d7 \u9519\u8bef') + '</button>';
   }).join('');
@@ -349,6 +356,8 @@ function judgeHTML (q, i) {
     else if (ok) head = '<b>\u2714 \u56de\u7b54\u6b63\u786e</b> \u00b7 \u6b63\u786e\u7b54\u6848\uff1a<b>' + (q.ans ? '\u221a \u6b63\u786e' : '\u00d7 \u9519\u8bef') + '</b>\u3000\uff08+' + q.pts + ' \u5206\uff09';
     else head = '<b>\u2718 \u56de\u7b54\u9519\u8bef</b> \u00b7 \u4f60\u7684\u7b54\u6848\uff1a<b>' + (picked ? '\u221a \u6b63\u786e' : '\u00d7 \u9519\u8bef') + '</b>\uff0c\u6b63\u786e\u7b54\u6848\uff1a<b>' + (q.ans ? '\u221a \u6b63\u786e' : '\u00d7 \u9519\u8bef') + '</b>\u3000\uff080 \u5206\uff09';
     fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head + '<div class="why"><b>\u89e3\u6790\uff1a</b>' + esc(q.why) + '</div></div>';
+  } else if (peek) {
+    fb = '<div class="fb info"><b>\u6b63\u786e\u7b54\u6848\uff1a' + (q.ans ? '\u221a \u6b63\u786e' : '\u00d7 \u9519\u8bef') + '</b><div class="why"><b>\u89e3\u6790\uff1a</b>' + esc(q.why) + '</div></div>';
   }
   if (shown && picked !== undefined && !ok && !S.submitted)
     fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">\u518d\u8bd5\u4e00\u6b21</button></div>';
@@ -378,7 +387,9 @@ function fillHTML (q, i) {
     if (!ok && !S.submitted)
       fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
   } else {
-    fb = '<div class="row"><button class="btn mini" data-act="check" data-id="' + id + '">确认判分（或按回车）</button></div>';
+    if (PEEK)
+      fb = '<div class="fb info"><b>参考答案：' + esc(q.ref) + '</b><div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
+    fb += '<div class="row"><button class="btn mini" data-act="check" data-id="' + id + '">确认判分（或按回车）</button></div>';
   }
 
   return '<div class="q" id="q-' + id + '" data-id="' + id + '">' +
@@ -402,7 +413,9 @@ function codeHTML (q, i) {
     if (!ok && !S.submitted)
       fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
   } else {
-    fb = '<div class="row"><button class="btn mini" data-act="check" data-id="' + id + '">确认判分</button></div>';
+    if (PEEK)
+      fb = '<div class="fb info"><b>参考答案：</b><pre class="code light" style="margin:6px 0 0">' + esc(q.ref) + '</pre><div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
+    fb += '<div class="row"><button class="btn mini" data-act="check" data-id="' + id + '">确认判分</button></div>';
   }
 
   return '<div class="q" id="q-' + id + '" data-id="' + id + '">' +
@@ -416,7 +429,7 @@ function codeHTML (q, i) {
 function subjHTML (q, i, isCode) {
   var id = qid(i);
   var v = S.ans[id] == null ? '' : S.ans[id];
-  var shown = !!S.revealed[id];
+  var shown = !!S.revealed[id] || PEEK;
   var self = S.self[id];
 
   var ref = '';
@@ -438,7 +451,7 @@ function subjHTML (q, i, isCode) {
     '<div class="stem">' + esc(q.stem) + '</div>' +
     (q.code ? '<pre class="code">' + esc(q.code) + '</pre>' : '') +
     '<textarea class="ans" data-act="text" data-id="' + id + '" placeholder="' + (isCode ? '在此写出完整代码……' : '在此写出你的答案……') + '">' + esc(v) + '</textarea>' +
-    '<div class="row"><button class="btn" data-act="reveal" data-id="' + id + '">' + (shown ? '收起参考答案' : '查看参考答案') + '</button></div>' +
+    '<div class="row">' + (PEEK ? '' : '<button class="btn" data-act="reveal" data-id="' + id + '">' + (S.revealed[id] ? '收起参考答案' : '查看参考答案') + '</button>') + '</div>' +
     ref + '</div>';
 }
 
@@ -478,6 +491,7 @@ var LEGEND = '<details class="panel"><summary>📌 本卷说明（点击展开�
  '</ul>' +
  '<p class="tip">自动判分 80 分（填空 40 + 选择 20 + 判断 10 + 程序分析 10）+ 主观题自评 20 分（简答 4 题 × 5 分）= 满分 100 分。文字类填空采用宽松判分（意思对即可）。</p>' +
  '<p class="tip">⚠️ 订正：复习资料第 24 条写“loc 切片左闭右开、iloc 左闭右闭”，与实际 pandas 相反——loc 的切片两端都包含，iloc 的切片不含右端。本卷相应题目按实际 pandas 行为给出答案。</p>' +
+ '<p class="tip">🔎 右上角的“显示全部答案”可一键把 46 题的答案与解析全部展开（只是查看，<b>不计入成绩</b>），再点一次收起。</p>' +
  '</details>';
 
 /* ============ 渲染 ============ */
@@ -545,6 +559,7 @@ function updateLight () {
 
 /* ============ 筛选 ============ */
 var onlyWrong = false;
+var PEEK = false;
 
 function applyFilters () {
   var qs = document.querySelectorAll('#app .q');
@@ -585,6 +600,7 @@ app.addEventListener('click', function (e) {
     save(); render();
   } else if (act === 'self') {
     S.self[id] = Number(t.dataset.v);
+    S.revealed[id] = true;   /* 自评后该题算已批改（含“显示全部答案”下直接自评） */
     save(); render();
   }
 });
@@ -640,6 +656,19 @@ function reset () {
 $('#btnSubmit').addEventListener('click', submit);
 $('#btnReset').addEventListener('click', reset);
 $('#fWrong').addEventListener('change', function (e) { onlyWrong = e.target.checked; applyFilters(); });
+$('#btnPeek').addEventListener('click', togglePeek);
+
+function togglePeek () {
+  PEEK = !PEEK;
+  syncPeekBtn();
+  render();
+}
+function syncPeekBtn () {
+  var b = $('#btnPeek');
+  if (!b) return;
+  b.classList.toggle('on', PEEK);
+  b.textContent = PEEK ? '隐藏全部答案' : '显示全部答案';
+}
 
 /* ============ 计时 ============ */
 function fmt (ms) {
@@ -656,6 +685,7 @@ setInterval(tickTimer, 1000);
 
 /* ============ 启动 ============ */
 render();
+syncPeekBtn();
 tickTimer();
 })();
 </script>
