@@ -247,14 +247,16 @@ function seed () {
         { id: 'p-py-2', title: '期末复习题（含解析）', href: 'Python数据分析与可视化_期末复习题_在线练习.html',
           desc: '填空30 · 选择31 · 程序分析9 · 简答1 · 程序设计2', storeKey: 'python-review-v1', total: 73 },
         { id: 'p-py-3', title: '综合练习卷', href: 'Python数据分析与可视化_综合练习卷_在线练习.html',
-          desc: '单选30 · 判断20 · 程序填空10', storeKey: 'python-zhlx-v1', total: 60 }
+          desc: '单选30 · 判断20 · 程序填空10', storeKey: 'python-zhlx-v1', total: 60 },
+        { id: 'p-py-4', title: '复习资料重点卷', href: 'Python数据分析与可视化_复习资料重点卷_在线练习.html',
+          desc: '填空20 · 选择10 · 判断10 · 简答4 · 程序分析2', storeKey: 'python-ziliao-v1', total: 46 }
       ]
     }
   ]};
 }
 
 /* ============ 状态 ============ */
-var SEED_VER = 4;   /* 每次改 seed 后 +1：旧存档会自动补齐新增的试卷 */
+var SEED_VER = 5;   /* 每次改 seed 后 +1：旧存档会自动补齐新增的试卷 */
 
 function load () {
   try {

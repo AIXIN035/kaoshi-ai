@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python数据分析与可视化 · 复习资料重点卷（在线练习）</title>
+<style>
+:root{
+  --ink:#1e293b; --muted:#64748b; --line:#dbe4ef; --blue:#1f4e8c; --blue2:#2f6fed;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eef2f8;color:var(--ink);
+  font:15px/1.75 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+button{font-family:inherit}
+
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);}
+.topbar-in{max-width:1240px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#306998,#ffe873);
+  color:#fff;display:grid;place-items:center;font:700 19px/1 Consolas,monospace;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.brand h1{margin:0;font-size:16px;letter-spacing:.3px}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+.spacer{flex:1}
+.hud{display:flex;gap:18px;align-items:center;}
+.hud .k{font-size:11.5px;color:var(--muted);display:block;line-height:1.25}
+.hud .v{font-size:16px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.bar{height:5px;width:120px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#306998,#ffd43b);transition:width .25s}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 14px;
+  font-size:14px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#93c5fd;background:#f0f7ff}
+.btn.primary{background:linear-gradient(135deg,#24548f,#2f6fed);color:#fff;border-color:transparent;font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.chk{font-size:13px;color:#334155;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chk input{accent-color:#306998}
+
+.layout{max-width:1240px;margin:0 auto;padding:16px 22px 70px;display:grid;
+  grid-template-columns:minmax(0,1fr) 252px;gap:22px;align-items:start;}
+@media (max-width:1040px){
+  .layout{grid-template-columns:minmax(0,1fr);}
+  .sheet{position:static !important;order:-1;}
+}
+
+.sheet{position:sticky;top:78px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px;box-shadow:0 6px 18px rgba(30,60,110,.06);max-height:calc(100vh - 100px);overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:14px;color:var(--blue);letter-spacing:.5px}
+.sheet .sub{font-size:11.5px;color:var(--muted);margin:0 0 8px}
+.sg{margin-top:8px}
+.sg-t{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{width:27px;height:27px;border-radius:7px;border:1px solid var(--line);background:#f8fafc;
+  font-size:12px;display:grid;place-items:center;cursor:pointer;color:#475569;transition:.12s;user-select:none}
+.chip:hover{border-color:#93c5fd;background:#eff6ff}
+.chip.done{background:#dbeafe;border-color:#93c5fd;color:#1e40af;font-weight:600}
+.chip.right{background:#dcfce7;border-color:#4ade80;color:#166534;font-weight:600}
+.chip.wrong{background:#fee2e2;border-color:#f87171;color:#991b1b;font-weight:600}
+.sheet .note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+
+.result{background:linear-gradient(135deg,#14304f,#24548f);color:#fff;border-radius:16px;
+  padding:18px 22px;margin:6px 0 4px;display:flex;gap:26px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 24px rgba(20,48,79,.25)}
+.result .big{font-size:44px;font-weight:800;line-height:1;letter-spacing:-1px}
+.result .big small{font-size:16px;font-weight:500;opacity:.75;margin-left:3px}
+.result .meta{font-size:13.5px;line-height:1.9}
+.result .meta b{font-size:16px}
+
+.sec{display:flex;align-items:baseline;gap:12px;margin:26px 2px 8px;padding-bottom:6px;
+  border-bottom:2px solid var(--blue);}
+.sec h2{margin:0;font-size:18px;color:var(--blue);letter-spacing:.5px}
+.sec .pts{font-size:13px;color:var(--muted)}
+.tip{font-size:13px;color:var(--muted);margin:0 2px 10px}
+
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;
+  scroll-margin-top:92px;box-shadow:0 2px 6px rgba(30,60,110,.04);transition:box-shadow .2s}
+.q.hidden{display:none}
+.q.flash{box-shadow:0 0 0 3px #93c5fd}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.qno{min-width:24px;height:24px;padding:0 7px;border-radius:7px;background:#eaf1fb;color:#1f4e8c;
+  font-weight:700;font-size:13px;display:inline-grid;place-items:center}
+.stem{margin:2px 0 4px;white-space:pre-line}
+.tag{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.tag.f{background:#e8f0fe;color:#1e40af;box-shadow:inset 0 0 0 1px #93c5fd}
+.tag.c{background:#f3e8ff;color:#6b21a8;box-shadow:inset 0 0 0 1px #d8b4fe}
+.tag.a{background:#fef3c7;color:#92400e;box-shadow:inset 0 0 0 1px #fcd34d}
+.tag.s{background:#dcfce7;color:#166534;box-shadow:inset 0 0 0 1px #86efac}
+.tag.p{background:#ffe4e6;color:#9f1239;box-shadow:inset 0 0 0 1px #fda4af}
+.tag.zy{background:#e0f2fe;color:#075985;box-shadow:inset 0 0 0 1px #7dd3fc}
+
+pre.code{background:#0f172a;color:#dbe4f0;border-radius:10px;padding:12px 14px;margin:8px 0;
+  font-family:"Cascadia Code",Consolas,"Courier New",monospace;font-size:13px;line-height:1.55;
+  overflow-x:auto;white-space:pre;tab-size:4}
+pre.code.light{background:#f8fafc;color:#0f172a;border:1px solid var(--line);font-size:12.8px}
+
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.opt{display:flex;gap:8px;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;
+  padding:7px 11px;font-size:14.5px;color:inherit;cursor:pointer;transition:.15s;line-height:1.6}
+.opt:hover{background:#eff6ff;border-color:#93c5fd}
+.opt .k{font-weight:700;color:#1e40af;min-width:16px}
+.opt.sel{background:#e0edff;border-color:#3b82f6;box-shadow:inset 0 0 0 1px #3b82f6}
+.opt.correct{background:#dcfce7;border-color:#22c55e}
+.opt.correct .k{color:#15803d}
+.opt.wrong{background:#fee2e2;border-color:#ef4444}
+.opt.wrong .k{color:#b91c1c}
+.opt:disabled{cursor:default}
+.btn.mini{padding:3px 12px;font-size:13px}
+.retry{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:8px;
+  font-size:12.5px;padding:2px 12px;cursor:pointer}
+.retry:hover{background:#dbeafe}
+.tfrow{display:flex;gap:10px;margin-top:6px}
+.tfopt{display:inline-flex;align-items:center;justify-content:center;min-width:96px;padding:5px 18px;text-align:center}
+
+/* 填空题横线输入框 */
+.blank{display:inline-block;width:130px;border:none;border-bottom:2px solid #94a3b8;background:transparent;
+  font:inherit;font-size:14.5px;text-align:center;color:#1d4ed8;font-weight:600;outline:none;
+  padding:0 4px;margin:0 4px;line-height:1.5}
+.blank:focus{border-color:#2563eb;background:#eff6ff;border-radius:4px 4px 0 0}
+.blank.ok{border-color:#16a34a;color:#15803d}
+.blank.no{border-color:#dc2626;color:#b91c1c}
+.blank:disabled{opacity:1}
+
+textarea.ans{width:100%;min-height:84px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+  font:13px/1.6 "Cascadia Code",Consolas,"Courier New",monospace;resize:vertical;background:#fbfdff;color:#0f172a;outline:none;display:block}
+textarea.ans:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.18)}
+.row{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.fb{margin-top:10px;border-radius:9px;padding:8px 12px;font-size:13.8px;line-height:1.65}
+.fb.ok{background:#f0fdf4;border:1px solid #a7f3d0;color:#14532d}
+.fb.no{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+.fb .why{margin-top:3px;color:#334155;font-size:13.4px}
+
+.ref{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.reft{font-size:13px;font-weight:700;color:var(--blue);margin:0 0 4px}
+.selfscore{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.scorebtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 12px;font-size:13px;cursor:pointer}
+.scorebtn:hover{border-color:#93c5fd}
+.scorebtn.on{background:#dcfce7;border-color:#4ade80;color:#166534;font-weight:600}
+
+details.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 16px;margin:16px 0 0;font-size:13.5px}
+details.panel summary{cursor:pointer;font-weight:700;color:var(--blue);outline:none}
+details.panel ul{margin:8px 0 0;padding-left:1.2em;columns:2;column-gap:32px}
+details.panel li{break-inside:avoid;margin-bottom:3px}
+@media (max-width:820px){details.panel ul{columns:1}}
+
+.foot{text-align:center;color:#94a3b8;font-size:12.5px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo">Py</div>
+    <div class="brand">
+      <h1>Python数据分析与可视化 · 复习资料重点卷</h1>
+      <p>《Python复习资料（专升本）》· 共 46 题 · 满分 100 分 · 在线练习</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="hud">
+      <div><span class="k">已答</span><span class="v" id="hudDone">0 / 46</span>
+        <div class="bar"><i id="hudBar"></i></div></div>
+      <div><span class="k">自动判分</span><span class="v" id="hudScore">—</span></div>
+      <div><span class="k">用时</span><span class="v" id="hudTime">00:00</span></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="fWrong"> 只看错题</label>
+    <button class="btn primary" id="btnSubmit">交卷</button>
+    <button class="btn" id="btnReset">重做</button>
+<a class="btn" href="index.html" style="text-decoration:none" title="返回学习工作台">← 工作台</a>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="app"></main>
+
+  <aside class="sheet">
+    <h3>答题卡</h3>
+    <p class="sub">点击题号可跳转</p>
+    <div id="sheetBody"></div>
+    <div class="note">
+      本卷依据《Python复习资料（专升本）》的 24 条知识点整理，按
+      Python 基础 → NumPy → pandas → Matplotlib 编排。<br>
+      共 46 题：填空 20 · 选择 10 · 判断 10 · 简答 4 · 程序分析 2。满分 100 分。
+    </div>
+  </aside>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+var KEY = 'python-ziliao-v1';
+var LETTERS = 'ABCD';
+
+var QS = [{"k": "fill", "sec": 0, "pre": "Python 中用于获取用户键盘输入的函数是", "post": "。", "ref": "input()", "why": "input() 从键盘读取一行文本并返回字符串；输出用 print()。", "pts": 2, "accept": ["input()", "input", "input ()", "input（）"]}, {"k": "fill", "sec": 0, "pre": "NumPy 数组获取数组元素总个数的属性是", "post": "。", "ref": "size", "why": "arr.size 返回元素总个数；arr.shape 返回各轴长度，arr.ndim 返回维数。", "pts": 2, "accept": ["size", "arr.size", ".size", "ndarray.size", "array.size"], "keys": ["size"]}, {"k": "fill", "sec": 0, "pre": "np.ones((3,4)) 生成数组全部元素值为", "post": "。", "ref": "1", "why": "ones(shape) 按给定形状生成全 1 数组（默认浮点型，显示为 1.）。", "pts": 2, "accept": ["1", "1.0", "全1", "全 1", "一"]}, {"k": "fill", "sec": 0, "pre": "NumPy 中 flatten() 函数的作用是", "post": "。", "ref": "将多维数组展平为一维数组", "why": "flatten() 把多维数组按行展开成一维数组并返回副本；ravel() 也是展平，但返回视图。", "pts": 2, "accept": ["将多维数组展平为一维数组", "将多维数组展平为一维数组，并返回副本", "多维数组展平为一维数组", "展平为一维数组", "将多维数组展平", "把多维数组展平为一维数组"], "keys": ["展平"]}, {"k": "fill", "sec": 0, "pre": "NumPy 中 np.argmax() 函数返回数组", "post": "。", "ref": "最大值对应的索引", "why": "argmax() 返回最大值所在的位置（索引）；max() 才返回最大值本身。", "pts": 2, "accept": ["最大值对应的索引", "最大值的索引", "最大值索引", "最大值下标", "最大值的下标", "最大值对应的下标", "最大值的位置"], "re": "最大.*(下标|索引|位置)"}, {"k": "fill", "sec": 0, "pre": "arr = np.array([2,4,6,8])；arr[arr<6] 的运行结果为", "post": "。", "ref": "array([2, 4])", "why": "布尔索引：arr<6 得到 [True, True, False, False]，取出 2 和 4，结果是 array([2, 4])。", "pts": 2, "accept": ["array([2, 4])", "array([2,4])", "[2 4]", "[2, 4]", "[2,4]", "array([2 4])"]}, {"k": "fill", "sec": 0, "pre": "np.where() 可以根据条件", "post": "数组元素。", "ref": "筛选或替换", "why": "np.where(条件, x, y)：条件为真取 x、为假取 y，常用于按条件筛选或替换数组元素。", "pts": 2, "accept": ["筛选或替换", "筛选", "替换", "选择（替换）", "选择或替换", "按条件筛选或替换"], "keys": ["筛选", "替换"]}, {"k": "fill", "sec": 0, "pre": "Pandas 读取 csv 文件的函数是", "post": "。", "ref": "pd.read_csv()", "why": "pd.read_csv(\"文件名\") 读取 CSV 并返回 DataFrame；读 Excel 用 pd.read_excel()。", "pts": 2, "accept": ["pd.read_csv()", "pd.read_csv", "read_csv()", "read_csv", "pandas.read_csv()", "pandas.read_csv"]}, {"k": "fill", "sec": 0, "pre": "Pandas 中用于填充缺失值的函数是", "post": "。", "ref": "fillna()", "why": "fillna() 用指定值或指定方法填充缺失值；dropna() 是删除缺失值。", "pts": 2, "accept": ["fillna()", "fillna", "df.fillna()", "df.fillna"]}, {"k": "fill", "sec": 0, "pre": "for i in range(3,8) 循环一共执行", "post": "次。", "ref": "5", "why": "range(3,8) 依次取 3、4、5、6、7，共 5 个值，所以循环 5 次（不含结束值 8）。", "pts": 2, "accept": ["5", "5次", "5 次", "五"]}, {"k": "fill", "sec": 0, "pre": "b = np.arange(12).reshape(3,4)，b.ndim 的值为", "post": "。", "ref": "2", "why": "reshape(3,4) 后是 3 行 4 列的二维数组，ndim 表示维数，值为 2。", "pts": 2, "accept": ["2", "2维", "二维", "二"]}, {"k": "fill", "sec": 0, "pre": "Pandas 中 DataFrame 是", "post": "维带标签的数据结构。", "ref": "2", "why": "DataFrame 有行索引和列索引，是二维表格型数据结构。", "pts": 2, "accept": ["2", "2维", "二", "两", "二维"]}, {"k": "fill", "sec": 0, "pre": "ser=pd.Series([50,60,70],index=[\"x\",\"y\",\"z\"])，ser[\"x\"] 取值为", "post": "。", "ref": "50", "why": "Series 用标签索引取值，标签 \"x\" 对应第一个值 50。", "pts": 2, "accept": ["50"]}, {"k": "fill", "sec": 0, "pre": "plt.title() 函数用来设置图表", "post": "。", "ref": "标题", "why": "title() 设置图表标题；xlabel()/ylabel() 设置 x、y 轴标签。", "pts": 2, "accept": ["标题", "图标题", "图表标题", "题目"]}, {"k": "fill", "sec": 0, "pre": "Matplotlib 创建画布对象的函数是", "post": "。", "ref": "plt.figure()", "why": "plt.figure() 创建画布对象；plt.subplots() 则同时创建画布和子图。常用参数 figsize 设画布宽高、dpi 设分辨率。", "pts": 2, "accept": ["plt.figure()", "plt.figure", "figure()", "figure", "plt.figure ()"]}, {"k": "fill", "sec": 0, "pre": "plt.xlabel() 的功能是设置", "post": "。", "ref": "x 轴标签", "why": "xlabel() 设置 x 轴（横轴）标签，ylabel() 设置 y 轴标签。", "pts": 2, "accept": ["x轴标签", "x轴标题", "x轴名称", "横轴标签", "横轴名称", "x 轴标签", "x label", "xlabel"], "keys": ["x轴", "横轴"]}, {"k": "fill", "sec": 0, "pre": "df.index 属性获取 DataFrame 的", "post": "。", "ref": "行索引", "why": "index 是行索引（行标签）；columns 是列索引（列标签）。", "pts": 2, "accept": ["行索引", "行标签", "行名", "行索引（行标签）"], "keys": ["行"]}, {"k": "fill", "sec": 0, "pre": "Matplotlib 保存图片到本地的函数是", "post": "。", "ref": "plt.savefig()", "why": "plt.savefig(\"文件名.png\") 把当前图像保存到本地文件。", "pts": 2, "accept": ["plt.savefig()", "plt.savefig", "savefig()", "savefig"]}, {"k": "fill", "sec": 0, "pre": "df.sort_index(axis=1) 代表按照", "post": "进行排序。", "ref": "列索引", "why": "axis=1 表示按列方向，即按列索引（列名）排序；axis=0 才是按行索引排序。", "pts": 2, "accept": ["列索引", "列名", "列标签", "列索引（列名）", "列名（列索引）", "列"]}, {"k": "fill", "sec": 0, "pre": "Pandas 中 agg() 函数主要用于实现", "post": "操作。", "ref": "聚合", "why": "agg() 可对分组对象或 DataFrame 同时应用多个聚合函数，如 sum、mean、count 等。", "pts": 2, "accept": ["聚合", "聚合（多种统计汇总）", "聚合操作", "聚合统计", "多种统计汇总", "汇总"], "keys": ["聚合"]}, {"k": "choice", "sec": 1, "stem": "下列关于 NumPy 广播机制的说法，正确的是（　）", "opts": ["只有两个数组形状完全相同时才能做算术运算", "形状不同时自动扩展数组使二者形状匹配再运算：从后往前对齐维度，维度为 1 的可以广播", "广播机制只能用于加法运算", "任意两个形状不同的数组都能互相广播"], "ans": 1, "why": "广播：两个形状不完全相同的数组做算术运算时，NumPy 自动扩展数组使形状匹配再运算，规则是从后往前对齐维度，维度为 1 的（或缺少的）维度可以广播；某个维度长度既不为 1 又不相等时才会报错。", "pts": 2}, {"k": "choice", "sec": 1, "stem": "若 a = np.array([[1,2,3],[4,5,6]])，b = np.array([10,20,30])，则 a + b 的结果为（　）", "opts": ["[[11, 12, 13], [14, 15, 16]]", "[[11, 22, 33], [14, 25, 36]]", "[[11, 22, 33], [41, 52, 63]]", "报错，形状不同不能相加"], "ans": 1, "why": "b 的形状 (3,) 与 a 的 (2,3) 从后往前对齐：最后一维 3 相等，b 被扩展成两行[[10,20,30],[10,20,30]]，于是 a+b = [[11,22,33],[14,25,36]]。这就是广播机制。", "pts": 2}, {"k": "choice", "sec": 1, "stem": "pandas 中，主要用于直接按行或按列拼接两个 DataFrame、不需要关联键的函数是（　）", "opts": ["merge()", "concat()", "join()", "groupby()"], "ans": 1, "why": "concat 直接按行（axis=0）或按列（axis=1）堆叠，不需要关联键；merge 类似 SQL 表连接，需要指定关联键；groupby 是分组。", "pts": 2}, {"k": "choice", "sec": 1, "stem": "下列关于 concat 与 merge 的说法，正确的是（　）", "opts": ["两者都需要指定关联键", "concat 主要用于直接拼接 DataFrame（按行或按列堆叠），不需要关联键；merge 类似 SQL 表连接，需要指定关联键", "merge 只能按列拼接，不能按行拼接", "concat 只能拼接 Series，不能拼接 DataFrame"], "ans": 1, "why": "资料第 22 条：concat 直接拼接 DataFrame，按行或者按列堆叠，不需要关联键；merge 类似 SQL 表连接，需要指定关联键，用于基于关键字的表合并。", "pts": 2}, {"k": "choice", "sec": 1, "stem": "在 Pandas 中，df.fillna(method=\"ffill\") 表示（　）", "opts": ["用后一个有效值向后填充", "用前一个有效值向前填充", "用该列的均值填充", "删除含缺失值的行"], "ans": 1, "why": "fillna 的 method 参数：ffill 向前填充（用前一个有效值填），bfill 向后填充（用后一个有效值填）；value 参数才能指定固定值，删除缺失值是 dropna。", "pts": 2}, {"k": "choice", "sec": 1, "stem": "关于 loc 与 iloc，下列说法正确的是（　）", "opts": ["loc 按位置索引，iloc 按标签索引", "loc 按标签（label）索引和切片取值，iloc 按位置（index）索引和切片取值", "两者用法完全一样，可以互换", "loc 只能用于 Series，不能用于 DataFrame"], "ans": 1, "why": "loc 按标签（label）取值，iloc 按位置（index 整数位置）取值；两者都能用于 Series 和 DataFrame。（另注意：loc 切片包含两端，iloc 切片不包含右端。）", "pts": 2}, {"k": "choice", "sec": 1, "stem": "plt.figure(figsize=(8,4), dpi=100) 中，figsize 和 dpi 两个参数的作用分别是（　）", "opts": ["figsize 设置图像分辨率，dpi 设置画布宽高", "figsize 设置画布宽高（8 宽 4 高），dpi 设置图像分辨率（dpi 越大图片越清晰）", "两者都用来设置图表标题", "figsize 设置线宽，dpi 设置颜色"], "ans": 1, "why": "plt.figure() 创建画布：figsize 设置画布宽高，dpi 设置图像分辨率，dpi 越大图片越清晰。", "pts": 2}, {"k": "choice", "sec": 1, "stem": "下列代码中，能同时求出每个分组的总和与平均值的是（　）", "opts": ["df.groupby('班级')['成绩'].agg(['sum', 'mean'])", "df.groupby('班级')['成绩'].sum()", "df.groupby('班级')['成绩'].mean()", "df.groupby('班级')['成绩'].count()"], "ans": 0, "why": "agg 可同时应用多个聚合函数：agg(['sum','mean']) 一次算出每组的总和与平均值；sum()/mean() 只能算一个。", "pts": 2}, {"k": "choice", "sec": 1, "stem": "df.sort_index(axis=1) 表示（　）", "opts": ["按行索引升序排序", "按列索引（列名）排序", "按某一列的数据值排序", "按缺失值多少排序"], "ans": 1, "why": "sort_index(axis=1) 中 axis=1 表示按列方向，即按列索引（列名）排序；axis=0 才是按行索引排序；按某列的值排序要用 sort_values(by=...)。", "pts": 2}, {"k": "choice", "sec": 1, "stem": "已有数组 a，下列表达式能把 a 中小于 0 的元素替换为 0、其余元素保持不变的是（　）", "opts": ["np.where(a < 0, 0, a)", "np.where(a < 0, a, 0)", "np.argmax(a)", "np.sort(a)"], "ans": 0, "why": "np.where(条件, x, y)：条件为真取 x、为假取 y。条件 a<0 为真时取 0，否则取原值 a，所以 np.where(a<0, 0, a) 正确；B 的取值正好反过来。", "pts": 2}, {"k": "judge", "sec": 2, "stem": "for i in range(3, 8) 循环一共执行 4 次。", "ans": false, "why": "range(3,8) 依次取 3、4、5、6、7 共 5 个值（不含结束值 8），循环执行 5 次。", "pts": 1}, {"k": "judge", "sec": 2, "stem": "NumPy 中 np.argmax() 函数返回的是数组中最大值本身。", "ans": false, "why": "argmax() 返回最大值所在位置的索引；返回值本身的是 max()。", "pts": 1}, {"k": "judge", "sec": 2, "stem": "NumPy 广播时从后往前对齐维度，长度为 1 的维度可以广播。", "ans": true, "why": "这正是广播的规则：从后往前对齐各维，长度为 1（或缺省）的维度自动扩展，长度既不相等又不为 1 时才报错。", "pts": 1}, {"k": "judge", "sec": 2, "stem": "pandas 中 concat 需要指定关联键，类似 SQL 的表连接。", "ans": false, "why": "需要指定关联键、类似 SQL 连接的是 merge；concat 直接按行或按列堆叠，不需要关联键。", "pts": 1}, {"k": "judge", "sec": 2, "stem": "df.loc 按标签（label）索引取值，df.iloc 按位置（index）索引取值。", "ans": true, "why": "loc 按标签（索引名 / 列名）取值，iloc 按整数位置取值。", "pts": 1}, {"k": "judge", "sec": 2, "stem": "df.fillna(method='bfill') 表示用后一个有效值填充缺失值（向后填充）。", "ans": true, "why": "bfill 是 backward fill，用后面的有效值向前填；ffill 是用前一个有效值向后填。", "pts": 1}, {"k": "judge", "sec": 2, "stem": "df.sort_index(axis=1) 表示按行索引排序。", "ans": false, "why": "axis=1 表示按列方向，即按列索引（列名）排序；按行索引排序要用 axis=0。", "pts": 1}, {"k": "judge", "sec": 2, "stem": "plt.figure() 用于创建画布对象，其 figsize 参数用于设置画布宽高。", "ans": true, "why": "plt.figure() 创建画布，figsize=(宽, 高) 设置画布尺寸，dpi 设置分辨率。", "pts": 1}, {"k": "judge", "sec": 2, "stem": "Matplotlib 中 dpi 越大，图片越清晰。", "ans": true, "why": "dpi 表示每英寸点数，dpi 越大图像分辨率越高、图片越清晰。", "pts": 1}, {"k": "judge", "sec": 2, "stem": "arr[arr < 6] 是布尔索引，用于筛选出满足条件的数组元素。", "ans": true, "why": "arr<6 得到布尔数组，作为下标即布尔索引，只取出条件为 True 的元素。", "pts": 1}, {"k": "short", "sec": 3, "stem": "简述 NumPy 的广播机制（包括广播规则）。", "ref": "广播机制：NumPy 在两个形状不完全相同的数组之间进行算术运算时，自动扩展数组，使二者形状匹配后再运算。\n\n扩展规则：从后往前对齐维度；维度为 1 的可以广播（被扩展成另一数组对应维度的长度）。\n\n例：a 的形状 (2,3)，b 的形状 (3,)，b 被扩展成 (2,3) 后与 a 逐元素相加。", "why": "一句话记：形状不同 → 自动扩展 → 再运算；从后往前对齐，维度为 1 的可广播。", "pts": 5}, {"k": "short", "sec": 3, "stem": "简述 Pandas 中 fillna() 的作用及常用参数，并说明 ffill 与 bfill 的含义。", "ref": "fillna() 用于填充缺失值（NaN）。\n\n常用参数：\n· value：指定用来填充的固定值，如 df.fillna(0)；\n· method：指定填充方式，ffill 为向前填充（用前一个有效值填充），bfill 为向后填充（用后一个有效值填充）。\n\n例：s.fillna(0)、s.fillna(method=\"ffill\")、s.fillna(method=\"bfill\")。", "why": "value 填固定值，method 填方式；ffill = forward fill（拿前面的值），bfill = backward fill（拿后面的值）。", "pts": 5}, {"k": "short", "sec": 3, "stem": "简述 loc 与 iloc 的区别（包括按什么索引、切片区间的开闭）。", "ref": "· loc：按标签（label）进行索引和切片取值，如 df.loc[\"x\", \"语文\"]；\n· iloc：按位置（整数位置 index）进行索引和切片取值，如 df.iloc[0, 1]。\n\n切片区间（按 pandas 的实际行为）：\n· loc 的切片两端都包含；\n· iloc 的切片不包含右端（左闭右开）。\n\n注：复习资料第 24 条把这两个开闭写反了，考试和写代码时以实际 pandas 行为为准。", "why": "标签用 loc，位置用 iloc；loc 切片含两端，iloc 切片不含右端。", "pts": 5}, {"k": "short", "sec": 3, "stem": "简述 concat 与 merge 的区别。", "ref": "· concat：主要用于直接拼接 DataFrame，按行或者按列堆叠，不需要关联键；\n· merge：类似 SQL 表连接，需要指定关联键，用于基于关键字的表合并。\n\n例：pd.concat([df1, df2], axis=0) 纵向堆叠；pd.merge(df1, df2, on=\"学号\") 按键合并。", "why": "concat 是\"堆\"（按行/列直接拼），merge 是\"接\"（按关键字关联）。", "pts": 5}, {"k": "code", "sec": 4, "stem": "写出下面代码的运行结果：", "code": "import numpy as np\n\na = np.array([[1, 2, 3], [4, 5, 6]])\nb = np.array([10, 20, 30])\nc = a + b\nprint(c)\nprint(c.max())", "ref": "[[11 22 33]\n [14 25 36]]\n33", "why": "a 的形状是 (2,3)，b 的形状是 (3,)，从后往前对齐最后一维都是 3，b 被广播成 [[10,20,30],[10,20,30]]，逐元素相加得到 [[11,22,33],[14,25,36]]；最大值为 33。", "pts": 5, "accept": ["[[11 22 33]\n [14 25 36]]\n33", "[[11 22 33] [14 25 36]] 33", "[[11, 22, 33], [14, 25, 36]]\n33", "[[11,22,33],[14,25,36]]\n33"]}, {"k": "code", "sec": 4, "stem": "写出下面代码的运行结果：", "code": "import pandas as pd\n\ns = pd.Series([10, None, None, 40])\nprint(s.fillna(0).tolist())\nprint(s.ffill().tolist())", "ref": "[10.0, 0.0, 0.0, 40.0]\n[10.0, 10.0, 10.0, 40.0]", "why": "fillna(0) 把两个 NaN 都填成 0 → [10.0, 0.0, 0.0, 40.0]；ffill 向前填充，缺失值用前面的有效值 10 填 → [10.0, 10.0, 10.0, 40.0]。（None 使该 Series 为 float 类型，所以显示 .0）", "pts": 5, "accept": ["[10.0, 0.0, 0.0, 40.0]\n[10.0, 10.0, 10.0, 40.0]", "[10, 0, 0, 40]\n[10, 10, 10, 40]", "[10.0, 0.0, 0.0, 40.0] [10.0, 10.0, 10.0, 40.0]"]}];
+var SECTIONS = [{"t": "一、填空题", "short": "一、填空（20）", "sub": "20 题 · 每题 2 分 ｜ 共 40 分", "tip": "直接在横线上填写答案，按回车或点“确认判分”立即判分。"}, {"t": "二、单项选择题", "short": "二、选择（10）", "sub": "10 题 · 每题 2 分 ｜ 共 20 分", "tip": "每题只有一个正确选项，点击选项立即判分并显示解析。"}, {"t": "三、判断题", "short": "三、判断（10）", "sub": "10 题 · 每题 1 分 ｜ 共 10 分", "tip": "点 √ 正确 或 × 错误，立即判分并显示解析。"}, {"t": "四、简答题", "short": "四、简答（4）", "sub": "4 题 · 每题 5 分 ｜ 共 20 分", "tip": "先自己写一遍，再点“查看参考答案”对照，按 5 / 3 / 0 分自评。"}, {"t": "五、程序分析题", "short": "五、程序分析（2）", "sub": "2 题 · 每题 5 分 ｜ 共 10 分", "tip": "写出程序的运行输出结果，点“确认判分”对照参考答案。"}];
+
+/* ============ 状态 ============ */
+function loadState () {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      return {
+        ans: o.ans || {}, revealed: o.revealed || {}, self: o.self || {},
+        submitted: !!o.submitted, start: o.start || Date.now(), elapsed: o.elapsed || 0
+      };
+    }
+  } catch (e) {}
+  return { ans: {}, revealed: {}, self: {}, submitted: false, start: Date.now(), elapsed: 0 };
+}
+var S = loadState();
+function save () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ============ 工具 ============ */
+function $(s) { return document.querySelector(s); }
+var app = $('#app');
+
+function esc (s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function escAttr (s) { return esc(s).replace(/"/g, '&quot;'); }
+
+function norm (s) {
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/[，。、；;：:！!？?“”‘’"（）()【】\[\]{},.]/g, '');
+}
+
+function accepted (q, v) {
+  var n = norm(v);
+  if (n === '') return false;
+  var i;
+  if (q.accept) for (i = 0; i < q.accept.length; i++) if (norm(q.accept[i]) === n) return true;
+  if (q.re) { try { if (new RegExp(q.re).test(String(v).trim())) return true; } catch (e) {} }
+  if (q.keys) {
+    if (q.allKeys) {
+      for (i = 0; i < q.keys.length; i++) if (n.indexOf(norm(q.keys[i])) < 0) return false;
+      return true;
+    }
+    for (i = 0; i < q.keys.length; i++) if (n.indexOf(norm(q.keys[i])) > -1) return true;
+  }
+  return false;
+}
+
+function qid (i) { return 'q' + (i + 1); }
+
+/* ============ 判分 ============ */
+function isGraded (i) {
+  var q = QS[i], id = qid(i);
+  if (q.k === 'choice' || q.k === 'judge') return S.ans[id] !== undefined;
+  return !!S.revealed[id];
+}
+function isRight (i) {
+  var q = QS[i], id = qid(i);
+  if (q.k === 'choice' || q.k === 'judge') return S.ans[id] === q.ans;
+  if (q.k === 'fill' || q.k === 'code') return accepted(q, S.ans[id]);
+  if (q.k === 'short' || q.k === 'prog') return S.self[id] === q.pts;
+  return false;
+}
+function isWrong (i) {
+  if (!isGraded(i)) return false;
+  if (QS[i].k === 'short' || QS[i].k === 'prog') {
+    var sv = S.self[qid(i)];
+    return sv !== undefined && sv < QS[i].pts;
+  }
+  return !isRight(i);
+}
+function isAnswered (i) {
+  var q = QS[i], id = qid(i);
+  if (q.k === 'choice' || q.k === 'judge') return S.ans[id] !== undefined;
+  return norm(S.ans[id] || '') !== '';
+}
+function answeredCount () {
+  var n = 0;
+  for (var i = 0; i < QS.length; i++) if (isAnswered(i)) n++;
+  return n;
+}
+
+function scoreBy (kind) {
+  var s = 0;
+  for (var i = 0; i < QS.length; i++)
+    if (QS[i].k === kind && isGraded(i) && isRight(i)) s += QS[i].pts;
+  return s;
+}
+function autoScore () { return scoreBy('fill') + scoreBy('choice') + scoreBy('judge') + scoreBy('code'); }
+function selfScore () {
+  var s = 0;
+  for (var i = 0; i < QS.length; i++) { var v = S.self[qid(i)]; if (v) s += v; }
+  return s;
+}
+
+/* ============ 各类题目 HTML ============ */
+function choiceHTML (q, i) {
+  var id = qid(i);
+  var picked = S.ans[id];
+  var shown = S.submitted || picked !== undefined;
+  var ok = shown && picked === q.ans;
+
+  var opts = q.opts.map(function (t, k) {
+    var cls = 'opt';
+    if (picked === k) cls += ' sel';
+    if (shown) {
+      if (k === q.ans) cls += ' correct';
+      if (picked === k && k !== q.ans) cls += ' wrong';
+    }
+    return '<button class="' + cls + '"' + (shown ? ' disabled' : '') + ' data-act="pick" data-id="' + id + '" data-i="' + k + '">' +
+           '<span class="k">' + LETTERS[k] + '</span><span>' + esc(t) + '</span></button>';
+  }).join('');
+
+  var fb = '';
+  if (shown) {
+    var head;
+    if (picked === undefined) head = '<b>未作答</b> · 正确答案：<b>' + LETTERS[q.ans] + '</b>　（0 分）';
+    else if (ok) head = '<b>✔ 回答正确</b> · 正确答案：<b>' + LETTERS[q.ans] + '</b>　（+' + q.pts + ' 分）';
+    else head = '<b>✘ 回答错误</b> · 你的答案：<b>' + LETTERS[picked] + '</b>，正确答案：<b>' + LETTERS[q.ans] + '</b>　（0 分）';
+    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head + '<div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
+  }
+  if (shown && picked !== undefined && !ok && !S.submitted)
+    fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
+
+  return '<div class="q" id="q-' + id + '" data-id="' + id + '">' +
+    '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="tag c">选择</span></div>' +
+    '<div class="stem">' + esc(q.stem) + '</div>' +
+    '<div class="opts">' + opts + '</div>' + fb + '</div>';
+}
+
+function judgeHTML (q, i) {
+  var id = qid(i);
+  var picked = S.ans[id];
+  var shown = S.submitted || picked !== undefined;
+  var ok = shown && picked === q.ans;
+
+  var btns = [true, false].map(function (bv) {
+    var cls = 'opt tfopt';
+    if (picked === bv) cls += ' sel';
+    if (shown) {
+      if (bv === q.ans) cls += ' correct';
+      if (picked === bv && bv !== q.ans) cls += ' wrong';
+    }
+    return '<button class="' + cls + '"' + (shown ? ' disabled' : '') + ' data-act="tf" data-id="' + id + '" data-v="' + (bv ? 'true' : 'false') + '">' +
+           (bv ? '\u221a \u6b63\u786e' : '\u00d7 \u9519\u8bef') + '</button>';
+  }).join('');
+
+  var fb = '';
+  if (shown) {
+    var head;
+    if (picked === undefined) head = '<b>\u672a\u4f5c\u7b54</b> \u00b7 \u6b63\u786e\u7b54\u6848\uff1a<b>' + (q.ans ? '\u221a \u6b63\u786e' : '\u00d7 \u9519\u8bef') + '</b>\u3000\uff080 \u5206\uff09';
+    else if (ok) head = '<b>\u2714 \u56de\u7b54\u6b63\u786e</b> \u00b7 \u6b63\u786e\u7b54\u6848\uff1a<b>' + (q.ans ? '\u221a \u6b63\u786e' : '\u00d7 \u9519\u8bef') + '</b>\u3000\uff08+' + q.pts + ' \u5206\uff09';
+    else head = '<b>\u2718 \u56de\u7b54\u9519\u8bef</b> \u00b7 \u4f60\u7684\u7b54\u6848\uff1a<b>' + (picked ? '\u221a \u6b63\u786e' : '\u00d7 \u9519\u8bef') + '</b>\uff0c\u6b63\u786e\u7b54\u6848\uff1a<b>' + (q.ans ? '\u221a \u6b63\u786e' : '\u00d7 \u9519\u8bef') + '</b>\u3000\uff080 \u5206\uff09';
+    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head + '<div class="why"><b>\u89e3\u6790\uff1a</b>' + esc(q.why) + '</div></div>';
+  }
+  if (shown && picked !== undefined && !ok && !S.submitted)
+    fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">\u518d\u8bd5\u4e00\u6b21</button></div>';
+
+  return '<div class="q" id="q-' + id + '" data-id="' + id + '">' +
+    '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="tag zy">\u5224\u65ad</span></div>' +
+    '<div class="stem">' + esc(q.stem) + '</div>' +
+    '<div class="tfrow">' + btns + '</div>' + fb + '</div>';
+}
+
+function fillHTML (q, i) {
+  var id = qid(i);
+  var v = S.ans[id] == null ? '' : S.ans[id];
+  var shown = S.submitted || S.revealed[id];
+  var ok = shown && accepted(q, v);
+  var cls = 'blank' + (shown ? (ok ? ' ok' : ' no') : '');
+  var bw = Math.max(130, Math.min(560, String(q.ref || '').length * 15 + 46));
+  var input = '<input class="' + cls + '" style="width:' + bw + 'px" type="text" data-act="fill" data-id="' + id + '" value="' +
+              escAttr(v) + '" autocomplete="off" spellcheck="false" placeholder="在此填空"' +
+              (shown ? ' disabled' : '') + '>';
+
+  var fb = '';
+  if (shown) {
+    var head = ok ? '<b>✔ 回答正确</b>　（+' + q.pts + ' 分）' : '<b>✘ 回答错误</b>　（0 分）';
+    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head +
+         ' · 参考答案：<b>' + esc(q.ref) + '</b><div class="why"><b>解析：</b>' + esc(q.why) + '</div></div>';
+    if (!ok && !S.submitted)
+      fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
+  } else {
+    fb = '<div class="row"><button class="btn mini" data-act="check" data-id="' + id + '">确认判分（或按回车）</button></div>';
+  }
+
+  return '<div class="q" id="q-' + id + '" data-id="' + id + '">' +
+    '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="tag f">填空</span></div>' +
+    '<div class="stem">' + esc(q.pre) + ' ' + input + ' ' + esc(q.post) + '</div>' + fb + '</div>';
+}
+
+function codeHTML (q, i) {
+  var id = qid(i);
+  var v = S.ans[id] == null ? '' : S.ans[id];
+  var shown = S.submitted || S.revealed[id];
+  var ok = shown && accepted(q, v);
+
+  var fb = '';
+  if (shown) {
+    var head = ok ? '<b>✔ 回答正确</b>　（+' + q.pts + ' 分）' : '<b>✘ 回答错误</b>　（0 分）';
+    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head +
+         '<div class="why"><b>解析：</b>' + esc(q.why) + '</div>' +
+         '<div style="margin-top:6px"><b>参考答案：</b></div>' +
+         '<pre class="code light">' + esc(q.ref) + '</pre></div>';
+    if (!ok && !S.submitted)
+      fb += '<div class="row"><button class="retry" data-act="retry" data-id="' + id + '">再试一次</button></div>';
+  } else {
+    fb = '<div class="row"><button class="btn mini" data-act="check" data-id="' + id + '">确认判分</button></div>';
+  }
+
+  return '<div class="q" id="q-' + id + '" data-id="' + id + '">' +
+    '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="tag a">程序分析</span></div>' +
+    '<div class="stem">' + esc(q.stem || '如下代码的运行结果为：') + '</div>' +
+    '<pre class="code">' + esc(q.code) + '</pre>' +
+    '<textarea class="ans" data-act="code" data-id="' + id + '" placeholder="在此输入程序输出结果（可多行）"' + (shown ? ' disabled' : '') + '>' + esc(v) + '</textarea>' +
+    fb + '</div>';
+}
+
+function subjHTML (q, i, isCode) {
+  var id = qid(i);
+  var v = S.ans[id] == null ? '' : S.ans[id];
+  var shown = !!S.revealed[id];
+  var self = S.self[id];
+
+  var ref = '';
+  if (shown) {
+    var full = q.pts, half = Math.round(q.pts / 2);
+    var selfBtns = [full, half, 0].map(function (v2) {
+      var label = v2 === full ? full + ' 分 · 全对' : (v2 === 0 ? '0 分' : half + ' 分 · 部分');
+      return '<button class="scorebtn' + (self === v2 ? ' on' : '') + '" data-act="self" data-id="' + id + '" data-v="' + v2 + '">' + label + '</button>';
+    }).join('');
+    ref = '<div class="ref">' +
+      '<div class="reft">' + (isCode ? '参考代码' : '参考答案') + '</div>' +
+      '<pre class="code">' + esc(q.ref) + '</pre>' +
+      '<div class="why" style="font-size:13.4px;color:#334155">' + esc(q.why) + '</div>' +
+      '<div class="selfscore">自评得分：' + selfBtns + '</div></div>';
+  }
+
+  return '<div class="q" id="q-' + id + '" data-id="' + id + '">' +
+    '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="tag ' + (isCode ? 'p' : 's') + '">' + (isCode ? '程序设计' : '简答') + '</span></div>' +
+    '<div class="stem">' + esc(q.stem) + '</div>' +
+    (q.code ? '<pre class="code">' + esc(q.code) + '</pre>' : '') +
+    '<textarea class="ans" data-act="text" data-id="' + id + '" placeholder="' + (isCode ? '在此写出完整代码……' : '在此写出你的答案……') + '">' + esc(v) + '</textarea>' +
+    '<div class="row"><button class="btn" data-act="reveal" data-id="' + id + '">' + (shown ? '收起参考答案' : '查看参考答案') + '</button></div>' +
+    ref + '</div>';
+}
+
+/* ============ 顶部结果条 ============ */
+function kindTotal (k) {
+  var s = 0;
+  for (var i = 0; i < QS.length; i++) if (QS[i].k === k) s += QS[i].pts;
+  return s;
+}
+var AUTO = kindTotal('fill') + kindTotal('choice') + kindTotal('judge') + kindTotal('code');
+var SELF = kindTotal('short') + kindTotal('prog');
+var TOTAL = AUTO + SELF;
+
+function resultBanner () {
+  var o = autoScore(), ss = selfScore();
+  return '<div class="result">' +
+    '<div class="big">' + (o + ss).toFixed(1) + '<small>/ ' + TOTAL + '</small></div>' +
+    '<div class="meta">' +
+      '<div><b>自动判分 ' + o.toFixed(1) + ' / ' + AUTO + '</b>　·　<b>主观题自评 ' + ss.toFixed(1) + ' / ' + SELF + '</b></div>' +
+      '<div>填空 ' + scoreBy('fill').toFixed(1) + ' / ' + kindTotal('fill') +
+      '　｜　选择 ' + scoreBy('choice').toFixed(1) + ' / ' + kindTotal('choice') +
+      '　｜　判断 ' + scoreBy('judge').toFixed(1) + ' / ' + kindTotal('judge') +
+      '　｜　程序分析 ' + scoreBy('code').toFixed(1) + ' / ' + kindTotal('code') + '</div>' +
+      '<div style="opacity:.85">简答题请点“查看参考答案”，对照后点 5 / 3 / 0 分自评。</div>' +
+    '</div></div>';
+}
+
+/* ============ 说明面板 ============ */
+var LEGEND = '<details class="panel"><summary>📌 本卷说明（点击展开）</summary>' +
+ '<p class="tip" style="margin:8px 0 0">本卷依据《Python复习资料（专升本）》的 24 条知识点整理出题，按 <b>Python 基础 → NumPy → pandas → Matplotlib</b> 编排。</p>' +
+ '<p class="tip" style="margin:4px 0 0"><b>题型与分值：</b>填空 20 题 × 2 分 = 40 分；选择 10 题 × 2 分 = 20 分；判断 10 题 × 1 分 = 10 分；简答 4 题 × 5 分 = 20 分；程序分析 2 题 × 5 分 = 10 分。共 46 题，满分 100 分。</p>' +
+ '<ul>' +
+ '<li>填空题：在横线上填写答案，按回车或点“确认判分”。</li>' +
+ '<li>选择题、判断题：点选项立即判分并显示解析。</li>' +
+ '<li>程序分析题：写出程序运行输出，点“确认判分”对照参考答案。</li>' +
+ '<li>简答题：先自己写，再点“查看参考答案”，对照后自评 5 / 3 / 0 分。</li>' +
+ '</ul>' +
+ '<p class="tip">自动判分 80 分（填空 40 + 选择 20 + 判断 10 + 程序分析 10）+ 主观题自评 20 分（简答 4 题 × 5 分）= 满分 100 分。文字类填空采用宽松判分（意思对即可）。</p>' +
+ '<p class="tip">⚠️ 订正：复习资料第 24 条写“loc 切片左闭右开、iloc 左闭右闭”，与实际 pandas 相反——loc 的切片两端都包含，iloc 的切片不含右端。本卷相应题目按实际 pandas 行为给出答案。</p>' +
+ '</details>';
+
+/* ============ 渲染 ============ */
+function secHead (title, pts) {
+  return '<div class="sec"><h2>' + title + '</h2><span class="pts">' + pts + '</span></div>';
+}
+
+function render () {
+  var html = '';
+  if (S.submitted) html += resultBanner();
+  html += LEGEND;
+
+  SECTIONS.forEach(function (sec, si) {
+    html += secHead(sec.t, sec.sub);
+    html += '<p class="tip">' + sec.tip + '</p>';
+    for (var i = 0; i < QS.length; i++) {
+      if (QS[i].sec !== si) continue;
+      var q = QS[i];
+      if (q.k === 'choice') html += choiceHTML(q, i);
+      else if (q.k === 'judge') html += judgeHTML(q, i);
+      else if (q.k === 'fill') html += fillHTML(q, i);
+      else if (q.k === 'code') html += codeHTML(q, i);
+      else if (q.k === 'short') html += subjHTML(q, i, false);
+      else if (q.k === 'prog') html += subjHTML(q, i, true);
+    }
+  });
+
+  html += '<p class="foot">—— 复习结束 · 加油 ——</p>';
+
+  app.innerHTML = html;
+  updateLight();
+  applyFilters();
+}
+
+/* ============ 答题卡 / 顶栏 ============ */
+function buildSheet () {
+  var box = $('#sheetBody');
+  if (!box) return;
+  var html = '';
+  SECTIONS.forEach(function (sec, si) {
+    html += '<div class="sg"><div class="sg-t">' + sec.short + '</div><div class="chips">';
+    for (var i = 0; i < QS.length; i++) {
+      if (QS[i].sec !== si) continue;
+      var cls = 'chip';
+      if (isGraded(i)) {
+        if (QS[i].k === 'short' || QS[i].k === 'prog') {
+          var sv = S.self[qid(i)];
+          cls += sv === QS[i].pts ? ' right' : (sv ? ' done' : ' wrong');
+        } else cls += isRight(i) ? ' right' : ' wrong';
+      } else if (isAnswered(i)) cls += ' done';
+      html += '<span class="' + cls + '" data-jump="' + qid(i) + '">' + (i + 1) + '</span>';
+    }
+    html += '</div></div>';
+  });
+  box.innerHTML = html;
+}
+
+function updateLight () {
+  var done = answeredCount();
+  var d = $('#hudDone'); if (d) d.textContent = done + ' / ' + QS.length;
+  var bar = $('#hudBar'); if (bar) bar.style.width = Math.round(done / QS.length * 100) + '%';
+  var sc = $('#hudScore'); if (sc) sc.textContent = autoScore().toFixed(1) + ' / ' + AUTO;
+  buildSheet();
+}
+
+/* ============ 筛选 ============ */
+var onlyWrong = false;
+
+function applyFilters () {
+  var qs = document.querySelectorAll('#app .q');
+  for (var i = 0; i < qs.length; i++) {
+    var el = qs[i], id = el.dataset.id;
+    var idx = Number(id.slice(1)) - 1;
+    var show = true;
+    if (onlyWrong) show = isWrong(idx);
+    el.classList.toggle('hidden', !show);
+  }
+}
+
+/* ============ 交互 ============ */
+app.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!t) return;
+  var act = t.dataset.act, id = t.dataset.id;
+
+  if (act === 'pick') {
+    if (S.submitted || S.ans[id] !== undefined) return;
+    S.ans[id] = Number(t.dataset.i);
+    save(); render();
+  } else if (act === 'tf') {
+    if (S.submitted || S.ans[id] !== undefined) return;
+    S.ans[id] = (t.dataset.v === 'true');
+    save(); render();
+  } else if (act === 'check') {
+    if (S.revealed[id]) return;
+    if (norm(S.ans[id] || '') === '') { alert('请先填写答案'); return; }
+    S.revealed[id] = true;
+    save(); render();
+  } else if (act === 'retry') {
+    delete S.ans[id];
+    delete S.revealed[id];
+    save(); render();
+  } else if (act === 'reveal') {
+    if (S.revealed[id]) delete S.revealed[id]; else S.revealed[id] = true;
+    save(); render();
+  } else if (act === 'self') {
+    S.self[id] = Number(t.dataset.v);
+    save(); render();
+  }
+});
+
+app.addEventListener('keydown', function (e) {
+  var t = e.target;
+  if (e.key === 'Enter' && t.dataset && t.dataset.act === 'fill') {
+    e.preventDefault();
+    var id = t.dataset.id;
+    if (S.revealed[id] || S.submitted) return;
+    if (norm(S.ans[id] || '') === '') return;
+    S.revealed[id] = true;
+    save(); render();
+  }
+});
+
+app.addEventListener('input', function (e) {
+  var t = e.target;
+  if (!t.dataset) return;
+  if (t.dataset.act === 'fill' || t.dataset.act === 'code' || t.dataset.act === 'text') {
+    S.ans[t.dataset.id] = t.value; save(); updateLight();
+  }
+});
+
+$('#sheetBody').addEventListener('click', function (e) {
+  var c = e.target.closest('.chip');
+  if (!c) return;
+  var el = document.getElementById('q-' + c.dataset.jump);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 900);
+  }
+});
+
+function submit () {
+  if (S.submitted) return;
+  var un = QS.length - answeredCount();
+  if (un > 0 && !confirm('还有 ' + un + ' 题未作答，确定交卷吗？')) return;
+  S.submitted = true;
+  S.elapsed = Date.now() - S.start;
+  save();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function reset () {
+  if (!confirm('确定重新开始一套新卷吗？当前作答记录会被清空。')) return;
+  localStorage.removeItem(KEY);
+  location.reload();
+}
+
+$('#btnSubmit').addEventListener('click', submit);
+$('#btnReset').addEventListener('click', reset);
+$('#fWrong').addEventListener('change', function (e) { onlyWrong = e.target.checked; applyFilters(); });
+
+/* ============ 计时 ============ */
+function fmt (ms) {
+  var s = Math.floor(ms / 1000);
+  var m = Math.floor(s / 60);
+  return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+function tickTimer () {
+  var el = $('#hudTime');
+  if (!el) return;
+  el.textContent = fmt(S.submitted ? S.elapsed : Date.now() - S.start);
+}
+setInterval(tickTimer, 1000);
+
+/* ============ 启动 ============ */
+render();
+tickTimer();
+})();
+</script>
+</body>
+</html>
