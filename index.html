@@ -238,6 +238,13 @@ function seed () {
         { id: 'p-java-b', title: '模拟试卷（B卷）', href: 'Java语言程序设计_专升本模拟试卷B_在线练习.html',
           desc: '单选20 · 填空17 · 判断10 · 程序分析2 · 编程4', storeKey: 'java-exam-b-2026-v1', tag: 'B' }
       ]
+    },
+    {
+      id: 'c-python', name: 'Python数据分析与可视化', emoji: '🐍', color: '#306998',
+      papers: [
+        { id: 'p-py-1', title: '学习通作业复习（作业1+2）', href: 'Python数据分析与可视化_学习通作业复习_在线练习.html',
+          desc: '单选30 · 判断20 · 程序填空10', storeKey: 'python-chaoxing-v1', total: 60 }
+      ]
     }
   ]};
 }
@@ -277,7 +284,7 @@ function readProgress () {
         if (!raw) return;
         var o = JSON.parse(raw), ans = o.ans || {}, n = 0;
         Object.keys(ans).forEach(function (id) { if (/^[cfj]/.test(id)) n++; });
-        out[p.id] = Math.round(n / 47 * 100);
+        out[p.id] = Math.round(n / (p.total || 47) * 100);
       } catch (e) {}
     });
   });
