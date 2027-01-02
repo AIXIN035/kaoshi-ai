@@ -265,12 +265,19 @@ function seed () {
         { id: 'p-sq-1', title: '期末复习题（单选+判断+填空+简答）', href: '软件质量保证与测试_期末复习题_在线练习.html',
           desc: '单选30 · 判断20 · 填空20 · 简答10', storeKey: 'sq-review-2026-v1', total: 80 }
       ]
+    },
+    {
+      id: 'c-pm', name: '软件项目管理', emoji: '📋', color: '#4f46e5',
+      papers: [
+        { id: 'p-pm-1', title: '2026级 复习资料（单选+填空+判断+名词+简答）', href: '软件项目管理_复习资料_在线练习.html',
+          desc: '单选67 · 填空37（61空） · 判断34 · 名词14 · 简答12', storeKey: 'pm-review-2026-v1', total: 188 }
+      ]
     }
   ]};
 }
 
 /* ============ 状态 ============ */
-var SEED_VER = 7;   /* 每次改 seed 后 +1：旧存档会自动补齐新增的试卷 */
+var SEED_VER = 8;   /* 每次改 seed 后 +1：旧存档会自动补齐新增的试卷 */
 
 function load () {
   try {
