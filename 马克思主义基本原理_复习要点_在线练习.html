@@ -9,7 +9,7 @@
   --ink:#1e293b; --muted:#64748b; --line:#dbe4ef; --blue:#7b1e3a; --blue2:#b91c4a;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;background:#f4eef0;color:var(--ink);
   font:15px/1.75 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
 button{font-family:inherit}
@@ -37,11 +37,12 @@ button{font-family:inherit}
 .btn.mini{padding:3px 12px;font-size:13px}
 
 /* ---------- 标签页 ---------- */
-.tabs{max-width:1240px;margin:0 auto;padding:14px 22px 0;display:flex;gap:8px;flex-wrap:wrap}
+.tabs{max-width:1240px;margin:0 auto;padding:14px 22px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tab{border:1px solid var(--line);background:#fff;color:#475569;border-radius:99px;padding:6px 16px;
-  font-size:13.5px;cursor:pointer;transition:.15s;white-space:nowrap}
+  font-size:13.5px;cursor:pointer;transition:.15s;white-space:nowrap;text-decoration:none;line-height:1.5}
 .tab:hover{border-color:#e3a8b8;color:var(--blue)}
 .tab.on{background:linear-gradient(135deg,#7b1e3a,#b91c4a);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(185,28,74,.28)}
+.tabs-tip{font-size:12.5px;color:var(--muted)}
 
 /* ---------- 布局 ---------- */
 .layout{max-width:1240px;margin:0 auto;padding:16px 22px 70px;display:grid;
@@ -52,7 +53,7 @@ button{font-family:inherit}
 }
 
 /* ---------- 答题卡 ---------- */
-.sheet{position:sticky;top:78px;background:#fff;border:1px solid var(--line);border-radius:14px;
+.sheet{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:14px;
   padding:14px;box-shadow:0 6px 18px rgba(90,19,41,.07);}
 .sheet h3{margin:0 0 4px;font-size:14px;color:var(--blue);letter-spacing:.5px}
 .sheet .sub{font-size:11.5px;color:var(--muted);margin:0 0 8px}
@@ -69,7 +70,9 @@ button{font-family:inherit}
 
 /* ---------- 章节 ---------- */
 .sec{display:flex;align-items:baseline;gap:12px;margin:26px 2px 8px;padding-bottom:6px;
-  border-bottom:2px solid var(--blue);}
+  border-bottom:2px solid var(--blue);scroll-margin-top:130px;}
+section[id^="sec-"]{scroll-margin-top:80px}
+@media (max-width:640px){ .sec{scroll-margin-top:190px} }
 .sec h2{margin:0;font-size:18px;color:var(--blue);letter-spacing:.5px}
 .sec .pts{font-size:13px;color:var(--muted)}
 .tip{font-size:13px;color:var(--muted);margin:0 2px 10px}
@@ -157,12 +160,13 @@ textarea.ans:focus{border-color:#d94a72;box-shadow:0 0 0 3px rgba(217,74,114,.18
   </div>
 </header>
 
-<div class="tabs">
-  <button class="tab on" data-tab="single">一、单选题 102</button>
-  <button class="tab" data-tab="multi">二、多选题 51</button>
-  <button class="tab" data-tab="noun">三、名词解释 14</button>
-  <button class="tab" data-tab="think">四、思考题 11</button>
-  <button class="tab" data-tab="hard">五、难点题 7</button>
+<div class="tabs" id="navTabs">
+  <a class="tab on" href="#sec-single">一、单选题 102</a>
+  <a class="tab" href="#sec-multi">二、多选题 51</a>
+  <a class="tab" href="#sec-noun">三、名词解释 14</a>
+  <a class="tab" href="#sec-think">四、思考题 11</a>
+  <a class="tab" href="#sec-hard">五、难点题 7</a>
+  <span class="tabs-tip">全部题型在同一页自上而下排列，点上方标签可快速跳到对应题型 ↓</span>
 </div>
 
 <div class="layout">
@@ -185,7 +189,7 @@ textarea.ans:focus{border-color:#d94a72;box-shadow:0 0 0 3px rgba(217,74,114,.18
 /* 数据：来自《2026年马克思主义基本原理学生复习要点》(26页) */
 
 var SINGLE = [
-{q:'全部马克思主义学说的核心和理论基础是（　　）。',o:['唯物史观','剩余价值学说','科学社会主义','无产阶级专政学说'],a:0,e:'唯物史观揭示了人类社会发展的一般规律，是全部马克思主义学说的核心和理论基础；剩余价值学说是马克思主义政治经济学的基石；科学社会主义是马克思主义理论体系的核心与归宿。'},
+{q:'全部马克思主义学说的核心和理论基础是（　　）。',o:['唯物史观','剩余价值学说','科学社会主义','无产阶级专政学说'],a:0,e:'唯物史观揭示了人类社会发展的一般规律，是全部马克思主义学说的理论基础；剩余价值学说是马克思主义政治经济学的基石；科学社会主义是马克思主义理论体系的核心与归宿。注意：若题干为“核心和理论结论”，则应选科学社会主义（C），原卷此处表述为“核心和理论基础”。'},
 {q:'恩格斯全面阐述马克思主义理论体系的著作是（　　）。',o:['《共产党宣言》','《家庭、私有制和国家的起源》','《反杜林论》','《自然辩证法》'],a:2,e:'《反杜林论》系统阐述了马克思主义哲学、政治经济学和科学社会主义，全面阐述了马克思主义理论体系，被誉为马克思主义的“百科全书”。'},
 {q:'马克思主义公开问世的标志是（　　）。',o:['《资本论》第一卷的出版','《共产党宣言》的发表','《德意志意识形态》的完成','《关于费尔巴哈的提纲》的写作'],a:1,e:'1848年2月《共产党宣言》发表，标志着马克思主义公开问世。'},
 {q:'社会主义从空想到科学的两大理论基础是（　　）。',o:['辩证法、认识论','唯物史观、剩余价值学说','阶级斗争、暴力革命','市场经济、计划经济'],a:1,e:'马克思、恩格斯创立了唯物史观和剩余价值学说，揭示了人类社会发展的一般规律和资本主义运行的特殊规律，使社会主义从空想变为科学。'},
@@ -279,10 +283,10 @@ var SINGLE = [
 {q:'人类历史上最广泛、最彻底、最深切的革命是（　　）。',o:['资本主义革命','文艺复兴','无产阶级革命','启蒙运动'],a:2,e:'无产阶级革命要消灭一切剥削制度，是人类历史上最广泛、最彻底、最深切的革命。'},
 {q:'马克思主义政党的本质属性是（　　）。',o:['先进性','无产阶级专政','工农联盟','无产阶级先锋队'],a:0,e:'先进性是马克思主义政党的本质属性，马克思主义政党是无产阶级的先锋队。'},
 {q:'社会主义发展道路具有多样性，其根本原因在于（　　）。',o:['各国的生产力发展水平、历史文化传统和时代条件不同','各国领导人的个人风格不同','各国的社会制度不同','各个时代的差异'],a:0,e:'各国生产力发展状况、社会发展阶段、历史文化传统和时代条件不同，决定了社会主义发展道路的多样性。'},
-{q:'空想社会主义的开山之门是（　　）。',o:['《乌托邦》','《太阳城》','《自然法典》','《论法制或法律的原则》'],a:0,e:'1516年托马斯·莫尔的《乌托邦》是空想社会主义的开山之作。'},
+{q:'空想社会主义的开山之门是（　　）。',o:['《乌托邦》','《太阳城》','《自然法典》','《论法制或法律的原则》'],a:0,e:'1516年托马斯·莫尔的《乌托邦》是空想社会主义的开山之作（原卷印作“开山之门”，应为“开山之作”）。'},
 {q:'习近平总书记指出：“我们现在坚持和发展中国特色社会主义，就是向着最高理想所进行的实实在在努力。”习近平总书记所说的“最高理想”是指（　　）。',o:['共产主义远大理想','建设中国特色社会主义共同理想','个人对美好生活的向往与追求','个人对将来职业的向往与追求'],a:0,e:'最高理想是指共产主义远大理想，中国特色社会主义共同理想是远大理想在当前阶段的具体体现。'},
 {q:'共产主义社会，成为“生活的第一需要”的是（　　）。',o:['消费','娱乐','和谐','劳动'],a:3,e:'在共产主义社会，劳动成为“生活的第一需要”，人们乐于为社会公共事业作出贡献。'},
-{q:'社会主义优越性的根本表现是（　　）。',o:['扩大改革开放，成为社会的主人','不断发展生产，增加社会财富','公有制为主体和共同富裕','实行按劳分配，改善人民生活'],a:1,e:'社会主义优越性的根本表现是能够容许生产力以旧社会所没有的速度迅速发展，不断发展生产、增加社会财富。'},
+{q:'社会主义优越性的根本表现是（　　）。',o:['扩大改革开放，成为社会的主人','不断发展生产，增加社会财富','公有制为主体和共同富裕','实行按劳分配，改善人民生活'],a:2,e:'社会主义的根本原则是公有制为主体和共同富裕，这是社会主义优越性的根本表现（公有制保证劳动者当家作主的地位，共同富裕体现社会主义本质要求）。B“不断发展生产，增加社会财富”是体现优越性的途径和手段；D按劳分配是分配方式。注意：本题在部分题库中另有“不断发展生产，增加社会财富”的标答版本，若按生产方式决定作用理解也可能选 B；按“根本原则”考点应选 C。'},
 {q:'科学社会主义的核心内容是（　　）。',o:['无产阶级专政和社会主义民主','国家政权','生产资料私有制','唯物史观'],a:0,e:'无产阶级专政和社会主义民主是科学社会主义的核心内容。'},
 {q:'列宁对社会主义革命学说的重大贡献是（　　）。',o:['提出了新经济政策','提出了战时共产主义政策','提出了社会主义革命将首先在一国或数国取得胜利的理论','提出了利用国家资本主义过渡到社会主义的理论'],a:2,e:'列宁提出社会主义革命可能首先在一国或数国取得胜利的理论，是对马克思主义社会主义革命学说的重大贡献。'},
 {q:'美苏冷战全面展开的标志是（　　）。',o:['马歇尔计划','杜鲁门主义','两大阵营的形成','丘吉尔的铁幕演说'],a:1,e:'1947年杜鲁门主义的出台是美苏冷战全面展开的标志；铁幕演说是冷战的序幕。'},
@@ -291,7 +295,7 @@ var SINGLE = [
 
 var MULTI = [
 {q:'马克思主义理论体系的内容三个基本组成部分，包括（　　）。',o:['马克思主义哲学','马克思主义政治经济学','科学社会主义','马克思主义中国化'],a:'ABC',e:'马克思主义理论体系由马克思主义哲学、马克思主义政治经济学和科学社会主义三个基本组成部分有机统一构成；马克思主义中国化是马克思主义基本原理同中国具体实际相结合的产物，不属于三个基本组成部分。'},
-{q:'是否站在最广大人民立场上，是（　　）。',o:['唯物史观与唯心史观的分水岭','无产阶级和资产阶级的根本区别','判断马克思主义政党的试金石','马克思主义的根本特性'],a:'ABC',e:'是否站在最广大人民的立场上，是唯物史观与唯心史观的分水岭，是判断马克思主义政党的试金石，是无产阶级政党区别于资产阶级政党的根本标志。人民性是马克思主义的本质属性（最鲜明的品格），D表述不准确。'},
+{q:'是否站在最广大人民立场上，是（　　）。',o:['唯物史观与唯心史观的分水岭','无产阶级和资产阶级的根本区别','判断马克思主义政党的试金石','马克思主义的根本特性'],a:'AC',e:'“是否始终站在最广大人民的立场上，是唯物史观与唯心史观的分水岭，也是判断马克思主义政党的试金石”（A、C 正确）。B 错：无产阶级和资产阶级的根本区别在于是否占有生产资料，是否站在人民立场不能作为二者的分界；D 错：马克思主义的根本特性（根本特征）是鲜明的阶级性和实践性，人民性是马克思主义的本质属性（最鲜明的品格），且教材原话为“是马克思主义政党区别于其他政党的显著标志”，并非“马克思主义的根本特性”。答案：AC。'},
 {q:'马克思主义的基本特征，如果用一句话来概括就是（　　）的统一。',o:['科学性','人民性','实践性','革命性'],a:'AD',e:'马克思主义是科学性与革命性的统一：科学性在于始终严格地以客观事实为依据、揭示客观规律；革命性在于以改造世界为己任。科学性、人民性、实践性、发展性是马克思主义的鲜明特征（见下一题）。'},
 {q:'马克思主义的（　　）特征，展现了马克思主义的理论形象。',o:['科学性','人民性','实践性','发展性'],a:'ABCD',e:'马克思主义具有鲜明的科学性、人民性、实践性、发展性，这些特征体现了马克思主义的本质和使命，也展现出马克思主义的理论形象。'},
 {q:'马克思主义是科学性和革命性的统一，其具体表现有（　　）。',o:['辩证唯物主义和历史唯物主义是科学的世界观和方法论','致力于实现以劳动人民为主体的最广大人民的根本利益是马克思主义最鲜明的政治立场','坚持一切从实际出发，理论联系实际，实事求是','实现共产主义是马克思主义最崇高的社会理想'],a:'ABCD',e:'四项均为马克思主义科学性与革命性相统一的具体表现。'},
@@ -312,7 +316,7 @@ var MULTI = [
 {q:'矛盾的特殊性主要表现在（　　）。',o:['不同事物的矛盾各有其特点','同一事物的矛盾在不同发展阶段各有不同特点','构成事物的诸多矛盾以及每一矛盾的不同方面各有其不同的性质、地位和作用','矛盾无处不在、无时不有'],a:'ABC',e:'A、B、C 分别从不同事物、不同阶段、矛盾发展不平衡性说明矛盾的特殊性；D是矛盾普遍性的表现。'},
 {q:'属于矛盾的特殊性的表现的有（　　）。',o:['对症下药，量体裁衣','欲擒故纵，声东击西','因时制宜，因地制宜','因材施教，因人而异'],a:'ACD',e:'A、C、D都强调针对不同对象、不同时间地点采取不同方法，体现矛盾特殊性、具体问题具体分析；B体现的是矛盾双方的相互转化（或对矛盾同一性的利用），不属于矛盾特殊性的表现。'},
 {q:'以下各项中包含矛盾相互依存、相互转化思想的有（　　）。',o:['物极必反，相反相成','乐极生悲，苦尽甘来','祸兮福所倚，福兮祸所伏','千里之堤，溃于蚁穴'],a:'ABC',e:'A、B、C都体现矛盾双方相互依存、相互转化；D体现量变积累到一定程度引起质变。'},
-{q:'马克思指出：“一个社会即使探索到本身运动的自然规律……它还是既不能跳过也不能用法令取消自然的发展阶段。但是它能缩短和减轻分娩的痛苦。”这表明（　　）。',o:['人类社会的发展是合规律性和合目的性的统一','社会发展过程与自然界演变过程一样都是自觉的','人的自然选择在社会发展中具有重要作用','人类总体历史进程是不可超越的'],a:'AD',e:'材料说明历史进程不可超越（D），同时人能在遵循客观规律基础上发挥能动性、缩短阵痛（A）；自然界演化是自发盲目的，B错；C项“自然选择”不是社会发展的正确概念（若为“历史选择”则体现主体选择性）。'},
+{q:'马克思指出：“一个社会即使探索到本身运动的自然规律……它还是既不能跳过也不能用法令取消自然的发展阶段。但是它能缩短和减轻分娩的痛苦。”这表明（　　）。',o:['人类社会的发展是合规律性和合目的性的统一','社会发展过程与自然界演变过程一样都是自觉的','人的自然选择在社会发展中具有重要作用','人类总体历史进程是不可超越的'],a:'AD',e:'材料说明历史进程不可超越（D），同时人能在遵循客观规律基础上发挥能动性、缩短阵痛（A）；自然界演化是自发盲目的，B 错；C 项“自然选择”不是社会发展的正确概念——原卷此处疑为“人的自觉选择”之误，若 C 为“人的自觉选择在社会发展中具有重要作用”则该题应选 ACD。按原卷字面选项，答案取 AD。'},
 {q:'真理的相对性指的是（　　）。',o:['真理是错误的','真理是过程，有待发展','对事物反映的深度总是有限','真理是对整个世界的某一部分的正确反映'],a:'BCD',e:'真理的相对性指人们在一定条件下对客观事物及其规律的正确认识总是有限度的：广度上只是对世界某一领域、某一部分的正确反映（D）；深度上只是达到一定层次的正确反映（C）；真理是过程、有待发展（B）。A错误，真理不是错误。'},
 {q:'下列属于唯心主义先验论的是（　　）。',o:['生而知之','不行而知','灵魂是对理念世界的回忆','存在就是被感知'],a:'ABC',e:'先验论认为知识先于经验、与生俱来；A、B、C均属唯心主义先验论。D“存在就是被感知”是主观唯心主义命题，不属于先验论。'},
 {q:'习近平总书记提出：“山水林田湖草沙是生命共同体”，这一论断体现的哲学道理有（　　）。',o:['事物是普遍联系的，要用联系的观点看问题','要坚持系统观念，统筹把握各要素的关系','整体与部分相互联系、不可分割','人们可以根据自身需要建立新的联系'],a:'ABC',e:'生命共同体体现普遍联系、系统观念、整体与部分的统一；D错误，联系是客观的，不能根据自身需要随意建立联系。'},
@@ -336,7 +340,7 @@ var MULTI = [
 {q:'资本主义为社会主义所代替的历史必然性表现在（　　）。',o:['资本主义的内在矛盾决定了资本主义必然被社会主义所代替','资本积累推动资本主义最终否定资本主义自身','国家垄断资本主义为向社会主义过渡准备了条件','资本主义生产关系的调整促进了生产力的发展'],a:'ABC',e:'资本主义基本矛盾决定其必然被社会主义代替；资本积累推动资本主义最终否定自身；国家垄断资本主义为向社会主义过渡准备了条件。D不是历史必然性的表现。'},
 {q:'要探索符合本国国情的社会主义发展道路，就要（　　）。',o:['以马克思主义理论为指导','从本国国情出发','吸收一切人类文明成果','以发达国家为样板'],a:'ABC',e:'探索符合本国国情的社会主义发展道路，要以马克思主义为指导，从本国国情出发，吸收一切人类文明成果；D错误。'},
 {q:'在共产主义社会，人们不仅具有多方面的才能，而且具有（　　），乐意为社会公共事业做出贡献已经成为人的自觉。',o:['高度的觉悟','高深的知识','高尚的道德品质','敏捷的头脑'],a:'AC',e:'在共产主义社会，人们不仅具有多方面的才能，而且具有高度的觉悟和高尚的道德品质，乐意为社会公共事业作出贡献已经成为人的自觉。'},
-{q:'19世纪上半叶，空想社会主义发展到最高阶段，代表人物有（　　）。',o:['圣西门','傅里叶','欧文'],a:'ABC',e:'19世纪上半叶空想社会主义发展到最高阶段，代表人物是圣西门、傅里叶和欧文；康帕内拉是早期空想社会主义者（《太阳城》）。'},
+{q:'19世纪上半叶，空想社会主义发展到最高阶段，代表人物有（　　）。',o:['圣西门','傅里叶','欧文','康帕内拉'],a:'ABC',e:'19世纪上半叶空想社会主义发展到最高阶段，代表人物是圣西门、傅里叶和欧文；康帕内拉是早期空想社会主义者（《太阳城》），不属于19世纪上半叶代表人物。'},
 {q:'空想社会主义局限性在于（　　）。',o:['没有揭示资本主义必然灭亡的经济根源','看不到无产阶级历史主体作用','找不到变革社会正确道路','对未来社会没有构想'],a:'ABC',e:'空想社会主义的局限性在于：没有揭示资本主义必然灭亡的经济根源，看不到无产阶级的历史主体作用，找不到变革社会的正确道路；D错误，空想社会主义者对未来的理想社会有过详细构想。'},
 {q:'社会主义发展道路多样性的原因（　　）。',o:['各个国家的生产力发展状况决定','社会发展阶段决定','历史文化传统的差异性','时代和实践的不断发展'],a:'ABCD',e:'社会主义发展道路多样性：第一，各国生产力发展状况和社会发展阶段不同；第二，历史文化传统的差异性；第三，时代和实践的不断发展。'},
 {q:'在共产主义社会中，将要消失的“三大差别”是（　　）。',o:['资产阶级和无产阶级的差别','城市与乡村的差别','工业与农业的差别','脑力劳动与体力劳动的差别'],a:'BCD',e:'共产主义社会将要消失的“三大差别”是：城市与乡村、工业与农业、脑力劳动与体力劳动之间的差别。'},
@@ -523,60 +527,71 @@ function subjHTML (q, id, num, kind) {
     ref + '</div>';
 }
 
-/* ============ 渲染 ============ */
-function render (tab) {
+/* ============ 渲染（全部题型同页展示） ============ */
+var TABS = ['single', 'multi', 'noun', 'think', 'hard'];
+
+function render () {
   var html = '';
-  if (tab === 'single') {
-    html += '<div class="sec"><h2>一、单项选择题</h2><span class="pts">' + SINGLE.length + ' 题 · 每题 1 分</span></div>';
-    html += '<p class="tip">点击选项<b>立即判分</b>并显示解析；答错可点“再试一次”。全部来自《2026 年马克思主义基本原理学生复习要点》单选部分。</p>';
-    html += SINGLE.map(singleHTML).join('');
-  } else if (tab === 'multi') {
-    html += '<div class="sec"><h2>二、多项选择题</h2><span class="pts">' + MULTI.length + ' 题 · 每题 2 分</span></div>';
-    html += '<p class="tip">先勾选所有正确选项，再点<b>确认答案</b>判分并查看解析（多选题少选、错选均不得分）。</p>';
-    html += MULTI.map(multiHTML).join('');
-  } else if (tab === 'noun') {
-    html += '<div class="sec"><h2>三、基础掌握的名词</h2><span class="pts">' + NOUN.length + ' 个 · 自评</span></div>';
-    html += '<p class="tip">先凭记忆写出要点，再点“查看参考答案”对照，按掌握程度自评 3 / 2 / 1 / 0 分。</p>';
-    html += NOUN.map(function (q, i) { return subjHTML(q, 'n' + i, i + 1, 'noun'); }).join('');
-  } else if (tab === 'think') {
-    html += '<div class="sec"><h2>四、理解思考的问题</h2><span class="pts">' + THINK.length + ' 题 · 自评</span></div>';
-    html += '<p class="tip">先写出答题要点，再对照参考答案自评。</p>';
-    html += THINK.map(function (q, i) { return subjHTML(q, 't' + i, i + 1, 'think'); }).join('');
-  } else if (tab === 'hard') {
-    html += '<div class="sec"><h2>五、难点问题</h2><span class="pts">' + HARD.length + ' 题 · 自评</span></div>';
-    html += '<p class="tip">先尝试作答，再查看参考答案并自评。</p>';
-    html += HARD.map(function (q, i) { return subjHTML(q, 'h' + i, i + 1, 'hard'); }).join('');
-  }
+  /* 一、单选 */
+  html += '<section id="sec-single" data-tab="single">';
+  html += '<div class="sec"><h2>一、单项选择题</h2><span class="pts">' + SINGLE.length + ' 题 · 每题 1 分</span></div>';
+  html += '<p class="tip">点击选项<b>立即判分</b>并显示解析；答错可点“再试一次”。全部来自《2026 年马克思主义基本原理学生复习要点》单选部分。</p>';
+  html += SINGLE.map(singleHTML).join('');
+  html += '</section>';
+  /* 二、多选 */
+  html += '<section id="sec-multi" data-tab="multi">';
+  html += '<div class="sec"><h2>二、多项选择题</h2><span class="pts">' + MULTI.length + ' 题 · 每题 2 分</span></div>';
+  html += '<p class="tip">先勾选所有正确选项，再点<b>确认答案</b>判分并查看解析（多选题少选、错选均不得分）。</p>';
+  html += MULTI.map(multiHTML).join('');
+  html += '</section>';
+  /* 三、名词解释 */
+  html += '<section id="sec-noun" data-tab="noun">';
+  html += '<div class="sec"><h2>三、基础掌握的名词</h2><span class="pts">' + NOUN.length + ' 个 · 自评</span></div>';
+  html += '<p class="tip">先凭记忆写出要点，再点“查看参考答案”对照，按掌握程度自评 3 / 2 / 1 / 0 分。</p>';
+  html += NOUN.map(function (q, i) { return subjHTML(q, 'n' + i, i + 1, 'noun'); }).join('');
+  html += '</section>';
+  /* 四、思考题 */
+  html += '<section id="sec-think" data-tab="think">';
+  html += '<div class="sec"><h2>四、理解思考的问题</h2><span class="pts">' + THINK.length + ' 题 · 自评</span></div>';
+  html += '<p class="tip">先写出答题要点，再对照参考答案自评。</p>';
+  html += THINK.map(function (q, i) { return subjHTML(q, 't' + i, i + 1, 'think'); }).join('');
+  html += '</section>';
+  /* 五、难点题 */
+  html += '<section id="sec-hard" data-tab="hard">';
+  html += '<div class="sec"><h2>五、难点问题</h2><span class="pts">' + HARD.length + ' 题 · 自评</span></div>';
+  html += '<p class="tip">先尝试作答，再查看参考答案并自评。</p>';
+  html += HARD.map(function (q, i) { return subjHTML(q, 'h' + i, i + 1, 'hard'); }).join('');
+  html += '</section>';
   html += '<p class="foot">—— 马克思主义基本原理 · 复习要点练习 ——</p>';
   app.innerHTML = html;
-  buildSheet(tab);
+  buildSheet();
   updateHud();
+  syncNav();
 }
 
-/* ============ 答题卡 ============ */
-function buildSheet (tab) {
+/* ============ 答题卡（五类题型全部列出） ============ */
+function buildSheet () {
   var box = $('#sheetBody'); if (!box) return;
   var html = '';
-  if (tab === 'single') {
-    html += '<div class="sg"><div class="sg-t">单选 · 已答 ' + singleStat().done + ' / ' + SINGLE.length + '</div><div class="chips">';
-    SINGLE.forEach(function (q, i) {
-      var cls = 'chip';
-      if (S.ans[i] !== undefined) cls += (S.ans[i] === q.a ? ' right' : ' wrong');
-      html += '<span class="' + cls + '" data-jump="s' + i + '">' + (i + 1) + '</span>';
-    });
-    html += '</div></div>';
-  } else if (tab === 'multi') {
-    html += '<div class="sg"><div class="sg-t">多选 · 已答 ' + multiStat().done + ' / ' + MULTI.length + '</div><div class="chips">';
-    MULTI.forEach(function (q, i) {
-      var cls = 'chip';
-      if (S.ans['m' + i]) cls += (S.ans['m' + i] === q.a ? ' right' : ' wrong');
-      html += '<span class="' + cls + '" data-jump="m' + i + '">' + (i + 1) + '</span>';
-    });
-    html += '</div></div>';
-  } else {
-    var arr = tab === 'noun' ? NOUN : (tab === 'think' ? THINK : HARD);
-    var pre = tab === 'noun' ? 'n' : (tab === 'think' ? 't' : 'h');
-    html += '<div class="sg"><div class="sg-t">已看/已评 ' + arr.filter(function (q, i) { return !!S.revealed[pre + i]; }).length + ' / ' + arr.length + '</div><div class="chips">';
+  html += '<div class="sg"><div class="sg-t">单选 · 已答 ' + singleStat().done + ' / ' + SINGLE.length + '</div><div class="chips">';
+  SINGLE.forEach(function (q, i) {
+    var cls = 'chip';
+    if (S.ans[i] !== undefined) cls += (S.ans[i] === q.a ? ' right' : ' wrong');
+    html += '<span class="' + cls + '" data-jump="s' + i + '">' + (i + 1) + '</span>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="sg"><div class="sg-t">多选 · 已答 ' + multiStat().done + ' / ' + MULTI.length + '</div><div class="chips">';
+  MULTI.forEach(function (q, i) {
+    var cls = 'chip';
+    if (S.ans['m' + i]) cls += (S.ans['m' + i] === q.a ? ' right' : ' wrong');
+    html += '<span class="' + cls + '" data-jump="m' + i + '">' + (i + 1) + '</span>';
+  });
+  html += '</div></div>';
+
+  [['noun', '名词', NOUN], ['think', '思考', THINK], ['hard', '难点', HARD]].forEach(function (g) {
+    var tab = g[0], label = g[1], arr = g[2], pre = tab.charAt(0);
+    html += '<div class="sg"><div class="sg-t">' + label + ' · 已看 ' + arr.filter(function (q, i) { return !!S.revealed[pre + i]; }).length + ' / ' + arr.length + '</div><div class="chips">';
     arr.forEach(function (q, i) {
       var cls = 'chip';
       if (S.self[pre + i] !== undefined) cls += (S.self[pre + i] >= 2 ? ' right' : ' wrong');
@@ -584,12 +599,50 @@ function buildSheet (tab) {
       html += '<span class="' + cls + '" data-jump="' + pre + i + '">' + (i + 1) + '</span>';
     });
     html += '</div></div>';
-  }
+  });
   box.innerHTML = html;
 }
 
+/* 顶部导航高亮随滚动位置变化 */
+function syncNav () {
+  var best = TABS[0], bestTop = -Infinity, base = 110;
+  TABS.forEach(function (tab) {
+    var sec = document.getElementById('sec-' + tab);
+    if (!sec) return;
+    var top = sec.getBoundingClientRect().top - base;
+    if (top <= 0 && top > bestTop) { bestTop = top; best = tab; }
+  });
+  document.querySelectorAll('#navTabs .tab').forEach(function (a) {
+    a.classList.toggle('on', a.getAttribute('href') === '#sec-' + best);
+  });
+}
+var navTicking = false;
+window.addEventListener('scroll', function () {
+  if (navTicking) return;
+  navTicking = true;
+  (window.requestAnimationFrame || function (fn) { setTimeout(fn, 50); })(function () { navTicking = false; syncNav(); });
+}, { passive: true });
+
+/* 重绘前记住阅读位置，重绘后恢复，避免长页面跳回顶部 */
+function redraw () {
+  var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var a = document.activeElement;
+  var fid = a && a.dataset && a.dataset.act === 'text' ? a.dataset.id : null;
+  var selStart = null, selEnd = null;
+  if (fid) { try { selStart = a.selectionStart; selEnd = a.selectionEnd; } catch (e) {} }
+  render();
+  window.scrollTo(0, y);
+  if (fid) {
+    var el = document.querySelector('textarea[data-id="' + fid + '"]');
+    if (el) {
+      el.focus();
+      try { el.setSelectionRange(selStart, selEnd); } catch (e) {}
+    }
+  }
+  syncNav();
+}
+
 /* ============ 交互 ============ */
-var currentTab = 'single';
 app.addEventListener('click', function (e) {
   var t = e.target.closest ? e.target.closest('[data-act]') : null;
   if (!t) return;
@@ -598,10 +651,10 @@ app.addEventListener('click', function (e) {
   if (act === 'pick') {
     if (S.ans[i] !== undefined) return;
     S.ans[i] = Number(t.dataset.k);
-    save(); render(currentTab);
+    save(); redraw();
   } else if (act === 'retryS') {
     delete S.ans[i];
-    save(); render(currentTab);
+    save(); redraw();
   } else if (act === 'toggle') {
     var k = 'm' + i;
     if (S.revealed[k]) return;
@@ -609,23 +662,23 @@ app.addEventListener('click', function (e) {
     var L = t.dataset.k;
     cur = cur.indexOf(L) > -1 ? cur.replace(L, '') : (cur + L).split('').sort().join('');
     if (cur) S.ans[k] = cur; else delete S.ans[k];
-    save(); render(currentTab);
+    save(); redraw();
   } else if (act === 'checkM') {
     var key = 'm' + i;
     if (!S.ans[key]) { alert('请先选择答案'); return; }
     S.revealed[key] = true;
-    save(); render(currentTab);
+    save(); redraw();
   } else if (act === 'retryM') {
     var key2 = 'm' + i;
     delete S.ans[key2]; delete S.revealed[key2];
-    save(); render(currentTab);
+    save(); redraw();
   } else if (act === 'reveal') {
     var id = t.dataset.id;
     if (S.revealed[id]) delete S.revealed[id]; else S.revealed[id] = true;
-    save(); render(currentTab);
+    save(); redraw();
   } else if (act === 'self') {
     S.self[t.dataset.id] = Number(t.dataset.v);
-    save(); render(currentTab);
+    save(); redraw();
   }
 });
 
@@ -643,17 +696,6 @@ $('#sheetBody').addEventListener('click', function (e) {
     el.classList.add('flash');
     setTimeout(function () { el.classList.remove('flash'); }, 900);
   }
-});
-
-/* ============ 标签页 ============ */
-document.querySelectorAll('.tab').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    document.querySelectorAll('.tab').forEach(function (b) { b.classList.remove('on'); });
-    btn.classList.add('on');
-    currentTab = btn.dataset.tab;
-    render(currentTab);
-    window.scrollTo({ top: 0 });
-  });
 });
 
 /* ============ 重置 ============ */
@@ -675,7 +717,18 @@ setInterval(function () {
 }, 1000);
 
 /* ============ 启动 ============ */
-render('single');
+/* 答案修订：按旧答案判分的记录已失效，清除对应作答，让用户按新答案重做 */
+(function () {
+  var changed = ['m1', 'm7'];   /* 多选第 2 题（现答案 AC）、多选第 8 题（补上了 D 选项康帕内拉） */
+  var hit = false;
+  changed.forEach(function (k) {
+    if (S.ans[k] !== undefined) { delete S.ans[k]; hit = true; }
+    if (S.revealed[k]) { delete S.revealed[k]; hit = true; }
+  });
+  if (hit) save();
+})();
+render();
+syncNav();
 })();
 
 </script>
