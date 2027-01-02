@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件质量保证与测试 · 期末复习题（在线练习）</title>
+<style>
+:root{
+  --ink:#1e293b; --muted:#64748b; --line:#d6e4e2; --blue:#115e59; --blue2:#0d9488;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:#eef5f4;color:var(--ink);
+  font:15px/1.75 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+button{font-family:inherit}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);}
+.topbar-in{max-width:1240px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#0b3d3a,#0d9488);
+  color:#fff;display:grid;place-items:center;font:700 19px/1 Consolas,monospace;}
+.brand h1{margin:0;font-size:16px;letter-spacing:.3px}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+.spacer{flex:1}
+.hud{display:flex;gap:16px;align-items:center;}
+.hud .k{font-size:11.5px;color:var(--muted);display:block;line-height:1.25}
+.hud .v{font-size:16px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.bar{height:5px;width:110px;border-radius:99px;background:#dbe9e7;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0d9488,#f59e0b);transition:width .25s}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 14px;
+  font-size:14px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#99e0d8;background:#effaf8}
+.btn.primary{background:linear-gradient(135deg,#115e59,#0d9488);color:#fff;border-color:transparent;font-weight:600}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.mini{padding:3px 12px;font-size:13px}
+
+/* ---------- 标签页 ---------- */
+.tabs{max-width:1240px;margin:0 auto;padding:14px 22px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tab{border:1px solid var(--line);background:#fff;color:#475569;border-radius:99px;padding:6px 16px;
+  font-size:13.5px;cursor:pointer;transition:.15s;white-space:nowrap;text-decoration:none;line-height:1.5}
+.tab:hover{border-color:#99e0d8;color:var(--blue)}
+.tab.on{background:linear-gradient(135deg,#115e59,#0d9488);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(13,148,136,.28)}
+.tabs-tip{font-size:12.5px;color:var(--muted)}
+
+/* ---------- 布局 ---------- */
+.layout{max-width:1240px;margin:0 auto;padding:16px 22px 70px;display:grid;
+  grid-template-columns:minmax(0,1fr) 252px;gap:22px;align-items:start;}
+@media (max-width:1040px){
+  .layout{grid-template-columns:minmax(0,1fr);}
+  .sheet{position:static !important;order:-1;}
+}
+
+/* ---------- 答题卡 ---------- */
+.sheet{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px;box-shadow:0 6px 18px rgba(11,61,58,.07);}
+.sheet h3{margin:0 0 4px;font-size:14px;color:var(--blue);letter-spacing:.5px}
+.sheet .sub{font-size:11.5px;color:var(--muted);margin:0 0 8px}
+.sg{margin-top:8px}
+.sg-t{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{width:27px;height:27px;border-radius:7px;border:1px solid var(--line);background:#f7fbfa;
+  font-size:12px;display:grid;place-items:center;cursor:pointer;color:#475569;transition:.12s;user-select:none}
+.chip:hover{border-color:#99e0d8;background:#effaf8}
+.chip.done{background:#d5f5ef;border-color:#5ecfc2;color:#115e59;font-weight:600}
+.chip.right{background:#dcfce7;border-color:#4ade80;color:#166534;font-weight:600}
+.chip.wrong{background:#fee2e2;border-color:#f87171;color:#991b1b;font-weight:600}
+.sheet .note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+
+/* ---------- 章节 ---------- */
+.sec{display:flex;align-items:baseline;gap:12px;margin:26px 2px 8px;padding-bottom:6px;
+  border-bottom:2px solid var(--blue);scroll-margin-top:130px;}
+section[id^="sec-"]{scroll-margin-top:80px}
+@media (max-width:640px){ .sec{scroll-margin-top:190px} }
+.sec h2{margin:0;font-size:18px;color:var(--blue);letter-spacing:.5px}
+.sec .pts{font-size:13px;color:var(--muted)}
+.tip{font-size:13px;color:var(--muted);margin:0 2px 10px}
+
+/* ---------- 题目 ---------- */
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;
+  scroll-margin-top:92px;box-shadow:0 2px 6px rgba(11,61,58,.04);transition:box-shadow .2s}
+.q.flash{box-shadow:0 0 0 3px #99e0d8}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.qno{min-width:24px;height:24px;padding:0 7px;border-radius:7px;background:#d9f3ef;color:#0f5c55;
+  font-weight:700;font-size:13px;display:inline-grid;place-items:center}
+.stem{margin:2px 0 4px}
+.badge{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.badge.judge{background:#e0e7ff;color:#3730a3;box-shadow:inset 0 0 0 1px #a5b4fc}
+.badge.fill{background:#fce7f3;color:#9d174d;box-shadow:inset 0 0 0 1px #f9a8d4}
+.badge.qa{background:#fef3c7;color:#92400e;box-shadow:inset 0 0 0 1px #fcd34d}
+
+pre.code{background:#0f2b2a;color:#dff5f1;border-radius:10px;padding:12px 14px;margin:8px 0;
+  font-family:"Cascadia Code",Consolas,"Courier New",monospace;font-size:13px;line-height:1.7;
+  overflow-x:auto;white-space:pre-wrap;word-break:break-word;tab-size:4}
+
+/* ---------- 选项 ---------- */
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.opt{display:flex;gap:8px;text-align:left;background:#f7fbfa;border:1px solid #dceae8;border-radius:8px;
+  padding:7px 11px;font-size:14.5px;color:inherit;cursor:pointer;transition:.15s;line-height:1.6}
+.opt:hover{background:#effaf8;border-color:#99e0d8}
+.opt .k{font-weight:700;color:#0f766e;min-width:16px}
+.opt.sel{background:#d5f5ef;border-color:#0d9488;box-shadow:inset 0 0 0 1px #0d9488}
+.opt.correct{background:#dcfce7;border-color:#22c55e}
+.opt.correct .k{color:#15803d}
+.opt.wrong{background:#fee2e2;border-color:#ef4444}
+.opt.wrong .k{color:#b91c1c}
+.opt:disabled{cursor:default}
+.opts.judge{flex-direction:row;gap:10px}
+.opts.judge .opt{min-width:120px;justify-content:center}
+.retry{border:1px solid #99e0d8;background:#effaf8;color:#0f5c55;border-radius:8px;
+  font-size:12.5px;padding:2px 12px;cursor:pointer}
+.retry:hover{background:#d5f5ef}
+
+/* ---------- 填空题输入框 ---------- */
+input.blank{width:130px;border:1px solid var(--line);border-bottom:2px solid var(--blue2);border-radius:8px;
+  padding:2px 8px;font:inherit;font-size:14.5px;line-height:1.6;background:#fff;color:#0f172a;outline:none;
+  margin:0 3px;text-align:center;vertical-align:baseline}
+input.blank:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(13,148,136,.18)}
+input.blank:disabled{background:#f4f7f7;color:#475569;cursor:default}
+input.blank.ok{border-color:#22c55e;background:#f0fdf4;color:#14532d;font-weight:600}
+input.blank.no{border-color:#ef4444;background:#fef2f2;color:#991b1b;font-weight:600}
+
+/* ---------- 反馈 ---------- */
+.fb{margin-top:10px;border-radius:9px;padding:8px 12px;font-size:13.8px;line-height:1.65}
+.fb.ok{background:#f0fdf4;border:1px solid #a7f3d0;color:#14532d}
+.fb.no{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+.fb .why{margin-top:3px;color:#334155;font-size:13.4px}
+.tip-inline{font-size:12.5px;color:var(--muted);align-self:center}
+
+/* ---------- 主观题 ---------- */
+textarea.ans{width:100%;min-height:84px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+  font:inherit;font-size:14px;resize:vertical;background:#fbfdfd;color:#0f172a;outline:none;display:block}
+textarea.ans:focus{border-color:#0d9488;box-shadow:0 0 0 3px rgba(13,148,136,.18)}
+.row{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.ref{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.reft{font-size:13px;font-weight:700;color:var(--blue);margin:0 0 4px}
+.selfscore{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.scorebtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 12px;font-size:13px;cursor:pointer}
+.scorebtn:hover{border-color:#99e0d8}
+.scorebtn.on{background:#dcfce7;border-color:#4ade80;color:#166534;font-weight:600}
+
+.foot{text-align:center;color:#86a5a1;font-size:12.5px;margin-top:30px}
+
+@media (max-width:640px){
+  .hud{gap:10px}
+  .bar{width:80px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo">测</div>
+    <div class="brand">
+      <h1>软件质量保证与测试 · 期末复习题</h1>
+      <p>共 80 题 · 单选 30 · 判断 20 · 填空 20 · 简答 10 · 在线练习</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="hud">
+      <div><span class="k">单选正确</span><span class="v" id="hudSingle">0 / 30</span>
+        <div class="bar"><i id="hudBar"></i></div></div>
+      <div><span class="k">判断正确</span><span class="v" id="hudJudge">0 / 20</span></div>
+      <div><span class="k">填空正确</span><span class="v" id="hudFill">0 / 20</span></div>
+      <div><span class="k">总分</span><span class="v" id="hudScore">0 / 90</span></div>
+      <div><span class="k">用时</span><span class="v" id="hudTime">00:00</span></div>
+    </div>
+    <button class="btn" id="btnReset">重做</button>
+    <a class="btn" href="index.html" style="text-decoration:none" title="返回学习工作台">← 工作台</a>
+  </div>
+</header>
+
+<div class="tabs" id="navTabs">
+  <a class="tab on" href="#sec-single">一、单选题 30</a>
+  <a class="tab" href="#sec-judge">二、判断题 20</a>
+  <a class="tab" href="#sec-fill">三、填空题 20</a>
+  <a class="tab" href="#sec-qa">四、简答题 10</a>
+  <span class="tabs-tip">全部题型在同一页自上而下排列，点上方标签可快速跳到对应题型 ↓</span>
+</div>
+
+<div class="layout">
+  <main id="app"></main>
+
+  <aside class="sheet">
+    <h3>答题卡</h3>
+    <p class="sub">点击题号可跳转</p>
+    <div id="sheetBody"></div>
+    <div class="note">
+      作答进度自动保存在本机浏览器（localStorage），换浏览器或清缓存会清空。<br>
+      题目与参考答案整理自《软件质量保证与测试》期末复习题，仅供复习练习使用。
+    </div>
+  </aside>
+</div>
+
+<script>
+/* ===== 题库 ===== */
+"use strict";
+/* 数据：来自《软件质量保证与测试》期末复习题（计算机科学与技术、软件工程专业 共80题） */
+
+var SINGLE = [
+ {
+  "q": "软件测试是采用（　）执行软件的活动。",
+  "o": [
+   "测试用例",
+   "输入数据",
+   "测试环境",
+   "输入条件"
+  ],
+  "a": 0
+ },
+ {
+  "q": "软件测试的目的是（　）。",
+  "o": [
+   "试验性运行软件",
+   "发现软件错误",
+   "证明软件正确",
+   "找出软件中全部错误"
+  ],
+  "a": 1
+ },
+ {
+  "q": "导致软件缺陷的主要原因是（　）。",
+  "o": [
+   "编码错误",
+   "测试过程不足",
+   "不完善的需求定义",
+   "逻辑设计错误"
+  ],
+  "a": 2
+ },
+ {
+  "q": "某系统对每个员工一年的出勤天数进行核算和存储（按每月22个工作日计算，一年最多出勤22×12=264天），使用文本框模式填写。在编写测试用例时使用了等价类划分法，则下面划分不准确的是（　）。",
+  "o": [
+   "无效等价类，出勤日>264天",
+   "无效等价类，出勤日<0天",
+   "有效等价类，0天≤出勤日≤264天",
+   "有效等价类，0天<出勤日<264天"
+  ],
+  "a": 3
+ },
+ {
+  "q": "模拟多个虚拟用户同时访问系统，验证系统在预期并发量下是否稳定运行，该测试是（　）。",
+  "o": [
+   "安全测试",
+   "压力测试",
+   "并发/负载测试",
+   "UI测试"
+  ],
+  "a": 2
+ },
+ {
+  "q": "软件测试技术分为静态测试和动态测试，下列说法中不正确的是（　）。",
+  "o": [
+   "静态测试是指不运行实际程序，通过检查和阅读等手段来发现程序中的错误",
+   "动态测试是指实际运行程序，通过运行的结果来发现程序中的错误",
+   "动态测试包括黑盒测试和白盒测试",
+   "白盒测试是静态测试，黑盒测试是动态测试"
+  ],
+  "a": 3
+ },
+ {
+  "q": "不属于逻辑覆盖方法的是（　）。",
+  "o": [
+   "组合覆盖",
+   "判定覆盖",
+   "条件覆盖",
+   "接口覆盖"
+  ],
+  "a": 3
+ },
+ {
+  "q": "一个成功的测试是（　）。",
+  "o": [
+   "发现错误码",
+   "发现了至今尚未发现的错误",
+   "没有发现错误码",
+   "证明发现不了错误"
+  ],
+  "a": 1
+ },
+ {
+  "q": "代码检查法有桌面检查、代码走查和（　）。",
+  "o": [
+   "静态测试",
+   "代码审查",
+   "动态测试",
+   "白盒测试"
+  ],
+  "a": 1
+ },
+ {
+  "q": "在黑盒测试中，着重检查输入条件组合的方法是（　）。",
+  "o": [
+   "等价类划分法",
+   "边界值分析法",
+   "错误推测法",
+   "因果图法"
+  ],
+  "a": 3
+ },
+ {
+  "q": "黑盒测试又称功能测试，黑盒测试不能发现（　）。",
+  "o": [
+   "终止性错误",
+   "输入是否正确接收",
+   "界面是否有误",
+   "是否存在冗余代码"
+  ],
+  "a": 3
+ },
+ {
+  "q": "确认测试以（　）文档作为测试的基础。",
+  "o": [
+   "需求规格说明书",
+   "设计说明书",
+   "源程序",
+   "开发计划"
+  ],
+  "a": 0
+ },
+ {
+  "q": "某次程序调试没有出现设计的结果，（　）不可能是导致出错的原因。",
+  "o": [
+   "变量没有初始化",
+   "编写的语句书写格式不规范",
+   "循环控制出错",
+   "代码输入有误"
+  ],
+  "a": 1
+ },
+ {
+  "q": "自底向上增量式集成测试中，（　）描述是正确的。",
+  "o": [
+   "测试由桩模块控制",
+   "最上面的模块最先测试",
+   "父单元用测试过的子单元测试",
+   "包含树的深度优先或广度优先遍历过程"
+  ],
+  "a": 2
+ },
+ {
+  "q": "单元测试主要针对模块的几个基本特征进行测试，该阶段不能完成的测试是（　）。",
+  "o": [
+   "系统功能",
+   "局部数据结构",
+   "重要的执行路径",
+   "错误处理"
+  ],
+  "a": 0
+ },
+ {
+  "q": "为提高软件测试的效率，应该（　）。",
+  "o": [
+   "随机地选取测试数据",
+   "取一切可能的输入数据作为测试数据",
+   "在完成编码以后制订软件的测试集合",
+   "选择发现错误可能性最大的数据作为测试用例"
+  ],
+  "a": 3
+ },
+ {
+  "q": "测试中白盒法是通过分析程序的（　）来设计测试用例的。",
+  "o": [
+   "应用范围",
+   "内部逻辑",
+   "功能",
+   "输入数据"
+  ],
+  "a": 1
+ },
+ {
+  "q": "黑盒法是根据程序的（　）来设计测试用例的。",
+  "o": [
+   "应用范围",
+   "内部逻辑",
+   "功能",
+   "输入数据"
+  ],
+  "a": 2
+ },
+ {
+  "q": "下列几种逻辑覆盖标准中，查错能力最强的是（　）。",
+  "o": [
+   "语句覆盖",
+   "判定覆盖",
+   "条件覆盖",
+   "条件组合覆盖"
+  ],
+  "a": 3
+ },
+ {
+  "q": "系统测试通常采用黑盒测试。常用的黑盒测试法有边值分析、等价类划分、错误推测和（　）。",
+  "o": [
+   "路径覆盖",
+   "因果图",
+   "判定树",
+   "PERT图"
+  ],
+  "a": 1
+ },
+ {
+  "q": "对于一些关键代码或新人写的代码，主要采用（　）方式。",
+  "o": [
+   "走查",
+   "会议审查",
+   "代码互评",
+   "自查"
+  ],
+  "a": 1
+ },
+ {
+  "q": "关于吞吐量，说法正确的是（　）。",
+  "o": [
+   "吞吐量指单位时间内系统处理的请求数量",
+   "吞吐量用来检查SQL注入漏洞",
+   "吞吐量越大，代表页面一定没有缺陷",
+   "吞吐量只和浏览器版本有关"
+  ],
+  "a": 0
+ },
+ {
+  "q": "实际的逻辑覆盖测试中，一般以（　）为主设计测试用例。",
+  "o": [
+   "条件覆盖",
+   "条件组合覆盖",
+   "判定覆盖",
+   "路径覆盖"
+  ],
+  "a": 2
+ },
+ {
+  "q": "（　）是设计足够多的测试用例，使得程序中每个判定包含的每个条件的所有情况（真假）至少出现一次，并且每个判定本身的判定结果（真假）也至少出现一次。",
+  "o": [
+   "判定/条件覆盖",
+   "组合覆盖",
+   "判定覆盖",
+   "条件覆盖"
+  ],
+  "a": 0
+ },
+ {
+  "q": "在划分了等价类后，首先需要设计一个案例覆盖（　）有效等价类。",
+  "o": [
+   "等价类数量减1个",
+   "尽可能多的",
+   "两个",
+   "一个"
+  ],
+  "a": 1
+ },
+ {
+  "q": "集成测试时，能较早发现高层模块接口错误的测试方法是（　）。",
+  "o": [
+   "自顶向下渐增式测试",
+   "自底向上渐增式测试",
+   "非渐增式测试",
+   "系统测试"
+  ],
+  "a": 0
+ },
+ {
+  "q": "集成测试所使用的主要测试方法是（　）。",
+  "o": [
+   "黑盒测试",
+   "动态测试",
+   "静态测试",
+   "白盒测试"
+  ],
+  "a": 0
+ },
+ {
+  "q": "编码阶段产生的错误由（　）检查出来。",
+  "o": [
+   "单元测试",
+   "集成测试",
+   "系统测试",
+   "有效性测试"
+  ],
+  "a": 0
+ },
+ {
+  "q": "在Web网站功能测试中，以下哪一项不属于链接测试的检查点（　）。",
+  "o": [
+   "检查链接跳转目标页面是否正确",
+   "检查是否存在无效死链接",
+   "检查页面打开时CPU占用率",
+   "检查链接是否有重复链接"
+  ],
+  "a": 2
+ },
+ {
+  "q": "Web安全测试中，下面哪项属于SQL注入测试场景（　）。",
+  "o": [
+   "在登录账号输入框输入  'or 1=1--",
+   "快速连续点击提交按钮",
+   "切换Chrome、Edge浏览器访问页面",
+   "修改浏览器窗口大小查看排版"
+  ],
+  "a": 0
+ }
+];
+
+var JUDGE = [
+{"q":"软件测试应该由独立的测试团队来执行，以保证测试的客观性和公正性。（　）","a":0},
+{"q":"软件测试与软件质量保证二者等同，都是为了找出软件缺陷，确保软件产品满足需求。（　）","a":1},
+{"q":"单元测试中，每个测试用例必须覆盖所有的代码路径。（　）","a":1},
+{"q":"回归测试是在软件修复错误之后进行的测试，以确保新代码没有引入新的问题。（　）","a":0},
+{"q":"黑盒测试仅关注输入和输出，不考虑程序内部结构。（　）","a":0},
+{"q":"软件测试应该在软件开发完成后才开始进行。（　）","a":1},
+{"q":"判断覆盖不易发现组合判断中的条件错误。（　）","a":0},
+{"q":"测试覆盖率是衡量测试完整性的唯一标准。（　）","a":1},
+{"q":"软件测试报告应该详细记录测试结果、发现的缺陷以及修复情况。（　）","a":0},
+{"q":"单元测试只关注代码的最小可测单元，不需要考虑与其他模块的交互。（　）","a":1},
+{"q":"点击率是Web应用特有的一个指标。（　）","a":0},
+{"q":"性能测试可以替代功能测试。（　）","a":1},
+{"q":"语句覆盖能发现测试脚本中的语句错误，但不容易发现测试脚本中的逻辑错误。（　）","a":0},
+{"q":"回归测试意味着测试人员需要重复执行之前所有的测试用例。（　）","a":1},
+{"q":"软件测试计划应在需求分析阶段之后、设计阶段之前制定。（　）","a":1},
+{"q":"正交实验设计法可以高效适量地生成测试用例。（　）","a":0},
+{"q":"软件测试只能由专业的测试人员来完成。（　）","a":1},
+{"q":"在软件项目中，测试人员可以参与需求分析阶段，以更好地理解测试需求。（　）","a":0},
+{"q":"在敏捷开发中，测试人员通常不参与用户故事的编写和估算。（　）","a":1},
+{"q":"在需求评审中，不需要关注需求的法律合规性。（　）","a":1}
+];
+
+var FILL = [
+{"q":"在控制流图中，环路复杂度是度量程序结构复杂程度的重要指标，可用公式V(G)=E-N+          计算，其中E为边数，N为结点总数。","a":"2"},
+{"q":"在软件开发的过程中软件缺陷的产生是不可避免的，产生的缺陷的根源有很多，大多数软件缺陷并非源自程序错误，而是产品          。","a":"说明书"},
+{"q":"按照测试是否实际运行被测程序，软件测试一般可以划分为静态测试和   测试两大类方法。","a":"动态"},
+{"q":"软件评审是一种重要的静态测试技术，主要包括走查、同行评审和   等几种组织形式。","a":"审查"},
+{"q":"黑盒测试完全不考虑程序内部的逻辑结构和   ，只依据程序规格说明检查其外部功能。","a":"内部特性"},
+{"q":"软件的可靠性是指软件在规定的条件和规定的时间内，完成规定   的能力大小的度量。","a":"功能"},
+{"q":"利用判定表设计测试用例时，判定表一般由条件桩、动作桩、条件项和   四个部分组成。","a":"动作项"},
+{"q":"在正式技术评审中，一般由项目负责人之外的   来主持评审会议，以保证评审的客观性。","a":"评审主持人"},
+{"q":"判定覆盖比语句覆盖更强，它要求每个判定的取真分支和取假分支都至少被执行_次。","a":"一"},
+{"q":"等价类划分法将所有可能的输入数据划分为若干   的输入数据，再从每个集合中选取代表值。","a":"互不相交"},
+{"q":"按照测试阶段划分，软件测试一般可分为单元测试、集成测试、确认测试和   测试四个级别。","a":"系统"},
+{"q":"单元测试中常通过编写驱动模块和   模块来模拟被测单元的运行环境和被调用环境。","a":"桩;stub"},
+{"q":"白盒测试充分依据程序的内部逻辑结构设计测试用例，因此它又被称为结构测试或____测试。","a":"逻辑驱动"},
+{"q":"缺陷管理工具用于对软件缺陷进行记录、跟踪和   ，使缺陷在整个生命周期内可控可查。","a":"统计"},
+{"q":"根据缺陷的严重程度进行分级，通常可分为致命、严重、一般和   四个不同的级别。","a":"轻微"},
+{"q":"边界值分析法是对等价类划分法的重要补充，通常选取正好等于、略大于和略小于　　　　_的值。","a":"边界"},
+{"q":"负载测试是通过逐步增加系统负载，测试软件在超负荷条件下的运行情况和__的过程。","a":"处理能力"},
+{"q":"测试计划是指导整个测试过程的文档，主要内容包括测试范围、测试策略、资源安排和   。","a":"进度安排"},
+{"q":"渐增式集成测试可分为自顶向下、自底向上和   渐增三种不同的模块组装策略。","a":"混合"},
+{"q":"配置管理是软件测试的重要支持活动，其基本任务是标识配置项、控制变更和进行配置   。","a":"审计"}
+];
+
+var QA = [
+{"t":"请简述软件测试的基本流程。","a":"分析测试需求→制定测试计划→设计测试用例→执行测试→编写测试报告。"},
+{"t":"等价类划分法把数据分为哪两类？并分别简述。","a":"分为有效等价类和无效等价类。有效等价类是符合程序需求、合理、有意义的输入数据集合；无效等价类是不符合程序需求、不合理、无意义的输入数据集合。"},
+{"t":"简述SQL注入攻击的原理及防御措施。","a":"原理：攻击者把SQL命令人为地输入到URL、表格域或其他动态生成SQL查询语句的输入参数中，欺骗服务器执行恶意的SQL命令。防御措施：对用户输入数据进行合法性检测，过滤特殊字符；使用参数化查询；在数据库服务器端进行权限设置。"},
+{"t":"白盒测试中的逻辑覆盖测试分为哪些？","a":"语句覆盖、判定覆盖、条件覆盖、判定/条件覆盖、条件组合覆盖、路径覆盖。"},
+{"t":"请根据自动化测试内容简述“金字塔策略”主要分层的测试内容。","a":"分为三层：（1）单元测试，对每个功能模块（函数、类方法）进行测试，采用白盒测试；（2）接口测试，对数据传输、数据库性能进行测试，采用黑盒加白盒测试；（3）UI测试，以用户体验为主，展示软件所有功能，采用人工操作。"},
+{"t":"请简述测试用例的设计方法。","a":"（1）反常规操作法；（2）倒推法。"},
+{"t":"请简述软件测试原则。","a":"（1）软件测试只能证明缺陷存在，不能证明软件没有缺陷；（2）穷尽的完全测试是不可能实现的；（3）应当尽早和不断开展软件测试；（4）缺陷存在群聚现象；（5）注意杀虫剂现象，需要更新测试用例；（6）重视回归测试。"},
+{"t":"简述测试用例的重要性。","a":"测试用例是测试人员工作的依据，使测试工作可重复，为自动化测试提供了基础；可用于评估需求覆盖率；用例的复用可以提高测试效率；可提供测试数据，推动开发与测试过程的改进。"},
+{"t":"什么是性能测试？并列举至少三个性能测试指标。","a":"性能测试是通过性能测试工具模拟正常、峰值及异常负载状态下，对系统各项性能指标进行测试的活动。性能测试指标包括响应时间、吞吐量、并发用户数、TPS、点击率、资源利用率等。"},
+{"t":"什么是自动化测试？并列举至少两个自动化测试的优势。","a":"自动化测试是指把以人为驱动的测试行为转化为机器执行的过程。优势包括：提高测试的准确度和精确度；解放人力去做更重要的工作；可以模拟复杂的测试场景；支持持续集成环境下的快速回归测试。"}
+];
+
+/* ===== 应用 ===== */
+(function () {
+'use strict';
+
+var KEY = 'sq-review-2026-v1';
+var LETTERS = 'ABCD';
+var JF = ['对', '错'];
+
+function loadState () {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      return {
+        ans: o.ans || {}, revealed: o.revealed || {},
+        self: o.self || {}, done: !!o.done, elapsed: o.elapsed || 0, start: o.start || Date.now()
+      };
+    }
+  } catch (e) {}
+  return { ans: {}, revealed: {}, self: {}, done: false, elapsed: 0, start: Date.now() };
+}
+var S = loadState();
+function save () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+function $(s) { return document.querySelector(s); }
+var app = $('#app');
+function esc (s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function norm (s) {
+  return String(s == null ? '' : s)
+    .replace(/[\uff01-\uff5e]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); })
+    .replace(/\s+/g, '').toLowerCase();
+}
+function ansText (a) { return esc(String(a).replace(/;/g, ' / ')); }
+
+/* ============ 计分 ============ */
+function singleStat () {
+  var right = 0, done = 0;
+  SINGLE.forEach(function (q, i) { if (S.ans[i] !== undefined) { done++; if (S.ans[i] === q.a) right++; } });
+  return { right: right, done: done, total: SINGLE.length };
+}
+function judgeStat () {
+  var right = 0, done = 0;
+  JUDGE.forEach(function (q, i) {
+    var v = S.ans['j' + i];
+    if (v !== undefined) { done++; if (v === q.a) right++; }
+  });
+  return { right: right, done: done, total: JUDGE.length };
+}
+function fillAccepted (q) {
+  return String(q.a).split(/[;；]/).map(norm).filter(function (x) { return !!x; });
+}
+function fillOk (i) {
+  var v = norm(S.ans['f' + i]);
+  if (!v) return false;
+  return fillAccepted(FILL[i]).indexOf(v) > -1;
+}
+function fillStat () {
+  var right = 0, done = 0;
+  FILL.forEach(function (q, i) {
+    var k = 'f' + i;
+    if (S.revealed[k] && norm(S.ans[k])) { done++; if (fillOk(i)) right++; }
+  });
+  return { right: right, done: done, total: FILL.length };
+}
+function qaStat () {
+  var score = 0, done = 0;
+  QA.forEach(function (q, i) {
+    var k = 'a' + i;
+    if (S.self[k] !== undefined) { done++; score += S.self[k]; }
+  });
+  return { score: score, done: done, total: QA.length };
+}
+function qaTouched (i) {
+  var k = 'a' + i;
+  return S.self[k] !== undefined || !!S.revealed[k] || norm(S.ans[k]) !== '';
+}
+
+function updateHud () {
+  var ss = singleStat(), js = judgeStat(), fs = fillStat(), qs = qaStat();
+  var max = ss.total + js.total + fs.total + qs.total * 2;
+  $('#hudSingle').textContent = ss.right + ' / ' + ss.total;
+  $('#hudJudge').textContent = js.right + ' / ' + js.total;
+  $('#hudFill').textContent = fs.right + ' / ' + fs.total;
+  $('#hudScore').textContent = (ss.right + js.right + fs.right + qs.score) + ' / ' + max;
+  var touched = 0;
+  QA.forEach(function (q, i) { if (qaTouched(i)) touched++; });
+  var bar = $('#hudBar');
+  if (bar) bar.style.width = Math.round((ss.done + js.done + fs.done + touched) / (ss.total + js.total + fs.total + qs.total) * 100) + '%';
+}
+
+/* ============ 单选 ============ */
+function singleHTML (q, i) {
+  var picked = S.ans[i];
+  var shown = picked !== undefined;
+  var ok = shown && picked === q.a;
+  var opts = q.o.map(function (t, k) {
+    var cls = 'opt' + (picked === k ? ' sel' : '');
+    if (shown) {
+      if (k === q.a) cls += ' correct';
+      if (picked === k && k !== q.a) cls += ' wrong';
+    }
+    return '<button class="' + cls + '"' + (shown ? ' disabled' : '') + ' data-act="pick" data-i="' + i + '" data-k="' + k + '">' +
+      '<span class="k">' + LETTERS[k] + '</span><span>' + esc(t) + '</span></button>';
+  }).join('');
+  var fb = '';
+  if (shown) {
+    var head;
+    if (ok) head = '<b>✔ 回答正确</b> · 正确答案：<b>' + LETTERS[q.a] + '</b>　（+1 分）';
+    else head = '<b>✘ 回答错误</b> · 你的答案：<b>' + LETTERS[picked] + '</b>，正确答案：<b>' + LETTERS[q.a] + '</b>　（0 分）';
+    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head + '</div>';
+    if (!ok) fb += '<div class="row"><button class="retry" data-act="retryS" data-i="' + i + '">再试一次</button></div>';
+  }
+  return '<div class="q" id="q-s' + i + '" data-id="s' + i + '">' +
+    '<div class="qhead"><span class="qno">' + (i + 1) + '</span></div>' +
+    '<div class="stem">' + esc(q.q) + '</div>' +
+    '<div class="opts">' + opts + '</div>' + fb + '</div>';
+}
+
+/* ============ 判断 ============ */
+function judgeHTML (q, i) {
+  var picked = S.ans['j' + i];
+  var shown = picked !== undefined;
+  var ok = shown && picked === q.a;
+  var opts = JF.map(function (t, k) {
+    var cls = 'opt' + (picked === k ? ' sel' : '');
+    if (shown) {
+      if (k === q.a) cls += ' correct';
+      if (picked === k && k !== q.a) cls += ' wrong';
+    }
+    return '<button class="' + cls + '"' + (shown ? ' disabled' : '') + ' data-act="pickJ" data-i="' + i + '" data-k="' + k + '">' +
+      '<span class="k">' + (k === 0 ? '✓' : '✗') + '</span><span>' + t + '</span></button>';
+  }).join('');
+  var fb = '';
+  if (shown) {
+    var head;
+    if (ok) head = '<b>✔ 判断正确</b> · 正确答案：<b>' + JF[q.a] + '</b>　（+1 分）';
+    else head = '<b>✘ 判断错误</b> · 你的答案：<b>' + JF[picked] + '</b>，正确答案：<b>' + JF[q.a] + '</b>　（0 分）';
+    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head + '</div>';
+    if (!ok) fb += '<div class="row"><button class="retry" data-act="retryJ" data-i="' + i + '">再试一次</button></div>';
+  }
+  return '<div class="q" id="q-j' + i + '" data-id="j' + i + '">' +
+    '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="badge judge">判断</span></div>' +
+    '<div class="stem">' + esc(q.q) + '</div>' +
+    '<div class="opts judge">' + opts + '</div>' + fb + '</div>';
+}
+
+/* ============ 填空 ============ */
+function fillStem (q, i, disabled, val, state) {
+  var s = String(q.q), out = '', last = 0, m;
+  var re = /[\s\u3000_＿]+/g;
+  while ((m = re.exec(s))) {
+    out += esc(s.slice(last, m.index));
+    out += '<input class="blank' + (state ? ' ' + state : '') + '" type="text" autocomplete="off" spellcheck="false"' +
+      ' data-act="fill" data-i="' + i + '" data-id="f' + i + '" value="' + esc(val) + '"' +
+      (disabled ? ' disabled' : '') + ' placeholder="填在这里">';
+    last = m.index + m[0].length;
+  }
+  out += esc(s.slice(last));
+  return out;
+}
+function fillHTML (q, i) {
+  var id = 'f' + i;
+  var val = S.ans[id] == null ? '' : S.ans[id];
+  var rv = !!S.revealed[id];
+  var has = norm(val) !== '';
+  var ok = rv && has && fillOk(i);
+  var state = rv ? (ok ? 'ok' : 'no') : '';
+  var fb = '';
+  if (rv) {
+    var ans = ansText(q.a);
+    var head;
+    if (!has) head = '<b>未作答</b> · 参考答案：<b>' + ans + '</b>　（0 分）';
+    else if (ok) head = '<b>✔ 回答正确</b> · 参考答案：<b>' + ans + '</b>　（+1 分）';
+    else head = '<b>✘ 回答错误</b> · 你的答案：<b>' + esc(String(val).trim()) + '</b>，参考答案：<b>' + ans + '</b>　（0 分）';
+    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + head + '</div>' +
+      '<div class="row"><button class="retry" data-act="retryF" data-i="' + i + '">' + (ok ? '重做本题' : '再试一次') + '</button></div>';
+  } else {
+    fb = '<div class="row"><button class="btn mini primary" data-act="submitF" data-i="' + i + '">提交答案</button>' +
+      '<button class="btn mini" data-act="showF" data-i="' + i + '">查看答案</button>' +
+      '<span class="tip-inline">输入后点“提交答案”或按回车判分；忽略大小写与空格</span></div>';
+  }
+  return '<div class="q" id="q-' + id + '" data-id="' + id + '">' +
+    '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="badge fill">填空</span></div>' +
+    '<div class="stem">' + fillStem(q, i, rv, val, state) + '</div>' + fb + '</div>';
+}
+
+/* ============ 简答 ============ */
+function subjHTML (q, id, num, kind) {
+  var v = S.ans[id] == null ? '' : S.ans[id];
+  var shown = !!S.revealed[id];
+  var self = S.self[id];
+  var ref = '';
+  if (shown) {
+    var selfBtns = [2, 1, 0].map(function (v2) {
+      var label = v2 === 2 ? '2 分 · 答全要点' : (v2 === 1 ? '1 分 · 答对部分' : '0 分');
+      return '<button class="scorebtn' + (self === v2 ? ' on' : '') + '" data-act="self" data-id="' + id + '" data-v="' + v2 + '">' + label + '</button>';
+    }).join('');
+    ref = '<div class="ref"><div class="reft">参考答案</div>' +
+      '<pre class="code">' + esc(q.a) + '</pre>' +
+      '<div class="selfscore">自评得分：' + selfBtns + '</div></div>';
+  }
+  return '<div class="q" id="q-' + id + '" data-id="' + id + '">' +
+    '<div class="qhead"><span class="qno">' + num + '</span><span class="badge ' + kind + '">简答</span></div>' +
+    '<div class="stem">' + esc(q.t) + '</div>' +
+    '<textarea class="ans" data-act="text" data-id="' + id + '" placeholder="先自己写一写，再对照参考答案……">' + esc(v) + '</textarea>' +
+    '<div class="row"><button class="btn" data-act="reveal" data-id="' + id + '">' + (shown ? '收起参考答案' : '查看参考答案') + '</button></div>' +
+    ref + '</div>';
+}
+
+/* ============ 渲染（全部题型同页展示） ============ */
+var TABS = ['single', 'judge', 'fill', 'qa'];
+
+function render () {
+  var html = '';
+  /* 一、单选 */
+  html += '<section id="sec-single" data-tab="single">';
+  html += '<div class="sec"><h2>一、单项选择题</h2><span class="pts">' + SINGLE.length + ' 题 · 每题 1 分，共 ' + SINGLE.length + ' 分</span></div>';
+  html += '<p class="tip">点击选项<b>立即判分</b>；答错可点“再试一次”。</p>';
+  html += SINGLE.map(singleHTML).join('');
+  html += '</section>';
+  /* 二、判断 */
+  html += '<section id="sec-judge" data-tab="judge">';
+  html += '<div class="sec"><h2>二、判断题</h2><span class="pts">' + JUDGE.length + ' 题 · 每题 1 分，共 ' + JUDGE.length + ' 分</span></div>';
+  html += '<p class="tip">判断下列说法是否正确：点击<b>对 / 错</b>立即判分；答错可点“再试一次”。</p>';
+  html += JUDGE.map(judgeHTML).join('');
+  html += '</section>';
+  /* 三、填空 */
+  html += '<section id="sec-fill" data-tab="fill">';
+  html += '<div class="sec"><h2>三、填空题</h2><span class="pts">' + FILL.length + ' 题 · 每空 1 分，共 ' + FILL.length + ' 分</span></div>';
+  html += '<p class="tip">在横线处输入答案，点<b>提交答案</b>或按回车判分（忽略大小写和空格）；不会可点“查看答案”。</p>';
+  html += FILL.map(fillHTML).join('');
+  html += '</section>';
+  /* 四、简答 */
+  html += '<section id="sec-qa" data-tab="qa">';
+  html += '<div class="sec"><h2>四、简答题</h2><span class="pts">' + QA.length + ' 题 · 每题 2 分，共 ' + (QA.length * 2) + ' 分</span></div>';
+  html += '<p class="tip">先凭记忆写出要点，再点“查看参考答案”对照，按要点完整程度自评 2 / 1 / 0 分。</p>';
+  html += QA.map(function (q, i) { return subjHTML(q, 'a' + i, i + 1, 'qa'); }).join('');
+  html += '</section>';
+  html += '<p class="foot">—— 软件质量保证与测试 · 期末复习题练习 ——</p>';
+  app.innerHTML = html;
+  buildSheet();
+  updateHud();
+  syncNav();
+}
+
+/* ============ 答题卡（四类题型全部列出） ============ */
+function buildSheet () {
+  var box = $('#sheetBody'); if (!box) return;
+  var html = '';
+  html += '<div class="sg"><div class="sg-t">单选 · 已答 ' + singleStat().done + ' / ' + SINGLE.length + '</div><div class="chips">';
+  SINGLE.forEach(function (q, i) {
+    var cls = 'chip';
+    if (S.ans[i] !== undefined) cls += (S.ans[i] === q.a ? ' right' : ' wrong');
+    html += '<span class="' + cls + '" data-jump="s' + i + '">' + (i + 1) + '</span>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="sg"><div class="sg-t">判断 · 已答 ' + judgeStat().done + ' / ' + JUDGE.length + '</div><div class="chips">';
+  JUDGE.forEach(function (q, i) {
+    var cls = 'chip', v = S.ans['j' + i];
+    if (v !== undefined) cls += (v === q.a ? ' right' : ' wrong');
+    html += '<span class="' + cls + '" data-jump="j' + i + '">' + (i + 1) + '</span>';
+  });
+  html += '</div></div>';
+
+  var fs = fillStat();
+  html += '<div class="sg"><div class="sg-t">填空 · 答对 ' + fs.right + ' / ' + FILL.length + '（已判 ' + fs.done + '）</div><div class="chips">';
+  FILL.forEach(function (q, i) {
+    var k = 'f' + i, cls = 'chip', v = S.ans[k], rv = !!S.revealed[k];
+    if (rv && norm(v)) cls += (fillOk(i) ? ' right' : ' wrong');
+    else if (rv || norm(v)) cls += ' done';
+    html += '<span class="' + cls + '" data-jump="' + k + '">' + (i + 1) + '</span>';
+  });
+  html += '</div></div>';
+
+  var qs = qaStat();
+  html += '<div class="sg"><div class="sg-t">简答 · 已评 ' + qs.done + ' / ' + QA.length + ' · 自评 ' + qs.score + ' 分</div><div class="chips">';
+  QA.forEach(function (q, i) {
+    var k = 'a' + i, cls = 'chip', sc = S.self[k];
+    if (sc !== undefined) cls += (sc === 2 ? ' right' : (sc === 1 ? ' done' : ' wrong'));
+    else if (qaTouched(i)) cls += ' done';
+    html += '<span class="' + cls + '" data-jump="' + k + '">' + (i + 1) + '</span>';
+  });
+  html += '</div></div>';
+  box.innerHTML = html;
+}
+
+/* 顶部导航高亮随滚动位置变化 */
+function syncNav () {
+  var best = TABS[0], bestTop = -Infinity, base = 110;
+  TABS.forEach(function (tab) {
+    var sec = document.getElementById('sec-' + tab);
+    if (!sec) return;
+    var top = sec.getBoundingClientRect().top - base;
+    if (top <= 0 && top > bestTop) { bestTop = top; best = tab; }
+  });
+  document.querySelectorAll('#navTabs .tab').forEach(function (a) {
+    a.classList.toggle('on', a.getAttribute('href') === '#sec-' + best);
+  });
+}
+var navTicking = false;
+window.addEventListener('scroll', function () {
+  if (navTicking) return;
+  navTicking = true;
+  (window.requestAnimationFrame || function (fn) { setTimeout(fn, 50); })(function () { navTicking = false; syncNav(); });
+}, { passive: true });
+
+/* 重绘前记住阅读位置，重绘后恢复，避免长页面跳回顶部 */
+function redraw () {
+  var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var a = document.activeElement;
+  var fid = a && a.dataset && (a.dataset.act === 'text' || a.dataset.act === 'fill') ? a.dataset.id : null;
+  var selStart = null, selEnd = null;
+  if (fid) { try { selStart = a.selectionStart; selEnd = a.selectionEnd; } catch (e) {} }
+  render();
+  window.scrollTo(0, y);
+  if (fid) {
+    var el = document.querySelector('textarea[data-id="' + fid + '"], input[data-id="' + fid + '"]');
+    if (el) {
+      el.focus();
+      try { el.setSelectionRange(selStart, selEnd); } catch (e) {}
+    }
+  }
+  syncNav();
+}
+
+/* ============ 交互 ============ */
+function submitFill (i) {
+  var id = 'f' + i;
+  if (S.revealed[id]) return;
+  if (norm(S.ans[id]) === '') { alert('请先输入答案'); return; }
+  S.revealed[id] = true;
+  save(); redraw();
+}
+
+app.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!t) return;
+  var act = t.dataset.act, i = Number(t.dataset.i);
+
+  if (act === 'pick') {
+    if (S.ans[i] !== undefined) return;
+    S.ans[i] = Number(t.dataset.k);
+    save(); redraw();
+  } else if (act === 'retryS') {
+    delete S.ans[i];
+    save(); redraw();
+  } else if (act === 'pickJ') {
+    if (S.ans['j' + i] !== undefined) return;
+    S.ans['j' + i] = Number(t.dataset.k);
+    save(); redraw();
+  } else if (act === 'retryJ') {
+    delete S.ans['j' + i];
+    save(); redraw();
+  } else if (act === 'submitF') {
+    submitFill(i);
+  } else if (act === 'showF') {
+    var kf = 'f' + i;
+    if (S.revealed[kf]) return;
+    delete S.ans[kf];
+    S.revealed[kf] = true;
+    save(); redraw();
+  } else if (act === 'retryF') {
+    var kf2 = 'f' + i;
+    delete S.ans[kf2]; delete S.revealed[kf2];
+    save(); redraw();
+  } else if (act === 'reveal') {
+    var id = t.dataset.id;
+    if (S.revealed[id]) delete S.revealed[id]; else S.revealed[id] = true;
+    save(); redraw();
+  } else if (act === 'self') {
+    S.self[t.dataset.id] = Number(t.dataset.v);
+    save(); redraw();
+  }
+});
+
+app.addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  var t = e.target;
+  if (t && t.dataset && t.dataset.act === 'fill') {
+    e.preventDefault();
+    submitFill(Number(t.dataset.i));
+  }
+});
+
+app.addEventListener('input', function (e) {
+  var t = e.target;
+  if (!t.dataset) return;
+  if (t.dataset.act === 'text') { S.ans[t.dataset.id] = t.value; save(); }
+  else if (t.dataset.act === 'fill') { S.ans['f' + t.dataset.i] = t.value; save(); }
+});
+
+$('#sheetBody').addEventListener('click', function (e) {
+  var c = e.target.closest('.chip');
+  if (!c) return;
+  var el = document.getElementById('q-' + c.dataset.jump);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 900);
+  }
+});
+
+/* ============ 重置 ============ */
+$('#btnReset').addEventListener('click', function () {
+  if (!confirm('确定清空本页所有作答记录，重新开始吗？')) return;
+  localStorage.removeItem(KEY);
+  location.reload();
+});
+
+/* ============ 计时 ============ */
+function fmt (ms) {
+  var s = Math.floor(ms / 1000), m = Math.floor(s / 60);
+  if (m >= 60) return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+setInterval(function () {
+  var el = $('#hudTime');
+  if (el) el.textContent = fmt(Date.now() - S.start);
+}, 1000);
+
+/* ============ 启动 ============ */
+render();
+syncNav();
+})();
+
+</script>
+</body>
+</html>
